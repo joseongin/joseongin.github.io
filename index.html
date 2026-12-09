@@ -282,16 +282,6 @@
 .cert-page img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
 .cert-book:not(.is-ready) .cert-page:not(:first-child) { display: none; }
 .cert-book:not(.is-ready) .cert-page:first-child { position: absolute; inset: 0; }
-.cert-book.is-mobile .cert-page:not(:last-child) {
-  display: block; position: absolute; inset: 0;
-  opacity: 0; transform: translateY(5px) scale(.99);
-}
-.cert-book.is-mobile .cert-page.is-current { z-index: 1; opacity: 1; transform: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .cert-book.is-mobile .cert-page {
-    transition: opacity .42s var(--arrive), transform .48s var(--arrive);
-  }
-}
 .intro-certs { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .cert-ticks { position: absolute; left: 28px; bottom: 24px; z-index: 6; display: flex; gap: 6px; }
 .cert-ticks i { display: block; width: 22px; height: 2px; background: rgb(40 32 24 / .18); transition: background .6s ease; }
@@ -1093,7 +1083,7 @@
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-smooth"></script>
 <script src="js/vendor/page-flip.browser.js"></script>
-<script src="js/motion.js?v=16"></script>
+<script src="js/motion.js?v=17"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');

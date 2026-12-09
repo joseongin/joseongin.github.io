@@ -116,76 +116,15 @@
     const real = book.querySelectorAll('.cert-page').length - 1;  // 마지막 장은 첫 장 복사본(이음매 없는 반복용)
     if (real < 2) return;
     const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
-    const setControl = advance => {
-      box.setAttribute('role', 'button');
-      box.setAttribute('aria-label', '다음 수료증 보기');
-      box.tabIndex = 0;
-      box.addEventListener('click', advance);
-      box.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          advance();
-        }
-      });
-    };
-    if (mobileMotion.matches) {
-      const pages = [...book.querySelectorAll('.cert-page')].slice(0, real);
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let current = 0, timer, visible = false, preparing = false;
-      let lastScroll = 0;
-      const schedule = delay => {
-        clearTimeout(timer);
-        if (visible && !document.hidden && !motionPreference.matches) {
-          timer = setTimeout(() => advance(false), delay);
-        }
-      };
-      async function advance(manual) {
-        if (preparing) return;
-        clearTimeout(timer);
-        const next = (current + 1) % real;
-        const photo = pages[next].querySelector('img');
-        preparing = true;
-        try {
-          if (photo?.decode) await photo.decode();
-        } catch {
-          schedule(4000);
-          return;
-        } finally {
-          preparing = false;
-        }
-        const idle = performance.now() - lastScroll;
-        if (!manual && (!visible || document.hidden || motionPreference.matches || idle < 320)) {
-          schedule(Math.max(120, 360 - idle));
-          return;
-        }
-        pages[current].classList.remove('is-current');
-        pages[current].setAttribute('aria-hidden', 'true');
-        current = next;
-        pages[current].classList.add('is-current');
-        pages[current].removeAttribute('aria-hidden');
-        mark(current);
-        schedule(4000);
-      }
-      pages[0].classList.add('is-current');
-      pages.slice(1).forEach(page => page.setAttribute('aria-hidden', 'true'));
-      book.classList.add('is-mobile');
-      window.addEventListener('scroll', () => { if (visible) lastScroll = performance.now(); }, { passive: true });
-      document.addEventListener('visibilitychange', () => schedule(750));
-      motionPreference.addEventListener('change', () => schedule(750));
-      new IntersectionObserver(([entry]) => {
-        visible = entry.intersectionRatio >= 0.55;
-        schedule(750);
-      }, { threshold: 0.55 }).observe(box);
-      setControl(() => advance(true));
-      return;
-    }
     let pf = null, timer = null, visible = false;
     const AUTO = 2000, SLOW = 900, FAST = 480;
+    const threshold = mobileMotion.matches ? 0.55 : 0.3;
+    const idleDelay = mobileMotion.matches ? 350 : 260;
     let lastScroll = 0;
-    window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
+    window.addEventListener('scroll', () => { if (visible) lastScroll = performance.now(); }, { passive: true });
     const turn = fast => {
-      if (!pf || pf.getState() !== 'read') return;
-      if (!fast && performance.now() - lastScroll < 220) return;  // 스크롤 중에는 넘기지 않음(폰 버벅임 방지)
+      if (!pf || document.hidden || pf.getState() !== 'read') return;
+      if (!fast && (!visible || performance.now() - lastScroll < idleDelay)) return;
       pf.getSettings().flippingTime = fast ? FAST : SLOW;
       pf.flipNext('bottom');
     };
@@ -194,7 +133,7 @@
       const st = book.getBoundingClientRect();
       pf = new St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
-        usePortrait: true, showCover: false, drawShadow: true, maxShadowOpacity: .38,
+        usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches, maxShadowOpacity: .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
         mobileScrollSupport: true
       });
@@ -220,7 +159,7 @@
       // 스크롤이 멈춘 뒤에 첫 장을 넘김 (스크롤과 동시에 움직이면 폰에서 끊겨 보임)
       const wait = () => {
         const idle = performance.now() - lastScroll;
-        if (idle < 260) { kickT = setTimeout(wait, 280 - idle); return; }
+        if (idle < idleDelay) { kickT = setTimeout(wait, idleDelay + 20 - idle); return; }
         turn(false); restart();
       };
       kickT = setTimeout(wait, 350);
@@ -235,13 +174,23 @@
       sc.onload = () => ready.then(build);
       document.head.appendChild(sc);
     };
-    setControl(() => { turn(true); restart(); });
+    const advance = () => { clearTimeout(kickT); turn(true); restart(); };
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', '다음 수료증 보기');
+    box.tabIndex = 0;
+    box.addEventListener('click', advance);
+    box.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        advance();
+      }
+    });
     let loaded = false;
     new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e.intersectionRatio >= threshold;
       if (visible && !loaded) { loaded = true; load(); }
       if (visible && pf) kick(); else if (!visible) { clearTimeout(kickT); restart(); }
-    }, { threshold: 0.3 }).observe(box);
+    }, { threshold }).observe(box);
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
