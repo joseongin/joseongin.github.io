@@ -459,21 +459,27 @@
 .cta-sec p { font-size: 1.05rem; color: rgba(255,255,255,.76); line-height: 1.85; margin-bottom: 32px; word-break: keep-all; }
 .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
-/* 예약 칸: 매장 외관 사진 */
-.cta-sec.cta-store { display: grid; align-items: end; min-height: clamp(560px, 82vh, 800px); padding-top: 0; }
+/* 예약 칸: 검안 렌즈 정물 사진 (렌즈는 오른쪽, 글은 왼쪽) */
+.cta-sec.cta-store { display: grid; align-items: center; min-height: clamp(520px, 74vh, 720px); text-align: left; }
 .cta-store-photo { position: absolute; inset: 0; display: block; }
-.cta-store-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.cta-store-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
 .cta-store::before {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(22 20 18 / .18) 0%, rgb(22 20 18 / .28) 30%, rgb(22 20 18 / .74) 54%, rgb(22 20 18 / .94) 86%);
+    linear-gradient(90deg, rgb(20 18 16 / .82) 0%, rgb(20 18 16 / .6) 34%, rgb(20 18 16 / .08) 62%, transparent 80%),
+    linear-gradient(0deg, rgb(20 18 16 / .35), transparent 40%);
 }
-.cta-store .wrap { z-index: 2; }
-.cta-store h2, .cta-store p { text-shadow: 0 1px 18px rgb(0 0 0 / .5); }
-.cta-store p { color: rgb(255 255 255 / .86); }
+.cta-store .wrap { z-index: 2; width: 100%; }
+.cta-store h2 { max-width: 15em; }
+.cta-store .cta-btns { justify-content: flex-start; }
+.cta-store h2, .cta-store p { text-shadow: 0 1px 18px rgb(0 0 0 / .45); }
+.cta-store p { color: rgb(255 255 255 / .82); }
 @media (max-width: 820px) {
-  .cta-sec.cta-store { min-height: 0; padding-top: 0; padding-bottom: 64px; }
+  .cta-sec.cta-store { display: block; min-height: 0; padding-top: 0; padding-bottom: 64px; text-align: center; }
+  .cta-store .cta-btns { justify-content: center; }
+  .cta-store h2 { max-width: none; }
   .cta-store-photo { position: relative; inset: auto; aspect-ratio: 4 / 3; margin-bottom: 36px; }
+  .cta-store-photo img { object-position: center; }
   .cta-store::before { background: linear-gradient(180deg, transparent 0, transparent calc(75vw - 120px), var(--navy) 75vw); }
 }
 
@@ -922,8 +928,8 @@
 ══════════════════════════════════════ -->
 <div class="cta-sec cta-store">
   <picture class="cta-store-photo">
-    <source media="(max-width: 820px)" srcset="img/store-front-m.webp?v=tone1"/>
-    <img src="img/store-front.webp?v=tone1" width="1920" height="1440" alt="조성인안경원 매장 외관" loading="lazy" decoding="async"/>
+    <source media="(max-width: 820px)" srcset="img/cta-lens-m.webp?v=2"/>
+    <img src="img/cta-lens.webp?v=1" width="1920" height="1086" alt="" loading="lazy" decoding="async"/>
   </picture>
   <div class="wrap sr">
     <h2>정밀한 시력검사, 지금 예약하세요</h2>
