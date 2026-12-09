@@ -668,3 +668,8 @@ html.lenis, html.lenis body { height: auto; }
   from { transform: translateY(105%); }
   to { transform: translateY(0); }
 }
+
+/* 사진 톤: 모든 사진에 같은 은은한 보정 (선명하고 따뜻하게) */
+img:is([src*=".jpg"], [src*=".jpeg"], [src*=".webp"], [src*=".png"]):not([src*="logo"]):not([src*="store-front"]) {
+  filter: contrast(1.04) saturate(1.08) brightness(1.01);
+}

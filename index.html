@@ -11,7 +11,7 @@
 <meta name="description" content="20년 임상 경력의 안경사 조성인이 직접 문진부터 피팅까지 책임지는 대전 프리미엄 임상 안경원. ZEISS 정밀 장비, 누진다초점 전문."/>
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
-<link rel="stylesheet" href="css/common.css?v=20261209-calm"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-photo"/>
 <style>
 
 /* 홈 첫 화면 */
@@ -196,7 +196,6 @@
   padding: 7%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: saturate(.76);
 }
 @media (min-width: 821px) {
   .intro-split-visual { position: sticky; top: calc(var(--nav-h) + 28px); }
@@ -250,10 +249,7 @@
 .why-card-img { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 2px; background: var(--g100); }
 .why-card-img img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: saturate(.60) contrast(.94) brightness(1.04);
 }
-.why-card-img--lecture img { filter: saturate(.49) contrast(.93) brightness(1.04); }
-.why-card-img--trial img { filter: saturate(.76) contrast(.95); }
 .why-card-body { padding: 20px 0 24px; }
 .why-card-title { font-size: 1.12rem; font-weight: 650; color: var(--navy); line-height: 1.42; margin-bottom: 8px; word-break: keep-all; }
 .why-card-desc { font-size: .9rem; color: var(--sub); line-height: 1.85; word-break: keep-all; }
@@ -334,7 +330,6 @@
 .zeiss-band-img img {
   display: block;
   width: 100%; height: auto;
-  filter: saturate(.78) contrast(.96);
 }
 .zeiss-band-badge {
   display: block;
@@ -411,6 +406,23 @@
 }
 .cta-sec p { font-size: 1.05rem; color: rgba(255,255,255,.76); line-height: 1.85; margin-bottom: 32px; word-break: keep-all; }
 .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* 예약 칸: 매장 외관 사진 */
+.cta-sec.cta-store { display: grid; align-items: end; min-height: clamp(560px, 82vh, 800px); padding-top: 0; }
+.cta-store-photo { position: absolute; inset: 0; display: block; }
+.cta-store-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.cta-store::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 30%, rgb(20 21 22 / .62) 56%, rgb(20 21 22 / .92) 88%);
+}
+.cta-store .wrap { z-index: 2; }
+.cta-store h2, .cta-store p { text-shadow: 0 1px 18px rgb(0 0 0 / .35); }
+@media (max-width: 820px) {
+  .cta-sec.cta-store { min-height: 0; padding-top: 0; padding-bottom: 64px; }
+  .cta-store-photo { position: relative; inset: auto; aspect-ratio: 4 / 3; margin-bottom: 36px; }
+  .cta-store::before { background: linear-gradient(180deg, transparent 0, transparent calc(75vw - 120px), var(--navy) 75vw); }
+}
 
 /* ══════════════════════════════════════
    RESPONSIVE
@@ -844,7 +856,11 @@
 <!-- ══════════════════════════════════════
      CTA
 ══════════════════════════════════════ -->
-<div class="cta-sec">
+<div class="cta-sec cta-store">
+  <picture class="cta-store-photo">
+    <source media="(max-width: 820px)" srcset="img/store-front-m.webp?v=1"/>
+    <img src="img/store-front.webp?v=1" width="1920" height="1440" alt="조성인안경원 매장 외관" loading="lazy" decoding="async"/>
+  </picture>
   <div class="wrap sr">
     <h2>정밀한 시력검사, 지금 예약하세요</h2>
     <p>
