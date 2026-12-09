@@ -100,10 +100,11 @@
     if (cards.length < 2) return;
     let order = cards.slice(), timer = null, front = 0;
     let busy = false;
-    const step = () => {
+    const step = fast => {
       if (busy) return;
       busy = true;
       const top = order[0];
+      top.classList.toggle('is-fast', !!fast);
       top.classList.add('is-turning');
       order = order.slice(1).concat(top);
       order.forEach((c, i) => { if (c !== top) c.dataset.pos = i; });
@@ -113,15 +114,24 @@
         if (ev.target !== top) return;
         top.removeEventListener('animationend', done);
         top.classList.add('is-parking');
-        top.classList.remove('is-turning');
+        top.classList.remove('is-turning', 'is-fast');
         top.dataset.pos = order.length - 1;
         void top.offsetWidth;
         top.classList.remove('is-parking');
         busy = false;
       });
     };
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', '다음 수료증 보기');
+    box.tabIndex = 0;
+    const tap = () => {
+      step(true);
+      if (timer) { clearInterval(timer); timer = setInterval(() => step(false), 2900); }
+    };
+    box.addEventListener('click', tap);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(step, 2900);
+      if (e.isIntersecting && !timer) timer = setInterval(() => step(false), 2900);
       else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0.35 }).observe(box);
   });
