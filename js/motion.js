@@ -102,16 +102,22 @@
     const step = () => {
       const top = order[0];
       top.classList.add('is-leaving');
+      order = order.slice(1).concat(top);
+      order.forEach((c, i) => { if (c !== top) c.dataset.pos = i; });
+      front = (front + 1) % cards.length;
+      ticks.forEach((t, i) => t.classList.toggle('on', i === front));
       setTimeout(() => {
-        order = order.slice(1).concat(top);
-        order.forEach((c, i) => c.dataset.pos = i);
+        top.style.transition = 'none';
         top.classList.remove('is-leaving');
-        front = (front + 1) % cards.length;
-        ticks.forEach((t, i) => t.classList.toggle('on', i === front));
-      }, 700);
+        top.dataset.pos = order.length - 1;
+        top.style.opacity = '0';
+        void top.offsetWidth;
+        top.style.transition = '';
+        top.style.opacity = '';
+      }, 720);
     };
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(step, 3800);
+      if (e.isIntersecting && !timer) timer = setInterval(step, 2600);
       else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0.35 }).observe(box);
   });
