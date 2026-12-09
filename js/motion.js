@@ -54,7 +54,9 @@
       target.querySelectorAll(':scope > .curtain').forEach(c => c.classList.add('is-open'));
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  photos.forEach((img, i) => {
+  /* 페이지를 열자마자 보이는 사진은 커튼 없이 바로 보여줌 (첫 화면에서 여러 개가 한꺼번에 움직이지 않게) */
+  const firstScreen = window.innerHeight * 0.9;
+  photos.filter(img => img.parentElement.getBoundingClientRect().top > firstScreen).forEach((img, i) => {
     img.classList.add('curtain');
     img.style.setProperty('--curtain-delay', `${(i % 3) * 120}ms`);
     img.parentElement.classList.add('curtain-frame');

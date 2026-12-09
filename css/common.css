@@ -644,12 +644,18 @@ html.lenis, html.lenis body { height: auto; }
 
   .motion-ready .curtain {
     clip-path: inset(0 0 100% 0);
-    transform: scale(1.12);
-    transition:
-      clip-path 1.25s cubic-bezier(.77,0,.18,1) var(--curtain-delay, 0ms),
-      transform 1.8s cubic-bezier(.19,1,.22,1) var(--curtain-delay, 0ms);
+    transition: clip-path 1.1s cubic-bezier(.65,0,.25,1) var(--curtain-delay, 0ms);
   }
-  .motion-ready .curtain.is-open { clip-path: inset(0); transform: scale(1); }
+  .motion-ready .curtain.is-open { clip-path: inset(0); }
+
+  /* 하위 페이지 첫 화면: 큰 제목만 올라오고, 나머지는 제자리에서 조용히 나타남 */
+  .motion-ready :is(.page-hero-inner, .eq-hero-inner, .svc-hero-inner) > :not(:focus-within) { animation: none; }
+  .motion-ready :is(.page-hero-inner, .eq-hero-inner, .svc-hero-inner) > :not(.has-lines, :has(.has-lines)),
+  .motion-ready :is(.page-hero-inner, .eq-hero-inner, .svc-hero-inner) > :has(.has-lines) > :not(.has-lines) {
+    animation: quiet-fade .7s ease .35s backwards;
+  }
+  .motion-ready :is(.page-hero-inner, .eq-hero-inner, .svc-hero-inner) .has-lines .hero-title-line:nth-child(1) .hero-line-in { animation-delay: .05s; }
+  .motion-ready :is(.page-hero-inner, .eq-hero-inner, .svc-hero-inner) .has-lines .hero-title-line:nth-child(2) .hero-line-in { animation-delay: .15s; }
 
   .motion-ready .odo-strip {
     transform: translateY(0);
@@ -657,6 +663,7 @@ html.lenis, html.lenis body { height: auto; }
   }
   .motion-ready .is-counted .odo-strip { transform: translateY(calc(var(--digit) * -1em)); }
 }
+@keyframes quiet-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-line-up {
   from { transform: translateY(105%); }
   to { transform: translateY(0); }
