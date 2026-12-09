@@ -128,7 +128,14 @@
         mark(e.data);
         if (e.data >= real) setTimeout(() => pf.turnToPage(0), 30);
       });
-      restart();
+      kick();
+    };
+    // 화면에 들어오자마자 첫 장을 바로 한 번 넘겨서 '넘어가는 카드'라는 걸 알려줌
+    let kickT = null;
+    const kick = () => {
+      clearTimeout(kickT); clearInterval(timer);
+      if (!visible) return;
+      kickT = setTimeout(() => { turn(false); restart(); }, 450);
     };
     const load = () => {
       if (window.St) return build();
@@ -147,7 +154,7 @@
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && !loaded) { loaded = true; load(); }
-      restart();
+      if (visible && pf) kick(); else if (!visible) { clearTimeout(kickT); restart(); }
     }, { threshold: 0.3 }).observe(box);
   });
 
