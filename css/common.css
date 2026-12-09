@@ -5,25 +5,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&display=swap');
 
 :root {
-  --navy:      #262829;
-  --navy-2:    #34383b;
-  --navy-3:    #464c50;
+  --navy:      #282624;
+  --navy-2:    #36332f;
+  --navy-3:    #48443f;
   --gold:      #7d665e;
   --gold-l:    #d6c1b8;
   --gold-d:    #69534b;
-  --white:     #fdfdfc;
-  --off:       #f3f4f3;
-  --g50:       #edeeee;
-  --g100:      #e4e6e6;
-  --g200:      #d5d8d9;
-  --g400:      #6c7072;
-  --g600:      #52565a;
-  --g800:      #3c4144;
-  --text:      #262829;
-  --sub:       #53585a;
-  --bdr:       #daddde;
-  --ink-rgb:   38 40 41;
-  --paper-rgb: 253 253 252;
+  --white:     #fdfcfa;
+  --off:       #f4f2ee;
+  --g50:       #eeebe6;
+  --g100:      #e5e1db;
+  --g200:      #d7d2cb;
+  --g400:      #716b65;
+  --g600:      #57514b;
+  --g800:      #403b36;
+  --text:      #282624;
+  --sub:       #57524c;
+  --bdr:       #ddd8d0;
+  --ink-rgb:   40 38 36;
+  --paper-rgb: 253 252 250;
   --accent-rgb: 170 147 138;
   --nav-h:     72px;
   --ticker-h:  40px;
@@ -669,7 +669,3 @@ html.lenis, html.lenis body { height: auto; }
   to { transform: translateY(0); }
 }
 
-/* 사진 톤: 모든 사진에 같은 은은한 보정 (선명하고 따뜻하게) */
-img:is([src*=".jpg"], [src*=".jpeg"], [src*=".webp"], [src*=".png"]):not([src*="logo"]):not([src*="store-front"]) {
-  filter: contrast(1.04) saturate(1.08) brightness(1.01);
-}
