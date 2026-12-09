@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-scene"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-mob"/>
 <style>
 
 /* 홈 첫 화면 */
@@ -98,6 +98,7 @@
   white-space: nowrap;
   backdrop-filter: blur(6px);
 }
+@media (hover: none), (max-width: 820px) { .hero-proof span, .hero-proof li { backdrop-filter: none; background: rgb(23 24 24 / .5); } }
 .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .hero-btns .btn { min-height: 44px; padding: 9px clamp(12px, 1.5vw, 22px); font-size: .85rem; }
 .hero-film-caption {
@@ -1067,7 +1068,7 @@
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-guard"></script>
 <script src="js/vendor/page-flip.browser.js"></script>
-<script src="js/motion.js?v=14"></script>
+<script src="js/motion.js?v=15"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');

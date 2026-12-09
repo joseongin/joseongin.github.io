@@ -102,8 +102,12 @@
     let pf = null, timer = null, visible = false;
     const AUTO = 2000, SLOW = 900, FAST = 480;
     const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
+    const touch = window.matchMedia('(hover: none), (max-width: 820px)').matches;
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
     const turn = fast => {
       if (!pf || pf.getState() !== 'read') return;
+      if (!fast && performance.now() - lastScroll < 220) return;  // 스크롤 중에는 넘기지 않음(폰 버벅임 방지)
       pf.getSettings().flippingTime = fast ? FAST : SLOW;
       pf.flipNext('bottom');
     };
@@ -112,7 +116,7 @@
       const st = book.getBoundingClientRect();
       pf = new St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
-        usePortrait: true, showCover: false, drawShadow: true, maxShadowOpacity: .38,
+        usePortrait: true, showCover: false, drawShadow: !touch, maxShadowOpacity: .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
         mobileScrollSupport: true
       });
@@ -135,13 +139,22 @@
     const kick = () => {
       clearTimeout(kickT); clearInterval(timer);
       if (!visible) return;
-      kickT = setTimeout(() => { turn(false); restart(); }, 450);
+      // 스크롤이 멈춘 뒤에 첫 장을 넘김 (스크롤과 동시에 움직이면 폰에서 끊겨 보임)
+      const wait = () => {
+        const idle = performance.now() - lastScroll;
+        if (idle < 260) { kickT = setTimeout(wait, 280 - idle); return; }
+        turn(false); restart();
+      };
+      kickT = setTimeout(wait, 350);
     };
     const load = () => {
-      if (window.St) return build();
+      // 이미지를 미리 풀어둔 뒤 시작 → 넘기는 도중 사진 디코딩으로 멈칫하는 것 방지
+      const imgs = [...book.querySelectorAll('img')];
+      const ready = Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => {}) : null)));
+      if (window.St) { ready.then(build); return; }
       const sc = document.createElement('script');
       sc.src = 'js/vendor/page-flip.browser.js';
-      sc.onload = build;
+      sc.onload = () => ready.then(build);
       document.head.appendChild(sc);
     };
     box.setAttribute('role', 'button');
