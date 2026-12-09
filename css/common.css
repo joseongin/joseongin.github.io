@@ -621,3 +621,43 @@ strong { font-weight: 700; }
   html { scroll-behavior: auto; }
   .drawer, .drawer-bd, .sticky-bar, .nav-dropdown, .modal, .nav-link::after, .nav-arrow, .hamburger span { transition: none; }
 }
+
+/* ══════════════════════════════════════
+   MOTION — 제목 올라오기, 사진 커튼, 숫자 굴리기, 부드러운 스크롤 (js/motion.js)
+══════════════════════════════════════ */
+.hero-title-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hero-line-in { display: block; }
+.curtain-frame { overflow: hidden; }
+.odo { display: inline-flex; align-items: baseline; }
+.odo-col { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: -.08em; }
+.odo-strip { display: flex; flex-direction: column; transform: translateY(calc(var(--digit) * -1em)); }
+.odo-strip > span { display: block; height: 1em; line-height: 1; text-align: center; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-line-in { animation: hero-line-up 1.05s cubic-bezier(.19,1,.22,1) both; }
+  .hero-title-line:nth-child(1) .hero-line-in { animation-delay: .25s; }
+  .hero-title-line:nth-child(2) .hero-line-in { animation-delay: .38s; }
+  .hero-title-line:nth-child(3) .hero-line-in { animation-delay: .51s; }
+  .motion-ready .has-lines:not(:focus-within) { animation: none; }
+
+  .motion-ready .curtain {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.12);
+    transition:
+      clip-path 1.25s cubic-bezier(.77,0,.18,1) var(--curtain-delay, 0ms),
+      transform 1.8s cubic-bezier(.19,1,.22,1) var(--curtain-delay, 0ms);
+  }
+  .motion-ready .curtain.is-open { clip-path: inset(0); transform: scale(1); }
+
+  .motion-ready .odo-strip {
+    transform: translateY(0);
+    transition: transform 1.7s cubic-bezier(.19,1,.22,1) var(--odo-delay, 0ms);
+  }
+  .motion-ready .is-counted .odo-strip { transform: translateY(calc(var(--digit) * -1em)); }
+}
+@keyframes hero-line-up {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}

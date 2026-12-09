@@ -1,4 +1,5 @@
-/* 조성인안경원 홈 모션: 부드러운 스크롤, 사진 커튼 열기, 숫자 굴리기 */
+/* 조성인안경원 공통 모션: 부드러운 스크롤, 제목 올라오기, 사진 커튼 열기, 숫자 굴리기
+   글 내용은 건드리지 않고, 보이는 방식만 바꿉니다. */
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) return;
@@ -19,47 +20,79 @@
     document.head.appendChild(s);
   }
 
+  /* 2. 하위 페이지 제목: 줄마다 가림막 아래에서 올라오기 (홈 제목은 HTML에 이미 나뉘어 있음) */
+  document.querySelectorAll('.page-hero-title, .eq-hero-title, .svc-hero-title').forEach(h => {
+    if (h.querySelector('.hero-title-line')) return;
+    const groups = [[]];
+    [...h.childNodes].forEach(n => {
+      if (n.nodeName === 'BR') groups.push([]);
+      else groups[groups.length - 1].push(n);
+    });
+    h.textContent = '';
+    groups.forEach(nodes => {
+      if (!nodes.some(n => n.textContent.trim())) return;
+      const line = document.createElement('span');
+      line.className = 'hero-title-line';
+      const inner = document.createElement('span');
+      inner.className = 'hero-line-in';
+      nodes.forEach(n => inner.appendChild(n));
+      line.appendChild(inner);
+      h.appendChild(line);
+    });
+    h.classList.add('has-lines');
+  });
+
   /* 3. 사진 커튼 열기 */
-  const photos = document.querySelectorAll('.intro-photo img, .why-card-img img, .zeiss-band-img img');
+  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, [class*="logo"]';
+  const photos = [...document.querySelectorAll('body img')].filter(img =>
+    !img.closest(skip) && !img.closest('.hero-bg') && img.parentElement && img.parentElement.tagName !== 'A'
+  );
   const photoObserver = new IntersectionObserver(entries => {
     entries.forEach(({ isIntersecting, target }) => {
       if (!isIntersecting) return;
       photoObserver.unobserve(target);
-      target.querySelector('.curtain')?.classList.add('is-open');
+      target.querySelectorAll(':scope > .curtain').forEach(c => c.classList.add('is-open'));
     });
   }, { rootMargin: '0px 0px -12% 0px' });
   photos.forEach((img, i) => {
     img.classList.add('curtain');
     img.style.setProperty('--curtain-delay', `${(i % 3) * 120}ms`);
+    img.parentElement.classList.add('curtain-frame');
     /* 가려진 사진 자체는 화면에 안 잡히므로, 사진을 감싼 칸을 지켜봄 */
     photoObserver.observe(img.parentElement);
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
-  const nums = document.querySelectorAll('.hero-stat-num');
-  nums.forEach(el => {
+  const numSel = '.hero-stat-num, .cs-stat-n, .spec-num, .ev-stat-num, .stat-num';
+  const makeCol = (d, i) => {
+    const col = document.createElement('span');
+    col.className = 'odo-col';
+    const strip = document.createElement('span');
+    strip.className = 'odo-strip';
+    strip.innerHTML = Array.from({ length: 10 }, (_, n) => `<span>${n}</span>`).join('');
+    strip.style.setProperty('--digit', d);
+    strip.style.setProperty('--odo-delay', `${i * 90}ms`);
+    col.appendChild(strip);
+    return col;
+  };
+  const counted = [];
+  document.querySelectorAll(numSel).forEach(el => {
     const first = el.firstChild;
-    if (!first || first.nodeType !== 3 || !/^\d+/.test(first.nodeValue.trim())) return;
+    if (!first || first.nodeType !== 3 || !/\d/.test(first.nodeValue)) return;
     const text = first.nodeValue.trim();
-    const digits = text.match(/^\d+/)[0];
-    const rest = text.slice(digits.length);
-    el.setAttribute('aria-label', el.textContent.trim());
+    el.setAttribute('aria-label', el.textContent.trim().replace(/\s+/g, ' '));
     const odo = document.createElement('span');
     odo.className = 'odo';
     odo.setAttribute('aria-hidden', 'true');
-    [...digits].forEach((d, i) => {
-      const col = document.createElement('span');
-      col.className = 'odo-col';
-      const strip = document.createElement('span');
-      strip.className = 'odo-strip';
-      strip.innerHTML = Array.from({ length: 10 }, (_, n) => `<span>${n}</span>`).join('');
-      strip.style.setProperty('--digit', d);
-      strip.style.setProperty('--odo-delay', `${i * 90}ms`);
-      col.appendChild(strip);
-      odo.appendChild(col);
+    let col = 0, buf = '';
+    const flush = () => { if (buf) { odo.appendChild(document.createTextNode(buf)); buf = ''; } };
+    [...text].forEach(ch => {
+      if (/\d/.test(ch)) { flush(); odo.appendChild(makeCol(ch, col++)); }
+      else buf += ch;
     });
-    if (rest) odo.appendChild(document.createTextNode(rest));
+    flush();
     el.replaceChild(odo, first);
+    counted.push(el);
   });
   const statObserver = new IntersectionObserver(entries => {
     entries.forEach(({ isIntersecting, target }) => {
@@ -68,5 +101,5 @@
       target.classList.add('is-counted');
     });
   }, { threshold: 0.4 });
-  document.querySelectorAll('.hero-stats').forEach(s => statObserver.observe(s));
+  counted.forEach(el => statObserver.observe(el));
 })();
