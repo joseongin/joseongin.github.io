@@ -100,7 +100,7 @@
     if (!book) return;
     const real = book.querySelectorAll('.cert-page').length - 1;  // 마지막 장은 첫 장 복사본(이음매 없는 반복용)
     let pf = null, timer = null, visible = false;
-    const AUTO = 3200, SLOW = 1250, FAST = 650;
+    const AUTO = 2000, SLOW = 900, FAST = 480;
     const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
     const turn = fast => {
       if (!pf || pf.getState() !== 'read') return;
