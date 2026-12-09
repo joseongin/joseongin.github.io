@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-fouc"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-hover"/>
 <style>
 
 /* 홈 첫 화면 */
@@ -313,7 +313,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.quote-src:hover { color: var(--gold-d); }
+@media (hover: hover) { .quote-src:hover { color: var(--gold-d); } }
 .intro-split-visual-tag {
   display: block;
   padding: 11px 16px;
@@ -338,7 +338,7 @@
   display: inline-flex; align-items: center; gap: 6px;
   font-size: .8rem; font-weight: 650; color: var(--navy-2); margin-top: 10px;
 }
-.intro-card-h:hover .intro-card-h-arrow { color: var(--gold-d); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .intro-card-h:hover .intro-card-h-arrow { color: var(--gold-d); text-decoration: underline; text-underline-offset: 4px; } }
 
 /* ══════════════════════════════════════
    WHY — 이유 3카드 그리드 (이미지 포함)
@@ -374,7 +374,8 @@
   transition: var(--tr);
   text-decoration: none; position: relative; overflow: hidden;
 }
-.case-card:hover, .case-card:focus-visible { background: var(--navy-2); }
+.case-card:focus-visible { background: var(--navy-2); }
+@media (hover: hover) { .case-card:hover { background: var(--navy-2); } }
 .case-card-top { display: flex; align-items: center; justify-content: space-between; }
 .case-card-cat {
   font-size: .8rem; font-weight: 600;
@@ -396,7 +397,7 @@
   display: inline-flex; align-items: center; gap: 5px;
   align-self: flex-start; margin-top: 4px;
 }
-.case-card:hover .case-card-link { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .case-card:hover .case-card-link { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* 5번째, 6번째 카드: 하단 줄 */
 .case-card--wide { grid-column: span 1; }
@@ -616,7 +617,7 @@
 
 @media (max-width: 540px) {
   .hero-title { font-size: clamp(2.05rem, 8.25vw, 2.8rem); }
-  .hero-proof { gap: 5px; flex-wrap: nowrap; }
+  .hero-proof { gap: 5px; }
   .hero-proof span { padding: 5px 9px; font-size: .7rem; }
   .hero-stat { padding-block: 14px; }
   .hero-stat-num { font-size: 1.45rem; }
