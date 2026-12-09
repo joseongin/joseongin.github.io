@@ -2,6 +2,8 @@
    조성인안경원 — 공통 컴포넌트
 ============================================================ */
 (function () {
+  const isHome = document.body?.classList.contains('home-page');
+  const bookingUrl = 'https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place';
 
   /* ── NAV HTML (영문 + 드롭다운) ── */
   const NAV_HTML = `
@@ -68,6 +70,7 @@
 
     </nav>
 
+    ${isHome ? `<a href="${bookingUrl}" target="_blank" class="nav-booking" aria-label="네이버 예약하기">예약하기</a>` : ''}
     <button class="hamburger" id="hbg" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -95,7 +98,7 @@
     <a href="cases.html"  class="drawer-link">Case Studies</a>
     <a href="contact.html" class="drawer-link">Contact</a>
 
-    <a href="https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place"
+    <a href="${bookingUrl}"
        target="_blank" class="drawer-cta">예약하기</a>
   </div>
 </div>
@@ -131,7 +134,7 @@
   /* ── FLOATING (네이버 예약 단일) ── */
   const FLOAT_HTML = `
 <div class="float-group" id="floatG">
-  <a href="https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place"
+  <a href="${bookingUrl}"
      target="_blank" class="float-main" title="네이버 예약하기">
     <span class="float-main-ico">N</span>
     <span class="float-main-lbl">예약</span>
@@ -146,7 +149,7 @@
       <strong>조성인안경원</strong>
       <span>정밀한 시력검사 · 0507-1439-0078</span>
     </div>
-    <a href="https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place"
+    <a href="${bookingUrl}"
        target="_blank" class="sticky-bar-btn">예약하기</a>
   </div>
 </div>`;
@@ -162,7 +165,7 @@
       <p>원하시는 날짜와 시간을 선택하면 즉시 예약이 완료됩니다</p>
     </div>
     <div class="modal-opts">
-      <a href="https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place"
+      <a href="${bookingUrl}"
          target="_blank" class="modal-opt opt-naver">
         <div class="modal-opt-l">
           <span class="modal-opt-ico">N</span>
@@ -200,7 +203,7 @@
     const tickerSlot = document.getElementById('ticker-slot');
     if (tickerSlot) tickerSlot.outerHTML = TICKER_HTML;
     document.body.insertAdjacentHTML('beforeend',
-      FLOAT_HTML + STICKY_HTML + MODAL_HTML + FOOTER_HTML
+      FLOAT_HTML + (isHome ? '' : STICKY_HTML) + MODAL_HTML + FOOTER_HTML
     );
   });
 })();
