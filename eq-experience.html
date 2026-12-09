@@ -160,7 +160,12 @@
   text-align: center;
 }
 .journey-card:hover { border-top-color: var(--gold); }
-.journey-icon { font-size: 2rem; margin-bottom: 14px; }
+.journey-icon {
+  width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--bdr); background: var(--off);
+}
+.journey-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .journey-label { font-size: .7rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 8px; }
 .journey-title { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
 .journey-desc { font-size: .83rem; color: var(--sub); line-height: 1.7; word-break: keep-all; }
@@ -395,25 +400,25 @@
     </div>
     <div class="journey-grid rv">
       <div class="journey-card">
-        <div class="journey-icon">📋</div>
+        <div class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 15h5"/></svg></div>
         <div class="journey-label">DAY 1</div>
         <div class="journey-title">방문 & 정밀검사</div>
         <div class="journey-desc">문진 → ZEISS 검사 → 자각검사 → 트라이얼 체험. 약 60~90분 소요. 처방값 확정 후 렌즈 주문.</div>
       </div>
       <div class="journey-card">
-        <div class="journey-icon">🔬</div>
+        <div class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></div>
         <div class="journey-label">DAY 3~7</div>
         <div class="journey-title">렌즈 제작 기간</div>
         <div class="journey-desc">맞춤형 렌즈 제작 (ZEISS 공장 직접 발주). 완성 후 자동 연락. 일반 재고 렌즈보다 시간이 더 소요될 수 있습니다.</div>
       </div>
       <div class="journey-card">
-        <div class="journey-icon">👓</div>
+        <div class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c.7-.8 3.3-.8 4 0M3 14l1-6.5h2M21 14l-1-6.5h-2"/></svg></div>
         <div class="journey-label">COMPLETION</div>
         <div class="journey-title">완성 & 최종 피팅</div>
         <div class="journey-desc">렌즈미터 완성 검사 → 안경테 피팅 → 착용감 최종 확인. 광학중심 재검증 포함.</div>
       </div>
       <div class="journey-card">
-        <div class="journey-icon">🔄</div>
+        <div class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M5 3.5v4h4M19 20.5v-4h-4"/></svg></div>
         <div class="journey-label">WEEK 1~2</div>
         <div class="journey-title">재방문 미세 조정</div>
         <div class="journey-desc">착용 후 1~2주 내 재방문으로 미세 피팅 조정 및 적응 상태 점검. 무상으로 제공됩니다.</div>
