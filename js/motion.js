@@ -99,25 +99,29 @@
     const ticks = [...box.querySelectorAll('.cert-ticks i')];
     if (cards.length < 2) return;
     let order = cards.slice(), timer = null, front = 0;
+    let busy = false;
     const step = () => {
+      if (busy) return;
+      busy = true;
       const top = order[0];
-      top.classList.add('is-leaving');
+      top.classList.add('is-turning');
       order = order.slice(1).concat(top);
       order.forEach((c, i) => { if (c !== top) c.dataset.pos = i; });
       front = (front + 1) % cards.length;
       ticks.forEach((t, i) => t.classList.toggle('on', i === front));
-      setTimeout(() => {
-        top.style.transition = 'none';
-        top.classList.remove('is-leaving');
+      top.addEventListener('animationend', function done(ev) {
+        if (ev.target !== top) return;
+        top.removeEventListener('animationend', done);
+        top.classList.add('is-parking');
+        top.classList.remove('is-turning');
         top.dataset.pos = order.length - 1;
-        top.style.opacity = '0';
         void top.offsetWidth;
-        top.style.transition = '';
-        top.style.opacity = '';
-      }, 720);
+        top.classList.remove('is-parking');
+        busy = false;
+      });
     };
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(step, 2600);
+      if (e.isIntersecting && !timer) timer = setInterval(step, 2900);
       else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0.35 }).observe(box);
   });
