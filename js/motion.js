@@ -13,7 +13,7 @@
   };
 
   /* 1. 부드러운 스크롤 (마우스를 쓰는 PC에서만) */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (!mobileMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
     s.async = true;
@@ -120,11 +120,21 @@
     const AUTO = 2000, SLOW = 900, FAST = 480;
     const threshold = mobileMotion.matches ? 0.55 : 0.3;
     const idleDelay = mobileMotion.matches ? 350 : 260;
+    let touching = false;
     let lastScroll = 0;
+    const updateTouch = event => {
+      touching = event.touches.length > 0;
+      if (visible) lastScroll = performance.now();
+    };
+    if (mobileMotion.matches) {
+      for (const event of ['touchstart', 'touchend', 'touchcancel']) {
+        window.addEventListener(event, updateTouch, { passive: true });
+      }
+    }
     window.addEventListener('scroll', () => { if (visible) lastScroll = performance.now(); }, { passive: true });
     const turn = fast => {
       if (!pf || document.hidden || pf.getState() !== 'read') return;
-      if (!fast && (!visible || performance.now() - lastScroll < idleDelay)) return;
+      if (!fast && (!visible || touching || performance.now() - lastScroll < idleDelay)) return;
       pf.getSettings().flippingTime = fast ? FAST : SLOW;
       pf.flipNext('bottom');
     };
@@ -135,7 +145,7 @@
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
         usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches, maxShadowOpacity: .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
-        mobileScrollSupport: true
+        mobileScrollSupport: true, renderOnDemand: mobileMotion.matches
       });
       pf.loadFromHTML(book.querySelectorAll('.cert-page'));
       book.classList.add('is-ready');
@@ -159,7 +169,10 @@
       // 스크롤이 멈춘 뒤에 첫 장을 넘김 (스크롤과 동시에 움직이면 폰에서 끊겨 보임)
       const wait = () => {
         const idle = performance.now() - lastScroll;
-        if (idle < idleDelay) { kickT = setTimeout(wait, idleDelay + 20 - idle); return; }
+        if (touching || idle < idleDelay) {
+          kickT = setTimeout(wait, touching ? idleDelay : idleDelay + 20 - idle);
+          return;
+        }
         turn(false); restart();
       };
       kickT = setTimeout(wait, 350);
@@ -170,7 +183,7 @@
       const ready = Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => {}) : null)));
       if (window.St) { ready.then(build); return; }
       const sc = document.createElement('script');
-      sc.src = 'js/vendor/page-flip.browser.js';
+      sc.src = 'js/vendor/page-flip.browser.js?v=2';
       sc.onload = () => ready.then(build);
       document.head.appendChild(sc);
     };
@@ -265,6 +278,8 @@
     };
 
     const requestFrames = (set, target) => {
+      const limit = set.mobile ? 3 : 6;
+      if (set.pending >= limit) return;
       const step = set.mobile ? 2 : 1;
       const nearby = [target];
       for (let offset = step; offset <= 10; offset += step) {
@@ -273,7 +288,7 @@
       const priority = [...nearby.slice(0, 3), ...anchorFrames, ...nearby.slice(3)];
       if (!set.mobile) priority.push(...desktopFrames);
       for (const index of priority) {
-        if (set.pending >= (set.mobile ? 3 : 6)) break;
+        if (set.pending >= limit) break;
         if (index < 0 || index > lastFrame || set.requested.has(index)) continue;
         set.requested.add(index);
         set.pending++;
@@ -321,8 +336,10 @@
         current = -1;
       }
       const r = ipf.getBoundingClientRect();
-      const span = Math.max(1, r.height - pinHeight);
-      const p = Math.min(1, Math.max(0, -r.top / span));
+      const inFlow = mobileMotion.matches;
+      const distance = inFlow ? pinHeight * 0.88 : Math.max(1, r.height - pinHeight);
+      const start = inFlow ? pinHeight * 0.64 : 0;
+      const p = Math.min(1, Math.max(0, (start - r.top) / distance));
       const step = sequence.mobile ? 2 : 1;
       const target = Math.round(Math.min(1, p / 0.86) * lastFrame / step) * step;
       requestFrames(sequence, target);
@@ -331,7 +348,7 @@
       parts.forEach((el, i) => {
         if (!el) return;
         const show = seen && p >= marks[i];
-        if (!sequence.mobile || show) el.classList.toggle('on', show);
+        if (!inFlow || show) el.classList.toggle('on', show);
       });
     };
     const queue = () => {

@@ -213,7 +213,6 @@
 .ipf.is-js .ipf-title { transition-delay: .08s; }
 .ipf.is-js .on { opacity: 1 !important; transform: none !important; }
 @media (max-width: 820px) {
-  .ipf.is-js { height: 240vh; }
   .ipf-poster img, .ipf-canvas { top: var(--nav-h); height: min(100vw, 52svh); object-position: 50% 50%; }
   .ipf-shade { background: linear-gradient(0deg, #1b1414 calc(100% - var(--nav-h) - min(100vw, 52svh) + 2px), rgb(27 20 20 / 0) calc(100% - var(--nav-h) - min(100vw, 52svh) + 70px)); }
   .ipf-copy { top: calc(var(--nav-h) + min(100vw, 52svh) + 8px); bottom: auto; transform: none; left: var(--px); right: var(--px); width: auto; }
@@ -694,7 +693,8 @@
 @media (hover: none), (max-width: 820px) {
   .hero-video { animation: none !important; }
   .hero-bg { animation: none; }
-  .ipf.is-js { height: 200vh; height: 200svh; }
+  .ipf.is-js { height: auto; }
+  .ipf.is-js .ipf-pin { position: relative; }
   .motion-ready .bp-plate { clip-path: none; opacity: calc(1 - var(--swap, 0)); }
   .motion-ready .bp-lines { clip-path: none; filter: none; }
   .motion-ready .bp-scan { display: none; }
@@ -1082,8 +1082,8 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-smooth"></script>
-<script src="js/vendor/page-flip.browser.js"></script>
-<script src="js/motion.js?v=17"></script>
+<script src="js/vendor/page-flip.browser.js?v=2"></script>
+<script src="js/motion.js?v=18"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');
