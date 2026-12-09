@@ -381,20 +381,15 @@
 }
 .cert-photo {
   position: relative;
-  aspect-ratio: 11 / 8;
-  container-type: inline-size;
+  aspect-ratio: 2415 / 1357;
   overflow: hidden;
-  background: var(--navy);
+  background: var(--g100);
 }
 .cert-photo img {
-  position: absolute;
-  top: 50%; left: 50%;
   display: block;
-  width: 143%; max-width: none; height: auto;
-  filter: saturate(.5) sepia(.08) brightness(.98) contrast(1.02);
-  transform: translate(-49.48%, -49.22%);
-  /* 원본 액자의 사다리꼴 원근 보정 */
-  transform: translate(-49.48%, -49.22%) perspective(200cqw) rotateX(-7.5deg) rotateY(-2.9deg) rotateZ(.07deg);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 /* 발행처 배지 */
 .cert-issuer {
