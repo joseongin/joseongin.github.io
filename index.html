@@ -713,6 +713,17 @@
   to { scale: 1; }
 }
 
+@keyframes wavefront-overlay {
+  0%, 100% { opacity: 0; }
+  20%, 38% { opacity: .96; }
+}
+
+@keyframes wavefront-sweep {
+  from { transform: translateX(0); opacity: 0; }
+  20%, 72% { opacity: .8; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
 @keyframes home-measure-line {
   from { opacity: 0; transform: scaleX(.12); }
   22% { opacity: .68; }
@@ -732,7 +743,7 @@
   .hero-bg { animation: none; }
   .ipf.is-js { height: auto; }
   .ipf.is-js .ipf-pin { position: relative; }
-  .ipf-canvas, .motion-ready .bp-plate, .motion-ready .bp-scan { display: none; }
+  .ipf-canvas { display: none; }
   .ipf-video { display: block; }
   .ipf-video-play:not([hidden]) { display: grid; }
   .motion-ready .bp-photo { transform: none; }
@@ -757,9 +768,21 @@
       background: #b9a68c; transform-origin: left;
       animation: home-measure-line .62s var(--arrive) var(--home-delay) both;
     }
-    .home-arrived:is(.why-card-img, .bp-stage) > img {
+    .home-arrived.why-card-img > img {
       animation: home-photo-settle .84s var(--arrive);
     }
+    .motion-ready .bp-plate { opacity: 0; clip-path: none; pointer-events: none; }
+    .motion-ready .bp-lines { clip-path: none; filter: none; }
+    .motion-ready .bp-scan {
+      inset: 0; width: auto; margin: 0; opacity: 0;
+      background: none; box-shadow: none;
+    }
+    .motion-ready .bp-scan::before {
+      content: ''; position: absolute; inset: 7% auto 7% 0; width: 2px;
+      background: linear-gradient(transparent, #e9d5ba 24%, #faf3e8 54%, transparent);
+    }
+    .bp-ready.home-arrived .bp-plate { animation: wavefront-overlay 1.48s ease-in-out both; }
+    .bp-ready.home-arrived .bp-scan { animation: wavefront-sweep .94s ease-in-out .42s both; }
   }
 }
 </style>
@@ -1144,7 +1167,7 @@
 
 <script src="js/components.js?v=20261209-mobile-nav"></script>
 <script src="js/common.js?v=20261209-native"></script>
-<script src="js/motion.js?v=22"></script>
+<script src="js/motion.js?v=23"></script>
 <script src="js/home-video.js?v=2"></script>
 </body>
 </html>

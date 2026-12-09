@@ -20,6 +20,14 @@
       }
     }, { rootMargin: '96px 0px' });
     homeArrivals.forEach(section => {
+      if (section.classList.contains('bp-stage')) {
+        const images = [...section.querySelectorAll('img')];
+        const markReady = () => {
+          if (images.every(img => img.complete && img.naturalWidth)) section.classList.add('bp-ready');
+        };
+        images.forEach(img => img.addEventListener('load', markReady, { once: true }));
+        markReady();
+      }
       enter.observe(section);
       leave.observe(section);
     });
@@ -130,66 +138,70 @@
     if (real < 2) return;
     const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
     let pf = null, timer = null, visible = false;
-    const AUTO = 2000, SLOW = 900, FAST = 480, ARRIVAL = 760;
+    const mobileBook = mobileMotion.matches;
+    const autoInterval = mobileBook ? 3200 : 2000;
+    const idleDelay = mobileBook ? 460 : 260;
+    const arrivalTime = mobileBook ? 640 : 760;
+    const manualTime = mobileBook ? 580 : 480;
+    const autoTime = mobileBook ? 720 : 900;
     const enterRatio = 0.32, leaveRatio = 0.08;
-    const idleDelay = mobileMotion.matches ? 350 : 260;
     let touching = false;
     let lastScroll = 0;
-    let arrivalCorner = null, turningOnArrival = false, manualTurn = false;
+    let arrivalCorner = null, manualTurn = false;
     let preparation;
     const isIdle = () => !touching && performance.now() - lastScroll >= idleDelay;
     const updateTouch = event => {
       touching = event.touches.length > 0;
       if (visible) lastScroll = performance.now();
     };
-    if (mobileMotion.matches) {
+    if (mobileBook) {
       for (const event of ['touchstart', 'touchend', 'touchcancel']) {
         window.addEventListener(event, updateTouch, { passive: true });
       }
     }
     window.addEventListener('scroll', () => {
-      if (!visible) return;
-      lastScroll = performance.now();
-      if (mobileMotion.matches && !turningOnArrival && pf?.getState() === 'flipping') {
-        pf.getRender().finishAnimation();
-      }
+      if (visible) lastScroll = performance.now();
     }, { passive: true });
     const turn = (duration, corner = 'bottom') => {
       if (!pf || document.hidden || pf.getState() !== 'read') return false;
-      const settings = pf.getSettings();
-      settings.flippingTime = duration;
-      settings.drawShadow = !mobileMotion.matches || duration === ARRIVAL;
+      pf.getSettings().flippingTime = duration;
       pf.flipNext(corner);
       return pf.getState() === 'flipping';
     };
     const restart = () => {
       clearInterval(timer);
       timer = visible && pf && !document.hidden ? setInterval(() => {
-        if (!arrivalCorner && isIdle()) turn(SLOW);
-      }, AUTO) : null;
+        if (!arrivalCorner && isIdle()) turn(autoTime);
+      }, autoInterval) : null;
     };
     const turnOnArrival = () => {
-      if (!visible || !arrivalCorner || !turn(ARRIVAL, arrivalCorner)) return;
+      if (!visible || !arrivalCorner || !turn(arrivalTime, arrivalCorner)) return;
       arrivalCorner = null;
-      turningOnArrival = true;
     };
     const build = () => {
       const st = book.getBoundingClientRect();
       pf = new window.St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
-        usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches,
-        maxShadowOpacity: mobileMotion.matches ? .2 : .38,
-        flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
-        mobileScrollSupport: true, renderOnDemand: true
+        usePortrait: true, showCover: false, drawShadow: true,
+        maxShadowOpacity: mobileBook ? .16 : .38,
+        flippingTime: autoTime, useMouseEvents: false, showPageCorners: false, autoSize: true,
+        mobileScrollSupport: true, renderOnDemand: true, easePageTurns: mobileBook
       });
       pf.loadFromHTML(book.querySelectorAll('.cert-page'));
       book.classList.add('is-ready');
       // 처음 만든 크기를 기준으로, 화면 크기가 바뀌면 통째로 확대/축소
-      const W0 = st.width;
-      book.style.width = W0 + 'px'; book.style.height = st.height + 'px';
+      const initialWidth = st.width;
+      book.style.width = initialWidth + 'px'; book.style.height = st.height + 'px';
       book.style.transformOrigin = '0 0';
-      const fit = () => { const w = book.parentElement.getBoundingClientRect().width; book.style.transform = `scale(${w / W0})`; };
-      window.addEventListener('resize', fit);
+      const stage = book.parentElement;
+      const fit = width => {
+        book.style.transform = Math.abs(width - initialWidth) < .5 ? '' : 'scale(' + width / initialWidth + ')';
+      };
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(stage);
+      } else {
+        window.addEventListener('resize', () => fit(stage.getBoundingClientRect().width));
+      }
       pf.on('flip', e => {
         mark(e.data);
         if (e.data >= real) setTimeout(() => {
@@ -198,9 +210,7 @@
         }, 30);
       });
       pf.on('changeState', event => {
-        if (event.data !== 'read') return;
-        turningOnArrival = false;
-        if (arrivalCorner) requestAnimationFrame(turnOnArrival);
+        if (event.data === 'read' && arrivalCorner) requestAnimationFrame(turnOnArrival);
       });
     };
 
@@ -208,7 +218,7 @@
       if (preparation) return;
       const library = window.St?.PageFlip ? Promise.resolve() : new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'js/vendor/page-flip.browser.js?v=2';
+        script.src = 'js/vendor/page-flip.browser.js?v=3';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
@@ -236,7 +246,7 @@
     function advance() {
       arrivalCorner = null;
       if (!pf) { manualTurn = true; prepare(); return; }
-      turn(FAST);
+      turn(manualTime);
       restart();
     }
     box.setAttribute('role', 'button');

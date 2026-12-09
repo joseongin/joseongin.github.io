@@ -17,6 +17,15 @@ requestRender() {
 }
 startAnimation(frames, duration, onAnimateEnd) {
   this.finishAnimation();
+  if (this.setting.easePageTurns && frames.length > 1) {
+    const last = frames.length - 1;
+    frames = frames.map((_, index) => {
+      const progress = index / last;
+      const eased = progress * progress * (3 - 2 * progress);
+      return frames[Math.round(eased * last)];
+    });
+    duration = this.setting.flippingTime;
+  }
   this.animation = {
     frames, duration, durationFrame: duration / frames.length, onAnimateEnd,
     startedAt: this.setting.renderOnDemand ? null : this.timer
