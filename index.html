@@ -331,6 +331,49 @@
   display: block;
   width: 100%; height: auto;
 }
+/* ZEISS 장비: 설계도 → 실제 장비 (스크롤에 맞춰 바뀜, js/motion.js) */
+.bp-stage { position: relative; overflow: hidden; background: #fff; }
+.bp-stage .bp-photo { display: block; width: 100%; height: auto; }
+.bp-plate, .bp-scan { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion-ready .bp-plate {
+    --ink: 214 226 240;
+    position: absolute; inset: 0; display: block;
+    background-color: #182433;
+    background-image:
+      linear-gradient(rgb(var(--ink) / .13) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink) / .13) 1px, transparent 1px),
+      linear-gradient(rgb(var(--ink) / .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--ink) / .05) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    background-position: -1px -1px;
+    clip-path: inset(0 0 0 calc(var(--swap, 0) * 100%));
+  }
+  .motion-ready .bp-plate::before, .motion-ready .bp-plate::after {
+    content: ''; position: absolute; width: 22px; height: 22px; pointer-events: none;
+    border: 1px solid rgb(var(--ink) / .55);
+  }
+  .motion-ready .bp-plate::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+  .motion-ready .bp-plate::after { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+  .motion-ready .bp-lines {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    clip-path: inset(0 calc((1 - var(--draw, 0)) * 100%) 0 0);
+    filter: drop-shadow(0 0 3px rgb(var(--ink) / .35));
+  }
+  .motion-ready .bp-photo {
+    transform: scale(calc(1.04 - var(--swap, 0) * .04));
+    transform-origin: 60% 50%;
+  }
+  .motion-ready .bp-scan {
+    position: absolute; top: 0; bottom: 0; display: block; width: 2px;
+    left: calc(var(--swap, 0) * 100%);
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 18px 4px rgb(160 205 255 / .75), 0 0 2px #fff;
+    opacity: calc(min(var(--swap, 0) * 12, (1 - var(--swap, 0)) * 12, 1));
+    pointer-events: none;
+  }
+}
 .zeiss-band-badge {
   display: block;
   padding: 11px 16px;
@@ -785,7 +828,13 @@
 <section class="zeiss-band">
   <div class="zeiss-band-inner">
     <figure class="zeiss-band-img">
-      <img src="img/zeiss-device-upload.jpg?v=2" width="1024" height="819" alt="ZEISS i.Profiler® plus"/>
+      <div class="bp-stage">
+        <img class="bp-photo" src="img/zeiss-iprofiler.webp?v=1" width="1024" height="819" alt="ZEISS i.Profiler® plus" loading="lazy" decoding="async"/>
+        <div class="bp-plate" aria-hidden="true">
+          <img class="bp-lines" src="img/zeiss-iprofiler-blueprint.webp?v=1" width="1024" height="819" alt="" loading="lazy" decoding="async"/>
+        </div>
+        <span class="bp-scan" aria-hidden="true"></span>
+      </div>
       <figcaption class="zeiss-band-badge">ZEISS i.Profiler plus</figcaption>
     </figure>
     <div class="zeiss-band-content">
@@ -877,7 +926,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-preview"></script>
-<script src="js/motion.js?v=3"></script>
+<script src="js/motion.js?v=4"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');

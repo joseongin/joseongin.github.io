@@ -43,7 +43,7 @@
   });
 
   /* 3. 사진 커튼 열기 */
-  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, [class*="logo"]';
+  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, [class*="logo"]';
   const photos = [...document.querySelectorAll('body img')].filter(img =>
     !img.closest(skip) && !img.closest('.hero-bg') && img.parentElement && img.parentElement.tagName !== 'A'
   );
@@ -63,6 +63,30 @@
     /* 가려진 사진 자체는 화면에 안 잡히므로, 사진을 감싼 칸을 지켜봄 */
     photoObserver.observe(img.parentElement);
   });
+
+  /* 5. 설계도 → 실제 장비: 스크롤 위치에 맞춰 선이 그려지고, 스캔선이 지나가며 사진으로 바뀜 */
+  const morphs = [...document.querySelectorAll('.bp-stage')];
+  if (morphs.length) {
+    const clamp01 = v => Math.min(1, Math.max(0, v));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      morphs.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const start = vh * 0.92;                  /* 아래에서 들어오기 시작할 때 */
+        const end = vh * 0.42 - r.height * 0.5;   /* 화면 가운데보다 조금 위에 왔을 때 */
+        const p = clamp01((start - r.top) / (start - end));
+        el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
+        el.style.setProperty('--swap', clamp01((p - 0.5) / 0.45).toFixed(4));
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
   const numSel = '.hero-stat-num, .cs-stat-n, .spec-num, .ev-stat-num, .stat-num';
