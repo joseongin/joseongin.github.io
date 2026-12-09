@@ -185,6 +185,7 @@
   border: 1px solid var(--bdr);
 }
 .intro-photo {
+  overflow: hidden;
   aspect-ratio: 4 / 3;
   background: radial-gradient(ellipse at 50% 46%, #faf7f1, #e7e1d7 82%);
 }
@@ -463,9 +464,6 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero-bg { animation: home-film-open .54s var(--arrive) backwards; }
   .hero-main .hero-text-box > :not(:focus-within) { animation: none; }
-  .hero-main .hero-text-box > .hero-title {
-    animation: home-copy-in .44s var(--arrive) 70ms backwards;
-  }
   .reveal-in:not(:focus-within) {
     --arrive-x: 0px;
     --arrive-y: 7px;
@@ -484,6 +482,61 @@
     pointer-events: none;
     animation: home-measure-line .52s var(--arrive) both;
   }
+}
+
+/* ══════════════════════════════════════
+   MOTION — 첫 화면 연출, 사진 커튼, 숫자 굴리기
+══════════════════════════════════════ */
+.hero-title-line { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero-line-in { display: block; }
+.zeiss-band-img { overflow: hidden; }
+.odo { display: inline-flex; align-items: baseline; }
+.odo-col { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: -.08em; }
+.odo-strip { display: flex; flex-direction: column; transform: translateY(calc(var(--digit) * -1em)); }
+.odo-strip > span { display: block; height: 1em; line-height: 1; text-align: center; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-video { animation: hero-drift 22s ease-in-out infinite alternate; }
+  .hero-line-in { animation: hero-line-up 1.05s cubic-bezier(.19,1,.22,1) both; }
+  .hero-title-line:nth-child(1) .hero-line-in { animation-delay: .25s; }
+  .hero-title-line:nth-child(2) .hero-line-in { animation-delay: .38s; }
+  .hero-title-line:nth-child(3) .hero-line-in { animation-delay: .51s; }
+  .hero-tag, .hero-proof, .hero-btns, .hero-film-caption {
+    animation: hero-soft-in .9s cubic-bezier(.19,1,.22,1) both;
+  }
+  .hero-proof { animation-delay: .78s; }
+  .hero-btns { animation-delay: .9s; }
+  .hero-film-caption { animation-delay: 1.1s; }
+
+  .motion-ready .curtain {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.12);
+    transition:
+      clip-path 1.25s cubic-bezier(.77,0,.18,1) var(--curtain-delay, 0ms),
+      transform 1.8s cubic-bezier(.19,1,.22,1) var(--curtain-delay, 0ms);
+  }
+  .motion-ready .curtain.is-open { clip-path: inset(0); transform: scale(1); }
+
+  .motion-ready .odo-strip {
+    transform: translateY(0);
+    transition: transform 1.7s cubic-bezier(.19,1,.22,1) var(--odo-delay, 0ms);
+  }
+  .motion-ready .is-counted .odo-strip { transform: translateY(calc(var(--digit) * -1em)); }
+}
+
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@keyframes hero-line-up {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes hero-soft-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes home-film-open {
@@ -526,9 +579,9 @@
     <div class="hero-body">
       <div class="hero-text-box">
         <h1 class="hero-title">
-          <span class="hero-title-line">안경을 맞춰도</span>
-          <span class="hero-title-line">불편했던 경험,</span>
-          <span class="hero-title-line">이제 다릅니다.</span>
+          <span class="hero-title-line"><span class="hero-line-in">안경을 맞춰도</span></span>
+          <span class="hero-title-line"><span class="hero-line-in">불편했던 경험,</span></span>
+          <span class="hero-title-line"><span class="hero-line-in">이제 다릅니다.</span></span>
         </h1>
         <p class="hero-proof">
           <span>대전보건대 특강 교수</span>
@@ -844,6 +897,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261125-motion"></script>
+<script src="js/motion.js?v=1" defer></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');
