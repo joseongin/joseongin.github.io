@@ -11,7 +11,7 @@
 <meta name="description" content="누진다초점, 고도수, 어린이 근시, 프리즘 교정 등 조성인안경원의 실제 제작·처방 사례를 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-hover"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-scene"/>
 <style>
 /* ══════════════════════════════════════
    CASE STUDIES — 타이포그래피 중심 고급 레이아웃
@@ -177,6 +177,24 @@
 }
 .blog-cta-text p { font-size: .97rem; color: rgba(255,255,255,.55); line-height: 1.8; }
 
+/* 케이스 사진 */
+.cs-photo { margin: 0; }
+.cs-photo img {
+  display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: var(--r); background: var(--g100);
+  outline: 1px solid rgb(0 0 0 / .08); outline-offset: -1px;
+}
+@media (min-width: 1025px) {
+  .cs-item { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 360px); }
+  .cs-photo { grid-column: 3; grid-row: 1; position: sticky; top: calc(var(--nav-h) + 32px); align-self: start; }
+  .cs-content { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 1024px) {
+  .cs-photo { grid-column: 2; margin-bottom: 28px; }
+  .cs-photo img { aspect-ratio: 16 / 10; }
+  .cs-num-col { grid-row: 1 / span 2; }
+}
+
 /* ── Responsive ── */
 @media (max-width: 720px) {
   .cs-item { grid-template-columns: 48px 1fr; gap: 0 24px; padding: 48px 0; }
@@ -236,6 +254,7 @@
         <span class="cs-num">01</span>
         <div class="cs-num-line"></div>
       </div>
+      <figure class="cs-photo"><img src="img/scene/case-01.webp" alt="모니터 앞에서 작업하는 60대 고객" width="1100" height="825" loading="lazy" decoding="async" style="object-position:70% 50%"/></figure>
       <div class="cs-content">
         <div class="cs-eyebrow">
           <span class="cs-category">Progressive Lens</span>
@@ -282,6 +301,7 @@
         <span class="cs-num">02</span>
         <div class="cs-num-line"></div>
       </div>
+      <figure class="cs-photo"><img src="img/scene/case-02.webp" alt="두꺼운 고도수 렌즈가 들어간 안경" width="1100" height="825" loading="lazy" decoding="async" style="object-position:50% 50%"/></figure>
       <div class="cs-content">
         <div class="cs-eyebrow">
           <span class="cs-category">High Power</span>
@@ -328,6 +348,7 @@
         <span class="cs-num">03</span>
         <div class="cs-num-line"></div>
       </div>
+      <figure class="cs-photo"><img src="img/scene/case-03.webp" alt="햇빛 드는 창가의 눈부심 완화 렌즈 안경" width="1100" height="825" loading="lazy" decoding="async" style="object-position:50% 55%"/></figure>
       <div class="cs-content">
         <div class="cs-eyebrow">
           <span class="cs-category">Eye Care</span>
@@ -359,6 +380,7 @@
         <span class="cs-num">04</span>
         <div class="cs-num-line"></div>
       </div>
+      <figure class="cs-photo"><img src="img/scene/case-04.webp" alt="안경사가 아이의 안경을 조정하는 모습" width="1100" height="825" loading="lazy" decoding="async" style="object-position:45% 50%"/></figure>
       <div class="cs-content">
         <div class="cs-eyebrow">
           <span class="cs-category">Myopia Control</span>
@@ -405,6 +427,7 @@
         <span class="cs-num">05</span>
         <div class="cs-num-line"></div>
       </div>
+      <figure class="cs-photo"><img src="img/scene/case-05.webp" alt="야간 운전 중 번지는 맞은편 불빛" width="1100" height="825" loading="lazy" decoding="async" style="object-position:50% 50%"/></figure>
       <div class="cs-content">
         <div class="cs-eyebrow">
           <span class="cs-category">Eye Care · 초고도근시 + 백내장</span>
