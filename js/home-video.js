@@ -6,13 +6,15 @@
   const zeiss = { video: document.getElementById('ipf-video'), visible: false };
   const zeissSection = zeiss.video.closest('.ipf');
   const playButton = zeissSection.querySelector('.ipf-video-play');
-  let zeissFinished = false;
   let zeissManual = false;
+  let zeissPausedByUser = false;
 
   function updatePlayButton() {
-    const needsTap = zeiss.blocked || (reduced.matches && !zeissManual);
-    playButton.hidden = !mobile.matches || !zeiss.visible || document.hidden ||
-      zeiss.failed || zeissFinished || !needsTap;
+    const playing = !zeiss.video.paused && !zeiss.video.ended;
+    playButton.hidden = !mobile.matches || zeiss.failed ||
+      (!reduced.matches && !zeiss.video.hasAttribute('src'));
+    playButton.classList.toggle('is-playing', playing);
+    playButton.setAttribute('aria-label', playing ? 'ZEISS 영상 일시 정지' : 'ZEISS 영상 재생');
   }
 
   function play(scene) {
@@ -41,7 +43,7 @@
   function syncPlayback() {
     let active = null;
     if (!document.hidden) {
-      if (mobile.matches && zeiss.visible && (!reduced.matches || zeissManual)) active = zeiss;
+      if (mobile.matches && zeiss.visible && !zeissPausedByUser && (!reduced.matches || zeissManual)) active = zeiss;
       else if (hero.visible && !reduced.matches) active = hero;
     }
 
@@ -50,7 +52,7 @@
       scene.playRequest = null;
       if (!scene.video.paused) scene.video.pause();
     }
-    if (active && (active !== zeiss || !zeissFinished)) play(active);
+    if (active) play(active);
     updatePlayButton();
   }
 
@@ -64,11 +66,22 @@
     zeissSection.classList.remove('is-video-ready');
     updatePlayButton();
   }, { once: true });
-  zeiss.video.addEventListener('playing', () => zeissSection.classList.add('is-video-ready'));
-  zeiss.video.addEventListener('ended', () => { zeissFinished = zeiss.visible; });
+  zeiss.video.addEventListener('playing', () => {
+    zeissSection.classList.add('is-video-ready');
+    updatePlayButton();
+  });
+  zeiss.video.addEventListener('pause', updatePlayButton);
+  zeiss.video.addEventListener('ended', () => {
+    zeissManual = false;
+    updatePlayButton();
+  });
   playButton.addEventListener('click', () => {
-    zeiss.blocked = false;
-    zeissManual = true;
+    zeissPausedByUser = !zeiss.video.paused;
+    if (!zeissPausedByUser) {
+      zeiss.blocked = false;
+      zeissManual = true;
+      zeiss.visible = true;
+    }
     syncPlayback();
   });
 
@@ -78,7 +91,6 @@
       for (const { target, intersectionRatio: ratio } of entries) {
         const scene = target === hero.video ? hero : zeiss;
         if (scene === zeiss && ratio <= .01) {
-          zeissFinished = false;
           zeissManual = false;
           zeissSection.classList.remove('is-video-ready');
         }
@@ -92,7 +104,12 @@
     observer.observe(zeiss.video);
   }
   mobile.addEventListener('change', syncPlayback);
-  reduced.addEventListener('change', syncPlayback);
+  function syncMotionPreference() {
+    zeiss.video.loop = !reduced.matches;
+    zeissManual = false;
+    syncPlayback();
+  }
+  reduced.addEventListener('change', syncMotionPreference);
   document.addEventListener('visibilitychange', syncPlayback);
-  syncPlayback();
+  syncMotionPreference();
 })();

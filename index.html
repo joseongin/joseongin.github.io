@@ -190,10 +190,17 @@
   .ipf-video { transition: opacity .22s ease-out; }
 }
 .ipf-video-play {
-  display: none; position: absolute; z-index: 1; top: 50%; left: 68%;
-  transform: translate(-50%, -50%); min-height: 44px; padding-inline: 18px;
-  border: 1px solid rgb(243 236 228 / .5); background: #1b1414; color: #f3ece4;
-  font: inherit; white-space: nowrap; cursor: pointer;
+  display: none; position: absolute; z-index: 1; inset: auto var(--px) 12px auto;
+  width: 44px; height: 44px; place-items: center; padding: 0;
+  border: 1px solid rgb(243 236 228 / .55); border-radius: 50%;
+  background: rgb(27 20 20 / .8); color: #f3ece4; cursor: pointer;
+}
+.ipf-video-play::before {
+  content: ''; margin-inline-start: 2px;
+  border-block: 6px solid transparent; border-inline-start: 9px solid currentColor;
+}
+.ipf-video-play.is-playing::before {
+  margin: 0; width: 9px; height: 12px; border: 0; border-inline: 2px solid currentColor;
 }
 .ipf-video-play:focus-visible { outline: 2px solid #f3ece4; outline-offset: 3px; }
 .ipf-shade {
@@ -230,7 +237,6 @@
   .ipf-pin { height: auto; min-height: 0; }
   .ipf-media { position: relative; aspect-ratio: 1; }
   .ipf-poster img, .ipf-canvas, .ipf-video { object-position: center; }
-  .ipf-video-play { left: 50%; }
   .ipf-shade { background: linear-gradient(0deg, #1b1414, transparent 18%); }
   .ipf-copy { position: relative; inset: auto; transform: none; width: auto; padding: 8px var(--px) 28px; }
   .ipf-eyebrow { margin-bottom: 10px; }
@@ -704,8 +710,13 @@
 }
 
 @keyframes home-copy-in {
-  from { opacity: .76; translate: 0 7px; }
+  from { opacity: .7; translate: 0 14px; }
   to { opacity: 1; translate: none; }
+}
+
+@keyframes home-photo-settle {
+  from { scale: 1.055; }
+  to { scale: 1; }
 }
 
 @keyframes home-measure-line {
@@ -728,10 +739,33 @@
   .ipf.is-js { height: auto; }
   .ipf.is-js .ipf-pin { position: relative; }
   .ipf-canvas, .motion-ready .bp-plate, .motion-ready .bp-scan { display: none; }
-  .ipf-video, .ipf-video-play:not([hidden]) { display: block; }
+  .ipf-video { display: block; }
+  .ipf-video-play:not([hidden]) { display: grid; }
   .motion-ready .bp-photo { transform: none; }
   .ipf.is-js .ipf-eyebrow, .ipf.is-js .ipf-title, .ipf.is-js .ipf-stats li {
     opacity: 1; transform: none; transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: none), (max-width: 820px) {
+    .home-arrived:not(:focus-within) > [data-home-copy],
+    .ipf-copy.home-arrived .ipf-stats li {
+      animation: home-copy-in .54s var(--arrive) var(--home-delay, 0ms) backwards;
+    }
+    .home-arrived > [data-home-copy]:nth-child(2) { --home-delay: 90ms; }
+    .ipf-copy.home-arrived .ipf-stats li { --home-delay: 160ms; }
+    .ipf-copy.home-arrived .ipf-stats li:nth-child(2) { --home-delay: 220ms; }
+    .ipf-copy.home-arrived .ipf-stats li:nth-child(3) { --home-delay: 280ms; }
+    .ipf-copy.home-arrived .ipf-stats li { position: relative; }
+    .ipf-copy.home-arrived .ipf-stats li::before {
+      content: ''; position: absolute; inset: -1px 0 auto; height: 1px;
+      background: #b9a68c; transform-origin: left;
+      animation: home-measure-line .62s var(--arrive) var(--home-delay) both;
+    }
+    .home-arrived:is(.why-card-img, .bp-stage) > img {
+      animation: home-photo-settle .84s var(--arrive);
+    }
   }
 }
 </style>
@@ -832,14 +866,14 @@
         <img src="img/ipf/d/097.webp" width="1600" height="900" loading="lazy" decoding="async" alt="ZEISS i.Profiler plus 검안 장비"/>
       </picture>
       <canvas class="ipf-canvas" aria-hidden="true"></canvas>
-      <video id="ipf-video" class="ipf-video" width="540" height="540" data-src="img/ipf/iprofiler-mobile.mp4"
-             preload="none" muted playsinline aria-hidden="true"></video>
+      <video id="ipf-video" class="ipf-video" width="540" height="540" data-src="img/ipf/iprofiler-mobile-loop.mp4"
+             preload="none" loop muted playsinline aria-hidden="true"></video>
       <div class="ipf-shade" aria-hidden="true"></div>
-      <button type="button" class="ipf-video-play" hidden>ZEISS 영상 재생</button>
+      <button type="button" class="ipf-video-play" aria-label="ZEISS 영상 재생" hidden></button>
     </div>
-    <div class="ipf-copy">
-      <p class="ipf-eyebrow">ZEISS i.Profiler plus</p>
-      <h2 class="ipf-title">일반 검사가 놓치는<br>미세한 광학 오차까지</h2>
+    <div class="ipf-copy" data-home-arrival>
+      <p class="ipf-eyebrow" data-home-copy>ZEISS i.Profiler plus</p>
+      <h2 class="ipf-title" data-home-copy>일반 검사가 놓치는<br>미세한 광학 오차까지</h2>
       <ul class="ipf-stats">
         <li><b>1,500</b><span>동공 7mm 안에서 측정하는 지점</span></li>
         <li><b>7차</b><span>고위수차까지 분석</span></li>
@@ -869,9 +903,9 @@
     </div>
   </figure>
   <div class="sr">
-    <div class="intro-split-head">
-      <h2 class="s-title" id="clinical-expertise-title">임상 전문성이<br>만드는 차이</h2>
-      <p class="s-sub">
+    <div class="intro-split-head" data-home-arrival>
+      <h2 class="s-title" id="clinical-expertise-title" data-home-copy>임상 전문성이<br>만드는 차이</h2>
+      <p class="s-sub" data-home-copy>
         안경원은 많습니다. 하지만 20년 임상 경험과 첨단 장비,
         보건대학교 특강 교수의 전문성이 모인 곳은 흔하지 않습니다.
       </p>
@@ -901,8 +935,8 @@
 ══════════════════════════════════════ -->
 <section class="page-sec cases-section">
   <div class="wrap">
-    <div class="s-head sr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px;">
-      <div>
+    <div class="s-head sr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px;" data-home-arrival>
+      <div data-home-copy>
         <h2 class="s-title" style="margin-bottom:0; color:#fff;">실제 제작 사례</h2>
       </div>
       <a href="cases.html" class="btn btn-outline-lt">전체 사례 보기</a>
@@ -975,15 +1009,15 @@
 ══════════════════════════════════════ -->
 <section class="page-sec why-section">
   <div class="wrap">
-    <div class="why-header">
-      <div class="sr">
+    <div class="why-header" data-home-arrival>
+      <div class="sr" data-home-copy>
         <h2 class="s-title" style="margin-bottom:0">왜 조성인안경원인가</h2>
       </div>
       <a href="about.html" class="btn btn-outline sr">자세히 보기</a>
     </div>
     <div class="why-grid">
       <div class="why-card sr">
-        <div class="why-card-img why-card-img--lecture">
+        <div class="why-card-img why-card-img--lecture" data-home-arrival>
           <img loading="lazy" decoding="async" src="img/why-eye-exam.jpg?v=tone1" width="800" height="600" alt="보건대학교 특강 강의 현장"/>
         </div>
         <div class="why-card-body">
@@ -992,7 +1026,7 @@
         </div>
       </div>
       <div class="why-card sr d1">
-        <div class="why-card-img">
+        <div class="why-card-img" data-home-arrival>
           <img loading="lazy" decoding="async" src="img/why-binocular-new.jpg?v=tone1" width="1024" height="768" alt="ZEISS i.Profiler plus 검안실 — 도수가 아닌 적응 설계"/>
         </div>
         <div class="why-card-body">
@@ -1001,7 +1035,7 @@
         </div>
       </div>
       <div class="why-card sr d2">
-        <div class="why-card-img why-card-img--trial">
+        <div class="why-card-img why-card-img--trial" data-home-arrival>
           <img loading="lazy" decoding="async" src="img/why-display.jpg?v=tone1" width="800" height="600" alt="CHARMANT 시험 테 체험형 처방"/>
         </div>
         <div class="why-card-body">
@@ -1019,7 +1053,7 @@
 <section class="zeiss-band">
   <div class="zeiss-band-inner">
     <figure class="zeiss-band-img">
-      <div class="bp-stage">
+      <div class="bp-stage" data-home-arrival>
         <img class="bp-photo" src="img/zeiss-iprofiler.webp?v=tone1" width="1024" height="819" alt="ZEISS i.Profiler® plus" loading="lazy" decoding="async"/>
         <div class="bp-plate" aria-hidden="true">
           <img class="bp-lines" src="img/zeiss-iprofiler-blueprint.webp?v=2" width="1024" height="819" alt="" loading="lazy" decoding="async"/>
@@ -1028,9 +1062,9 @@
       </div>
       <figcaption class="zeiss-band-badge">ZEISS i.Profiler plus</figcaption>
     </figure>
-    <div class="zeiss-band-content">
-      <h2>ZEISS i.Profiler&#174; plus<br>웨이브프론트 정밀 분석</h2>
-      <p>일반 검사가 구면·원주 도수에 그친다면, ZEISS i.Profiler® plus는 눈 전체의 광학적 지도를 그립니다. 야간 빛번짐·눈부심의 실제 원인을 데이터로 특정하고, 처방의 근거를 만듭니다.</p>
+    <div class="zeiss-band-content" data-home-arrival>
+      <h2 data-home-copy>ZEISS i.Profiler&#174; plus<br>웨이브프론트 정밀 분석</h2>
+      <p data-home-copy>일반 검사가 구면·원주 도수에 그친다면, ZEISS i.Profiler® plus는 눈 전체의 광학적 지도를 그립니다. 야간 빛번짐·눈부심의 실제 원인을 데이터로 특정하고, 처방의 근거를 만듭니다.</p>
       <dl class="zeiss-specs sr">
         <div class="zeiss-spec">
           <dt class="zeiss-spec-val">검사 3가지를 한 번에</dt>
@@ -1059,8 +1093,8 @@
 ══════════════════════════════════════ -->
 <section class="quote-band">
   <div class="quote-band-inner">
-    <div class="quote-band-header sr">
-      <div>
+    <div class="quote-band-header sr" data-home-arrival>
+      <div data-home-copy>
         <h2 class="s-title" style="margin-bottom:0">고객의 목소리</h2>
       </div>
       <a href="cases.html" class="btn btn-outline">실제 사례 보기</a>
@@ -1098,9 +1132,9 @@
 ══════════════════════════════════════ -->
 <div class="cta-sec cta-store">
   <div class="wrap sr">
-    <div class="cta-store-inner">
-      <h2>정밀한 시력검사,<br>지금 예약하세요</h2>
-      <div class="cta-store-side">
+    <div class="cta-store-inner" data-home-arrival>
+      <h2 data-home-copy>정밀한 시력검사,<br>지금 예약하세요</h2>
+      <div class="cta-store-side" data-home-copy>
         <p>
           충분한 검사 시간 확보를 위해 예약제로 운영됩니다.<br>
           어떤 불편이든 먼저 상담해드립니다.
@@ -1117,7 +1151,7 @@
 
 <script src="js/components.js?v=20261209-mobile-nav"></script>
 <script src="js/common.js?v=20261209-native"></script>
-<script src="js/motion.js?v=20"></script>
-<script src="js/home-video.js?v=1"></script>
+<script src="js/motion.js?v=21"></script>
+<script src="js/home-video.js?v=2"></script>
 </body>
 </html>

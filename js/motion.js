@@ -6,6 +6,25 @@
   const root = document.documentElement;
   const mobileMotion = window.matchMedia('(hover: none), (max-width: 820px)');
   root.classList.add('motion-ready');
+
+  const homeArrivals = mobileMotion.matches ? document.querySelectorAll('[data-home-arrival]') : [];
+  if (homeArrivals.length) {
+    const enter = new IntersectionObserver(entries => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio >= .2 && !document.hidden) target.classList.add('home-arrived');
+      }
+    }, { rootMargin: '-72px 0px -40px', threshold: .2 });
+    const leave = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) target.classList.remove('home-arrived');
+      }
+    }, { rootMargin: '96px 0px' });
+    homeArrivals.forEach(section => {
+      enter.observe(section);
+      leave.observe(section);
+    });
+  }
+
   /* 페이지가 다 열려 전환 효과가 켜진 뒤에 움직임 시작 */
   const afterReady = fn => {
     const run = () => setTimeout(fn, 180);
