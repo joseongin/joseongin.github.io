@@ -11,7 +11,7 @@
 <meta name="description" content="20년 임상 경력, 보건대학교 특강 교수, 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 
 /* ══════════════════════════════════════
@@ -101,7 +101,7 @@
 }
 .about-hero-tag {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: .7rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase;
   margin-bottom: 24px;
 }
@@ -123,8 +123,8 @@
   display: block;
 }
 .about-hero-desc {
-  font-size: .97rem; color: var(--sub);
-  line-height: 1.95; margin-bottom: 40px;
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); margin-bottom: 40px;
   word-break: keep-all; max-width: 480px;
 }
 .about-hero-desc strong { color: var(--navy); font-weight: 700; }
@@ -156,7 +156,7 @@
   color: var(--navy); letter-spacing: .01em;
 }
 .about-cred-chip-sub {
-  font-size: .72rem; color: var(--sub);
+  font-size: var(--text-caption-size); color: var(--sub);
   margin-left: auto; white-space: nowrap; font-weight: 500;
 }
 
@@ -169,8 +169,8 @@
   max-width: 480px;
 }
 .about-hero-quote p {
-  font-size: .875rem; color: var(--sub);
-  line-height: 1.85; font-style: italic; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); font-style: italic; word-break: keep-all;
 }
 
 /* ══════════════════════════════════════
@@ -194,8 +194,8 @@
 .cred-card:hover::before { transform: scaleX(1); }
 .cred-card:hover { background: var(--off); }
 .cred-card-num {
-  font-size: .62rem; font-weight: 700; color: var(--gold);
-  letter-spacing: .16em; margin-bottom: 16px; display: block;
+  font-size: var(--text-caption-size); font-weight: 700; color: var(--gold);
+  letter-spacing: .06em; margin-bottom: 16px; display: block;
 }
 .cred-card-icon {
   width: 40px; height: 40px;
@@ -216,8 +216,8 @@
   line-height: 1.45; margin-bottom: 10px; word-break: keep-all;
 }
 .cred-card p {
-  font-size: .82rem; color: var(--sub);
-  line-height: 1.82; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* ══════════════════════════════════════
@@ -280,7 +280,7 @@
   background: var(--navy);
 }
 .lecture-caption {
-  font-size: .8rem; font-weight: 550; line-height: 1.45;
+  font-size: var(--text-caption-size); font-weight: 550; line-height: 1.45;
   color: var(--white); word-break: keep-all;
 }
 .lecture-gallery-actions { display: flex; align-items: center; flex-shrink: 0; gap: 2px; }
@@ -323,7 +323,7 @@
   margin-bottom: 20px;
 }
 .lecture-feature-body .s-sub--lt {
-  margin-bottom: 32px; font-size: .92rem;
+  margin-bottom: 32px; font-size: var(--text-body-size);
 }
 
 /* 강의 포인트 리스트 */
@@ -346,7 +346,7 @@
   border: 1px solid rgb(var(--accent-rgb) / .3);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  font-size: .65rem; font-weight: 700;
+  font-size: var(--text-caption-size); font-weight: 700;
   color: var(--gold-l);
 }
 .lpt h4 {
@@ -354,8 +354,8 @@
   margin-bottom: 4px; line-height: 1.4; word-break: keep-all;
 }
 .lpt p {
-  font-size: .8rem; color: rgba(255,255,255,.5);
-  line-height: 1.72; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* ══════════════════════════════════════
@@ -414,11 +414,11 @@
   display: flex; flex-direction: column;
 }
 .cert-issuer-name {
-  font-size: .78rem; font-weight: 700; color: #fff;
+  font-size: var(--text-caption-size); font-weight: 700; color: #fff;
   letter-spacing: -.01em; line-height: 1.3;
 }
 .cert-issuer-sub {
-  font-size: .65rem; color: rgba(255,255,255,.42);
+  font-size: var(--text-caption-size); color: var(--text-on-dark);
   letter-spacing: .04em;
 }
 
@@ -458,8 +458,8 @@
   margin-bottom: 3px; line-height: 1.4; word-break: keep-all;
 }
 .cert-item p {
-  font-size: .79rem; color: var(--sub);
-  line-height: 1.7; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 /* 수료일 */
 .cert-date-badge {
@@ -469,7 +469,7 @@
   background: var(--navy);
   border-radius: 4px;
   color: var(--gold-l);
-  font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
 }
 
 /* ══════════════════════════════════════
@@ -494,7 +494,7 @@
 .phil-num { font-size: .62rem; font-weight: 700; color: var(--gold); letter-spacing: .14em; margin-bottom: 14px; display: block; }
 .phil-mark { font-size: 1.7rem; color: var(--navy); display: block; margin-bottom: 16px; line-height: 1; }
 .phil-card h3 { font-size: .97rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.42; word-break: keep-all; }
-.phil-card p { font-size: .82rem; color: var(--sub); line-height: 1.85; word-break: keep-all; }
+.phil-card p { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ══════════════════════════════════════
    §6 TIMELINE
@@ -524,8 +524,8 @@
   margin-bottom: 5px; word-break: keep-all; line-height: 1.45;
 }
 .tl-desc {
-  font-size: .82rem; color: var(--sub);
-  line-height: 1.75; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* ══════════════════════════════════════
@@ -619,9 +619,9 @@
       <h2 class="about-hero-name">조성인</h2>
       <span class="about-hero-name-en">Jo Seong-in · Optician</span>
       <p class="about-hero-desc">
-        보건대학교 안경광학과 특강 교수이자<br>
-        <strong>20년 임상 경험의 전문 안경사</strong>로서,<br>
-        단 한 번의 검안에서도 다름이 느껴지는<br>
+        보건대학교 안경광학과 특강 교수이자<br class="prose-break">
+        <strong>20년 임상 경험의 전문 안경사</strong>로서,<br class="prose-break">
+        단 한 번의 검안에서도 다름이 느껴지는<br class="prose-break">
         정밀 처방을 이어가고 있습니다.
       </p>
 
@@ -745,9 +745,9 @@
       <h2 class="s-title s-title--lt" style="margin-bottom:16px; font-size:clamp(1.7rem,2.6vw,2.4rem);">
         보건대학교<br>안경광학과 특강 교수
       </h2>
-      <p class="s-sub s-sub--lt" style="margin-bottom:32px; font-size:.9rem;">
-        미래의 안경사를 교육하는 특강 교수로서,<br>
-        최신 임상 사례와 검안 이론을 실무에 접목한<br>
+      <p class="s-sub s-sub--lt" style="margin-bottom:32px;">
+        미래의 안경사를 교육하는 특강 교수로서,<br class="prose-break">
+        최신 임상 사례와 검안 이론을 실무에 접목한<br class="prose-break">
         강의를 진행합니다.
       </p>
 
@@ -932,7 +932,7 @@
   <div class="wrap rv" style="position:relative;z-index:1;">
     <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;color:var(--gold-l);margin-bottom:14px;text-transform:uppercase;">Reservation</p>
     <h2 style="font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.028em;margin-bottom:12px;word-break:keep-all;">조성인 안경사에게 직접 검안받아 보세요</h2>
-    <p style="font-size:.95rem;color:rgba(255,255,255,.52);line-height:1.85;margin-bottom:32px;word-break:keep-all;">충분한 검사 시간 확보를 위해 예약제로 운영됩니다.</p>
+    <p style="font-size:var(--text-body-size);color:var(--text-on-dark);line-height:var(--text-leading);margin-bottom:32px;word-break:keep-all;">충분한 검사 시간 확보를 위해 예약제로 운영됩니다.</p>
     <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
       <a href="https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place" target="_blank" class="btn btn-gold">예약하기</a>
       <a href="contact.html" class="btn btn-outline-lt">오시는 길 보기</a>

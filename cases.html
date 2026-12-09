@@ -11,7 +11,7 @@
 <meta name="description" content="누진다초점, 고도수, 어린이 근시, 프리즘 교정 등 조성인안경원의 실제 제작·처방 사례를 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ══════════════════════════════════════
    CASE STUDIES — 타이포그래피 중심 고급 레이아웃
@@ -107,18 +107,19 @@
   border-radius: 0 var(--r) var(--r) 0;
 }
 .cs-insight-icon {
-  font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase;
   flex-shrink: 0; padding-top: 2px;
 }
 .cs-insight-text {
-  font-size: .92rem; font-weight: 600; color: var(--navy);
-  line-height: 1.65; word-break: keep-all;
+  font-size: var(--text-body-size); font-weight: 600; color: var(--navy);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 .cs-body {
-  font-size: .9rem; color: var(--sub);
-  line-height: 1.9; word-break: keep-all;
+  max-inline-size: var(--reading-measure);
+  font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* 처방 데이터 칩 */
@@ -127,7 +128,7 @@
   display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 14px;
   background: #fff; border: 1px solid var(--bdr);
-  border-radius: var(--r); font-size: .75rem;
+  border-radius: var(--r); font-size: var(--text-caption-size);
   color: var(--navy); font-weight: 600;
 }
 .cs-tag::before {
@@ -175,7 +176,7 @@
   font-size: 1.5rem; font-weight: 700; color: #fff;
   margin-bottom: 8px; word-break: keep-all; letter-spacing: -.03em;
 }
-.blog-cta-text p { font-size: .97rem; color: rgba(255,255,255,.55); line-height: 1.8; }
+.blog-cta-text p { font-size: var(--text-body-size); color: var(--text-on-dark); line-height: var(--text-leading); }
 
 /* 케이스 사진 */
 .cs-photo { margin: 0; }
@@ -224,7 +225,7 @@
     <div class="page-hero-tag">Case Studies</div>
     <h1 class="page-hero-title">제작 사례</h1>
     <p class="page-hero-sub">
-      실제 고객의 불편을 어떻게 해결했는지,<br>
+      실제 고객의 불편을 어떻게 해결했는지,<br class="prose-break">
       검사·처방·제작의 전 과정을 투명하게 공개합니다.
     </p>
   </div>

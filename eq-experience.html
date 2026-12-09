@@ -11,7 +11,7 @@
 <meta name="description" content="안경 처방부터 피팅까지 직접 체험하는 조성인안경원의 체험형 케어 시스템. 데이터+체험으로 완성되는 정밀 처방을 경험하세요."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── Hero ── */
 .eq-hero {
@@ -25,19 +25,19 @@
   max-width: 820px;
 }
 .eq-hero-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold-l); text-transform: uppercase; margin-bottom: 18px;
 }
 .eq-hero-title {
   font-size: clamp(2rem, 4.5vw, 3.4rem);
   font-weight: 650; color: #fff;
-  line-height: 1.2; letter-spacing: -.04em;
+  line-height: 1.2; letter-spacing: -.02em;
   margin-bottom: 22px; word-break: keep-all;
 }
 .eq-hero-title em { font-style: normal; color: #eae6e5; }
 .eq-hero-desc {
-  font-size: 1.08rem; color: rgba(255,255,255,.72);
-  line-height: 1.95; word-break: keep-all; margin-bottom: 40px; max-width: 620px;
+  font-size: 1.08rem; color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all; margin-bottom: 40px; max-width: 620px;
 }
 .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
 .hero-chip {
@@ -92,7 +92,7 @@
   font-size: .88rem; font-weight: 700; color: var(--navy);
   margin-bottom: 6px; word-break: keep-all;
 }
-.exp-step-desc { font-size: .78rem; color: var(--sub); line-height: 1.65; word-break: keep-all; }
+.exp-step-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── Station Cards ── */
 .station-list { display: flex; flex-direction: column; gap: 64px; }
@@ -123,7 +123,7 @@
   line-height: 1; letter-spacing: -.06em;
 }
 .station-tag {
-  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
 }
 .station-title {
@@ -166,9 +166,9 @@
   border: 1px solid var(--bdr); background: var(--off);
 }
 .journey-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.journey-label { font-size: .7rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 8px; }
+.journey-label { font-size: var(--text-caption-size); font-weight: 700; color: var(--gold); letter-spacing: .06em; margin-bottom: 8px; }
 .journey-title { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.journey-desc { font-size: .83rem; color: var(--sub); line-height: 1.7; word-break: keep-all; }
+.journey-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── FAQ ── */
 .faq-list { display: flex; flex-direction: column; gap: 0; border-radius: var(--rl); overflow: hidden; }
@@ -181,8 +181,9 @@
 }
 .faq-q::after { content: '+'; font-size: 1.4rem; color: var(--gold); flex-shrink: 0; font-weight: 300; }
 .faq-a {
-  padding: 0 28px 22px; font-size: .9rem; color: var(--sub);
-  line-height: 1.85; word-break: keep-all;
+  max-inline-size: var(--reading-measure);
+  padding: 0 28px 22px; font-size: var(--text-body-size); color: var(--sub);
+  line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* ── CTA ── */
@@ -211,16 +212,16 @@
   padding: 4px 0;
 }
 .faq-a {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
   padding: 0 32px 28px;
 }
 .faq-q { padding: 24px 32px; font-size: .98rem; }
 .exp-step { padding: 40px 24px; }
-.exp-step-desc { font-size: .82rem; line-height: 1.75; }
+.exp-step-desc { font-size: var(--text-body-size); line-height: var(--text-leading); }
 .journey-desc {
-  font-size: .86rem; line-height: 1.85;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .journey-card { padding: 32px 26px; }
 </style>
@@ -463,10 +464,10 @@
 <!-- ── CTA ── -->
 <section class="cta-dark">
   <div class="wrap">
-    <p style="font-size:.72rem; font-weight:700; letter-spacing:.2em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">EXPERIENCE</p>
+    <p style="font-size:var(--text-caption-size); font-weight:700; letter-spacing:.06em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">EXPERIENCE</p>
     <h2 class="s-title s-title--lt">직접 체험하고 결정하세요</h2>
     <p class="s-sub s-sub--lt" style="margin-bottom:40px;">
-      조성인안경원은 처방 결과를 고객이 직접 확인하는<br>
+      조성인안경원은 처방 결과를 고객이 직접 확인하는<br class="prose-break">
       체험 중심의 케어 프로세스로 운영됩니다.
     </p>
   </div>

@@ -25,7 +25,7 @@
     });
   }
 
-  const wavefrontCenter = mobileMotion.matches && document.querySelector('.bp-center');
+  const wavefrontCenter = document.querySelector('.bp-center');
   if (wavefrontCenter) {
     const stage = wavefrontCenter.parentElement;
     const images = [...stage.querySelectorAll('img')];
@@ -131,38 +131,6 @@
     /* 가려진 사진 자체는 화면에 안 잡히므로, 사진을 감싼 칸을 지켜봄 */
     photoObserver.observe(img.parentElement);
   });
-
-  /* 5. 설계도 → 실제 장비: 스크롤 위치에 맞춰 선이 그려지고, 스캔선이 지나가며 사진으로 바뀜 */
-  const morphs = [...document.querySelectorAll('.bp-stage')];
-  if (morphs.length && !mobileMotion.matches) {
-    const clamp01 = v => Math.min(1, Math.max(0, v));
-    const visible = new Set();
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      if (mobileMotion.matches) return;
-      const vh = window.innerHeight;
-      visible.forEach(el => {
-        const r = el.getBoundingClientRect();
-        const start = vh * 0.92;                  /* 아래에서 들어오기 시작할 때 */
-        const end = vh * 0.42 - r.height * 0.5;   /* 화면 가운데보다 조금 위에 왔을 때 */
-        const p = clamp01((start - r.top) / (start - end));
-        el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
-        el.style.setProperty('--swap', clamp01((p - 0.5) / 0.45).toFixed(4));
-      });
-    };
-    const onScroll = () => { if (!mobileMotion.matches && visible.size && !ticking) { ticking = true; requestAnimationFrame(update); } };
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) visible.add(target);
-        else visible.delete(target);
-      });
-      onScroll();
-    }, { rootMargin: '65% 0px' });
-    morphs.forEach(el => observer.observe(el));
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-  }
 
   /* 6. 임상 전문성 칸: 수료증이 실제 종이처럼 휘어지며 넘어감 (page-flip, MIT) */
   document.querySelectorAll('.intro-certs').forEach(box => {

@@ -11,7 +11,7 @@
 <meta name="description" content="단순 도수 측정이 아닌 시기능 종합 평가. ZEISS 웨이브프론트·양안시 기능·각막지형도를 포함한 조성인안경원의 정밀 검안을 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── Hero ── */
 .svc-hero {
@@ -25,19 +25,20 @@
   display: grid; grid-template-columns: 1fr 400px; gap: 64px; align-items: center;
 }
 .svc-hero-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold-l); text-transform: uppercase; margin-bottom: 18px;
 }
 .svc-hero-title {
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 650; color: #fff;
-  line-height: 1.2; letter-spacing: -.04em;
+  line-height: 1.2; letter-spacing: -.02em;
   margin-bottom: 22px; word-break: keep-all;
 }
 .svc-hero-title em { font-style: normal; color: #eae6e5; }
 .svc-hero-desc {
-  font-size: 1.05rem; color: rgba(255,255,255,.72);
-  line-height: 1.9; word-break: keep-all; margin-bottom: 36px;
+  max-inline-size: var(--reading-measure);
+  font-size: 1.05rem; color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all; margin-bottom: 36px;
 }
 .svc-hero-stat-panel {
   background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
@@ -49,7 +50,7 @@
   font-size: 2rem; font-weight: 700; color: var(--gold-l);
   letter-spacing: -.04em; min-width: 72px; line-height: 1;
 }
-.stat-text { font-size: .88rem; color: rgba(255,255,255,.65); line-height: 1.55; word-break: keep-all; }
+.stat-text { font-size: .88rem; color: var(--text-on-dark); line-height: 1.55; word-break: keep-all; }
 .stat-divider { height: 1px; background: rgba(255,255,255,.1); }
 
 /* ── Breadcrumb ── */
@@ -90,7 +91,8 @@
   text-transform: uppercase; margin-bottom: 14px;
 }
 .check-desc {
-  font-size: .9rem; color: var(--sub); line-height: 1.85; word-break: keep-all;
+  max-inline-size: var(--reading-measure);
+  font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* ── Big Intro ── */
@@ -106,7 +108,7 @@
 .big-intro-visual svg { width: 110px; height: 110px; opacity: .08; }
 .big-intro-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .big-intro-tag {
-  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
 }
 .big-intro-title {
@@ -136,7 +138,7 @@
   font-size: .75rem; font-weight: 700; flex-shrink: 0;
 }
 .point-body-title { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; word-break: keep-all; }
-.point-body-desc { font-size: .88rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.point-body-desc { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── Who Grid ── */
 .who-grid {
@@ -147,7 +149,7 @@
   border-left: 3px solid var(--gold);
 }
 .who-card strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: .95rem; word-break: keep-all; }
-.who-card p { font-size: .88rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.who-card p { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── CTA ── */
 .cta-dark { background: var(--navy); padding: var(--sec-py) 0; text-align: center; }
@@ -169,8 +171,8 @@
 /* ── Readability Enhancements ── */
 .check-card { padding: 40px 36px; }
 .check-desc {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .check-title { margin-bottom: 14px; }
 .big-intro-lead {
@@ -179,14 +181,14 @@
 }
 .point-item { padding: 18px 20px; }
 .point-body-desc {
-  font-size: .92rem; line-height: 1.95;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .point-body-title { margin-bottom: 6px; }
 .who-card { padding: 28px 26px; }
 .who-card p {
-  font-size: .92rem; line-height: 1.9;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 </style>
 </head>
@@ -211,8 +213,8 @@
       <p class="svc-hero-eyebrow">Specialized Optical Care · Precision Optometry</p>
       <h1 class="svc-hero-title">정밀검안<br><em>시기능 종합 평가 서비스</em></h1>
       <p class="svc-hero-desc">
-        구면·원주 도수만 측정하는 일반 굴절검사를 넘어섭니다.<br>
-        ZEISS 웨이브프론트 분석, 양안시 기능 평가, 각막지형도까지—<br>
+        구면·원주 도수만 측정하는 일반 굴절검사를 넘어섭니다.<br class="prose-break">
+        ZEISS 웨이브프론트 분석, 양안시 기능 평가, 각막지형도까지—<br class="prose-break">
         '왜 불편한가'의 원인을 데이터로 찾는 정밀검안입니다.
       </p>
     </div>
@@ -369,10 +371,10 @@
 <!-- ── CTA ── -->
 <section class="cta-dark">
   <div class="wrap">
-    <p style="font-size:.72rem; font-weight:700; letter-spacing:.2em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
+    <p style="font-size:var(--text-caption-size); font-weight:700; letter-spacing:.06em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
     <h2 class="s-title s-title--lt">불편의 원인을 데이터로 찾습니다</h2>
     <p class="s-sub s-sub--lt" style="margin-bottom:40px;">
-      안경이 늘 안 맞는다고 느끼셨다면<br>
+      안경이 늘 안 맞는다고 느끼셨다면<br class="prose-break">
       정밀검안으로 원인을 찾아보세요.
     </p>
   </div>

@@ -11,7 +11,7 @@
 <meta name="description" content="정밀검안, 누진다초점, 고도수 안경, 성장기 근시 관리, 안질환 보조, 정밀 피팅. 대전 조성인안경원의 6가지 전문 분야를 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── 분야 탭 네비게이션 ── */
 .svc-nav {
@@ -108,12 +108,12 @@
   border-radius: 3px;
   padding: 8px 16px;
   color: var(--gold-l);
-  font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .svc-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
 }
 .svc-title {
@@ -142,11 +142,12 @@
 }
 .svc-point-body { flex: 1; }
 .svc-point-title {
-  font-size: .95rem; font-weight: 700; color: var(--navy);
+  font-size: var(--text-body-size); font-weight: 700; color: var(--navy);
   margin-bottom: 5px; word-break: keep-all;
 }
 .svc-point-desc {
-  font-size: .88rem; color: var(--sub); line-height: 1.75; word-break: keep-all;
+  max-inline-size: var(--reading-measure);
+  font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all;
 }
 
 /* 대상자 태그 */
@@ -157,14 +158,14 @@
   margin-top: 4px;
 }
 .svc-who-label {
-  font-size: .78rem; font-weight: 700; color: var(--navy);
+  font-size: var(--text-caption-size); font-weight: 700; color: var(--navy);
   letter-spacing: .08em; margin-bottom: 10px;
 }
 .svc-who-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .svc-who-tag {
   background: #fff; border: 1.5px solid var(--g200);
   border-radius: 20px; padding: 5px 14px;
-  font-size: .8rem; color: var(--g800); font-weight: 500; word-break: keep-all;
+  font-size: var(--text-caption-size); color: var(--g800); font-weight: 500; word-break: keep-all;
 }
 
 /* ── 전체 전문분야 카드 그리드 (상단 요약) ── */
@@ -188,7 +189,7 @@
   font-size: 1.05rem; font-weight: 700; color: var(--navy);
   margin-bottom: 8px; word-break: keep-all;
 }
-.svc-ov-desc { font-size: .85rem; color: var(--sub); line-height: 1.7; word-break: keep-all; }
+.svc-ov-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── Responsive ── */
 @media(max-width:1024px) {
@@ -213,7 +214,7 @@
     <div class="page-hero-tag">Specialized Optical Care</div>
     <h1 class="page-hero-title">전문 분야</h1>
     <p class="page-hero-sub">
-      단순 시력교정을 넘어, 각 증상과 생활 환경에 맞는<br>
+      단순 시력교정을 넘어, 각 증상과 생활 환경에 맞는<br class="prose-break">
       정밀하고 전문적인 안경 솔루션을 제공합니다.
     </p>
   </div>
@@ -648,7 +649,7 @@
 <!-- ── CTA ── -->
 <section class="page-sec page-sec--dark" style="padding:80px 0;">
   <div class="wrap" style="text-align:center;">
-    <p class="s-sub" style="color:var(--gold); margin-bottom:12px;">&#9670; CONSULTATION</p>
+    <p class="s-label s-label--c s-label--lt" style="margin-bottom:12px;">&#9670; CONSULTATION</p>
     <h2 style="font-size:2rem; font-weight:800; color:#fff; margin-bottom:16px; word-break:keep-all;">
       어떤 불편이든 먼저 상담해 보세요
     </h2>

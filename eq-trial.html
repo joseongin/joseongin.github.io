@@ -11,7 +11,7 @@
 <meta name="description" content="근거리·난시·누진 처방을 제작 전에 실제로 체험합니다. 조성인안경원의 통합 트라이얼 렌즈 시스템으로 부적응 위험을 선제적으로 차단합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── Hero ── */
 .eq-hero {
@@ -25,19 +25,20 @@
   display: grid; grid-template-columns: 1fr 420px; gap: 72px; align-items: center;
 }
 .eq-hero-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold-l); text-transform: uppercase; margin-bottom: 18px;
 }
 .eq-hero-title {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 650; color: #fff;
-  line-height: 1.2; letter-spacing: -.04em;
+  line-height: 1.2; letter-spacing: -.02em;
   margin-bottom: 22px; word-break: keep-all;
 }
 .eq-hero-title em { font-style: normal; color: #eae6e5; }
 .eq-hero-desc {
-  font-size: 1.05rem; color: rgba(255,255,255,.72);
-  line-height: 1.9; word-break: keep-all; margin-bottom: 36px;
+  max-inline-size: var(--reading-measure);
+  font-size: 1.05rem; color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all; margin-bottom: 36px;
 }
 .eq-hero-visual {
   background: rgba(255,255,255,.06); border-radius: var(--rl);
@@ -49,7 +50,7 @@
   font-size: 2.2rem; font-weight: 700; color: var(--gold-l);
   letter-spacing: -.05em; line-height: 1; flex-shrink: 0; min-width: 80px;
 }
-.ev-stat-text { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.55; word-break: keep-all; }
+.ev-stat-text { font-size: .9rem; color: var(--text-on-dark); line-height: 1.55; word-break: keep-all; }
 .ev-divider { height: 1px; background: rgba(255,255,255,.1); }
 
 /* ── Breadcrumb ── */
@@ -72,7 +73,7 @@
 .badge {
   padding: 6px 16px;
   background: rgb(var(--accent-rgb) / .15); border: 1px solid rgb(var(--accent-rgb) / .3);
-  border-radius: var(--r); font-size: .78rem; font-weight: 700;
+  border-radius: var(--r); font-size: var(--text-caption-size); font-weight: 700;
   color: var(--gold-l); letter-spacing: .05em;
 }
 
@@ -95,7 +96,7 @@
 }
 .why-icon svg { width: 30px; height: 30px; stroke: var(--navy); fill: none; stroke-width: 1.7; }
 .why-title { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.why-desc { font-size: .9rem; color: var(--sub); line-height: 1.8; word-break: keep-all; }
+.why-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── Use Cases (Accordion-style cards) ── */
 .usecase-grid {
@@ -122,12 +123,12 @@
 }
 .usecase-title { font-size: 1.05rem; font-weight: 700; color: #fff; word-break: keep-all; }
 .usecase-body { padding: 28px; background: #fff; }
-.usecase-desc { font-size: .9rem; color: var(--sub); line-height: 1.85; word-break: keep-all; margin-bottom: 18px; }
+.usecase-desc { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; margin-bottom: 18px; }
 .usecase-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .usecase-tag {
   padding: 4px 12px; background: var(--off);
   border: 1px solid var(--bdr); border-radius: 20px;
-  font-size: .78rem; color: var(--text); font-weight: 500;
+  font-size: var(--text-caption-size); color: var(--text); font-weight: 500;
 }
 
 /* ── Trial vs No-Trial ── */
@@ -170,12 +171,12 @@
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--navy); color: var(--gold-l);
   display: flex; align-items: center; justify-content: center;
-  font-size: .8rem; font-weight: 700; flex-shrink: 0; z-index: 1;
+  font-size: var(--text-caption-size); font-weight: 700; flex-shrink: 0; z-index: 1;
 }
 .process-body { padding: 6px 0 48px 28px; }
-.process-tag { font-size: .7rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 6px; }
+.process-tag { font-size: var(--text-caption-size); font-weight: 700; color: var(--gold); letter-spacing: .06em; margin-bottom: 6px; }
 .process-title { font-size: 1.08rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; word-break: keep-all; }
-.process-desc { font-size: .9rem; color: var(--sub); line-height: 1.8; word-break: keep-all; }
+.process-desc { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── CTA ── */
 .cta-dark { background: var(--navy); padding: var(--sec-py) 0; text-align: center; }
@@ -195,13 +196,13 @@
 /* ── Readability Enhancements ── */
 .why-card { padding: 40px 34px; }
 .why-desc {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .usecase-body { padding: 32px 32px; }
 .usecase-desc {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em; margin-bottom: 22px;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal; margin-bottom: 22px;
 }
 .diff-col { padding: 44px 40px; }
 .diff-list li {
@@ -211,8 +212,8 @@
 }
 .process-body { padding: 8px 0 52px 32px; }
 .process-desc {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .process-title { margin-bottom: 10px; }
 </style>
@@ -238,8 +239,8 @@
       <p class="eq-hero-eyebrow">Trial Lens System · Clinical Grade</p>
       <h1 class="eq-hero-title">근난시 통합<br><em>트라이얼 렌즈 시스템</em></h1>
       <p class="eq-hero-desc">
-        처방 전, 실제 렌즈를 착용해 보는 것이 최선의 부적응 예방입니다.<br>
-        조성인안경원은 근시·난시·누진가입도를 통합한 트라이얼 렌즈로<br>
+        처방 전, 실제 렌즈를 착용해 보는 것이 최선의 부적응 예방입니다.<br class="prose-break">
+        조성인안경원은 근시·난시·누진가입도를 통합한 트라이얼 렌즈로<br class="prose-break">
         제작 전에 착용감·시야·어지러움 여부를 확인합니다.
       </p>
       <div class="badge-row">
@@ -513,7 +514,7 @@
 <!-- ── CTA ── -->
 <section class="cta-dark">
   <div class="wrap">
-    <p style="font-size:.72rem; font-weight:700; letter-spacing:.2em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px;">RESERVATION</p>
+    <p style="font-size:var(--text-caption-size); font-weight:700; letter-spacing:.06em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px;">RESERVATION</p>
     <h2 class="s-title s-title--lt">착용해 보고 결정하세요</h2>
     <p class="s-sub s-sub--lt" style="margin-bottom:40px;">
       트라이얼 체험은 더 좋은 처방을 위한 과정입니다.<br>

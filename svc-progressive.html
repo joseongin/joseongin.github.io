@@ -11,7 +11,7 @@
 <meta name="description" content="부적응률을 최소화하는 누진다초점 처방. 트라이얼 체험·3D 피팅·개인 맞춤 설계로 어지러움 없는 누진안경을 제공합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── Hero ── */
 .svc-hero {
@@ -25,26 +25,27 @@
   display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: center;
 }
 .svc-hero-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold-l); text-transform: uppercase; margin-bottom: 18px;
 }
 .svc-hero-title {
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 650; color: #fff; line-height: 1.2;
-  letter-spacing: -.04em; margin-bottom: 22px; word-break: keep-all;
+  letter-spacing: -.02em; margin-bottom: 22px; word-break: keep-all;
 }
 .svc-hero-title em { font-style: normal; color: #eae6e5; }
 .svc-hero-desc {
-  font-size: 1.05rem; color: rgba(255,255,255,.72);
-  line-height: 1.9; word-break: keep-all; margin-bottom: 36px;
+  max-inline-size: var(--reading-measure);
+  font-size: 1.05rem; color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all; margin-bottom: 36px;
 }
 .hero-stat-box {
   background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
   border-radius: var(--rl); padding: 28px;
 }
-.hero-stat-title { font-size: .72rem; font-weight: 700; color: var(--gold-l); letter-spacing: .12em; margin-bottom: 16px; text-transform: uppercase; }
+.hero-stat-title { font-size: var(--text-caption-size); font-weight: 700; color: var(--gold-l); letter-spacing: .06em; margin-bottom: 16px; text-transform: uppercase; }
 .hero-stat-num { font-size: 3.2rem; font-weight: 700; color: #fff; letter-spacing: -.06em; line-height: 1; margin-bottom: 8px; }
-.hero-stat-sub { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.55; word-break: keep-all; }
+.hero-stat-sub { font-size: .88rem; color: var(--text-on-dark); line-height: 1.55; word-break: keep-all; }
 .hero-stat-divider { height: 1px; background: rgba(255,255,255,.1); margin: 20px 0; }
 
 /* ── Breadcrumb ── */
@@ -71,7 +72,7 @@
 }
 .intro-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .intro-visual svg { width: 110px; height: 110px; opacity: .1; }
-.intro-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; margin-bottom: 14px; }
+.intro-label { font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em; color: var(--gold); text-transform: uppercase; margin-bottom: 14px; }
 .intro-title { font-size: 1.9rem; font-weight: 700; color: var(--navy); line-height: 1.3; word-break: keep-all; margin-bottom: 18px; letter-spacing: -.04em; }
 .intro-lead {
   font-size: 1rem; color: var(--sub); line-height: 1.9; word-break: keep-all;
@@ -90,7 +91,7 @@
 .method-card:hover { border-top-color: var(--gold); }
 .method-num { font-size: .72rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 14px; }
 .method-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.method-desc { font-size: .9rem; color: var(--sub); line-height: 1.85; word-break: keep-all; }
+.method-desc { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 .method-icon { width: 44px; height: 44px; background: var(--g50); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
 .method-icon svg { width: 22px; height: 22px; stroke: var(--navy); fill: none; stroke-width: 1.8; }
 
@@ -103,20 +104,20 @@
   transition: border-color .25s, box-shadow .25s;
 }
 .lens-card:hover { border-color: var(--gold); }
-.lens-label { font-size: .7rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 10px; }
+.lens-label { font-size: var(--text-caption-size); font-weight: 700; color: var(--gold); letter-spacing: .06em; margin-bottom: 10px; }
 .lens-name { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.lens-desc { font-size: .88rem; color: var(--sub); line-height: 1.8; word-break: keep-all; margin-bottom: 16px; }
+.lens-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; margin-bottom: 16px; }
 .lens-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .lens-tag {
   padding: 3px 10px; background: var(--off); border: 1px solid var(--bdr);
-  border-radius: 20px; font-size: .75rem; color: var(--text);
+  border-radius: 20px; font-size: var(--text-caption-size); color: var(--text);
 }
 
 /* ── Who ── */
 .who-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .who-card { background: #fff; border-radius: var(--r); padding: 24px 22px; border-left: 3px solid var(--gold); }
 .who-card strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: .95rem; word-break: keep-all; }
-.who-card p { font-size: .88rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.who-card p { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── CTA ── */
 .cta-dark { background: var(--navy); padding: var(--sec-py) 0; text-align: center; }
@@ -142,20 +143,20 @@
 }
 .method-card { padding: 40px 34px; }
 .method-desc {
-  font-size: .93rem; line-height: 2.0;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .method-title { margin-bottom: 12px; }
 .lens-card { padding: 36px 30px; }
 .lens-desc {
-  font-size: .92rem; line-height: 1.95;
-  letter-spacing: .01em; margin-bottom: 20px;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal; margin-bottom: 20px;
 }
 .lens-name { margin-bottom: 12px; }
 .who-card { padding: 28px 26px; }
 .who-card p {
-  font-size: .92rem; line-height: 1.9;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 </style>
 </head>
@@ -180,8 +181,8 @@
       <p class="svc-hero-eyebrow">Specialized Optical Care · Progressive Lenses</p>
       <h1 class="svc-hero-title">누진다초점 안경<br><em>부적응 없는 누진 처방</em></h1>
       <p class="svc-hero-desc">
-        누진다초점 부적응률은 평균 15~20%로 알려져 있습니다.<br>
-        조성인안경원은 6,000건 이상의 누진 처방 임상 경험을 바탕으로<br>
+        누진다초점 부적응률은 평균 15~20%로 알려져 있습니다.<br class="prose-break">
+        조성인안경원은 6,000건 이상의 누진 처방 임상 경험을 바탕으로<br class="prose-break">
         트라이얼 체험·3D 피팅·개인 맞춤 설계로 이 수치를 최소화합니다.
       </p>
     </div>
@@ -222,7 +223,7 @@
           생활 패턴에 맞지 않는 설계 선택입니다. 수치상 처방값이 맞아도
           이 세 가지가 틀어지면 어지러움·흔들림이 발생합니다.
         </p>
-        <p style="font-size:.9rem; color:var(--sub); line-height:1.85; word-break:keep-all;">
+        <p style="font-size:var(--text-body-size); color:var(--sub); line-height:var(--text-leading); word-break:keep-all;">
           조성인안경원은 <strong style="color:var(--navy);">트라이얼 체험으로 가입도를 직접 결정</strong>하고,
           <strong style="color:var(--navy);">3D 피팅 파라미터를 정밀 측정</strong>하며,
           <strong style="color:var(--navy);">생활 패턴별 렌즈 설계를 맞춤 선택</strong>합니다.
@@ -372,7 +373,7 @@
 <!-- ── CTA ── -->
 <section class="cta-dark">
   <div class="wrap">
-    <p style="font-size:.72rem; font-weight:700; letter-spacing:.2em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
+    <p style="font-size:var(--text-caption-size); font-weight:700; letter-spacing:.06em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
     <h2 class="s-title s-title--lt">누진렌즈, 이번엔 편하게</h2>
     <p class="s-sub s-sub--lt" style="margin-bottom:40px;">
       6,000건 이상의 임상 경험과 3단계 부적응 예방 프로토콜.<br>

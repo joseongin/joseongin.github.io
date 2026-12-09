@@ -11,7 +11,7 @@
 <meta name="description" content="±6D 이상 고도근시·고도난시 정밀 맞춤 제작. 최소 두께·경량화·야간 수차 보정·광학중심 0.1mm 설정으로 고도수 안경을 완성합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 /* ── Hero ── */
 .svc-hero {
@@ -25,24 +25,25 @@
   display: grid; grid-template-columns: 1fr 380px; gap: 64px; align-items: center;
 }
 .svc-hero-eyebrow {
-  font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold-l); text-transform: uppercase; margin-bottom: 18px;
 }
 .svc-hero-title {
   font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 650; color: #fff;
-  line-height: 1.2; letter-spacing: -.04em; margin-bottom: 22px; word-break: keep-all;
+  line-height: 1.2; letter-spacing: -.02em; margin-bottom: 22px; word-break: keep-all;
 }
 .svc-hero-title em { font-style: normal; color: #eae6e5; }
 .svc-hero-desc {
-  font-size: 1.05rem; color: rgba(255,255,255,.72);
-  line-height: 1.9; word-break: keep-all; margin-bottom: 36px;
+  max-inline-size: var(--reading-measure);
+  font-size: 1.05rem; color: var(--text-on-dark);
+  line-height: var(--text-leading); word-break: keep-all; margin-bottom: 36px;
 }
 .hero-range-box {
   background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
   border-radius: var(--rl); padding: 28px; display: flex; flex-direction: column; gap: 14px;
 }
 .range-item { display: flex; align-items: center; justify-content: space-between; }
-.range-label { font-size: .82rem; color: rgba(255,255,255,.6); font-weight: 500; }
+.range-label { font-size: .82rem; color: var(--text-on-dark); font-weight: 500; }
 .range-val { font-size: 1.1rem; font-weight: 700; color: var(--gold-l); }
 .range-divider { height: 1px; background: rgba(255,255,255,.1); }
 
@@ -101,7 +102,7 @@
 .prec-icon svg { width: 26px; height: 26px; stroke: var(--navy); fill: none; stroke-width: 1.8; }
 .prec-num { font-size: .7rem; font-weight: 700; color: var(--gold); letter-spacing: .1em; margin-bottom: 10px; }
 .prec-title { font-size: .98rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.prec-desc { font-size: .85rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.prec-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── Refraction Index Guide ── */
 .index-table {
@@ -128,7 +129,7 @@
 .who-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .who-card { background: #fff; border-radius: var(--r); padding: 24px 22px; border-left: 3px solid var(--gold); }
 .who-card strong { display: block; color: var(--navy); margin-bottom: 6px; font-size: .95rem; word-break: keep-all; }
-.who-card p { font-size: .88rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.who-card p { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ── CTA ── */
 .cta-dark { background: var(--navy); padding: var(--sec-py) 0; text-align: center; }
@@ -168,8 +169,8 @@
 }
 .prec-card { padding: 40px 28px; }
 .prec-desc {
-  font-size: .88rem; line-height: 1.95;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 .prec-title { margin-bottom: 12px; }
 .index-table td {
@@ -178,8 +179,8 @@
 }
 .who-card { padding: 28px 26px; }
 .who-card p {
-  font-size: .92rem; line-height: 1.9;
-  letter-spacing: .01em;
+  font-size: var(--text-body-size); line-height: var(--text-leading);
+  letter-spacing: normal;
 }
 </style>
 </head>
@@ -204,8 +205,8 @@
       <p class="svc-hero-eyebrow">Specialized Optical Care · High Power Lenses</p>
       <h1 class="svc-hero-title">고도수 안경<br><em>±6D 이상 정밀 맞춤 제작</em></h1>
       <p class="svc-hero-desc">
-        고도수 안경은 미세한 처방 오차가 심각한 불편으로 이어집니다.<br>
-        광학중심 0.1mm 정밀 설정, 웨이브프론트 야간 수차 보정,<br>
+        고도수 안경은 미세한 처방 오차가 심각한 불편으로 이어집니다.<br class="prose-break">
+        광학중심 0.1mm 정밀 설정, 웨이브프론트 야간 수차 보정,<br class="prose-break">
         트라이얼 착용 체험으로 고도수 안경의 기준을 높입니다.
       </p>
     </div>
@@ -411,7 +412,7 @@
 <!-- ── CTA ── -->
 <section class="cta-dark">
   <div class="wrap">
-    <p style="font-size:.72rem; font-weight:700; letter-spacing:.2em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
+    <p style="font-size:var(--text-caption-size); font-weight:700; letter-spacing:.06em; color:var(--gold-l); text-transform:uppercase; margin-bottom:18px; display:block;">RESERVATION</p>
     <h2 class="s-title s-title--lt">고도수 안경, 이제 제대로</h2>
     <p class="s-sub s-sub--lt" style="margin-bottom:40px;">
       고도수일수록 정밀한 처방과 피팅이 중요합니다.<br>

@@ -11,7 +11,7 @@
 <meta name="description" content="ZEISS i.Profiler, 사르망 트라이얼 렌즈, 정밀 피팅 시스템. 대전 조성인안경원이 보유한 전문 장비를 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-type"/>
 <style>
 
 /* ══════════════════════════════════════
@@ -60,11 +60,11 @@
   border: 1px solid rgb(var(--accent-rgb) / .32);
   border-radius: 3px; padding: 8px 16px;
   color: var(--gold-l);
-  font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 }
 
 .deep-tag {
-  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
   display: flex; align-items: center; gap: 10px;
 }
@@ -91,7 +91,7 @@
   display: flex; align-items: center; justify-content: center;
   font-size: .72rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
 }
-.deep-list-text { font-size: .93rem; color: var(--sub); line-height: 1.75; word-break: keep-all; }
+.deep-list-text { max-inline-size: var(--reading-measure); font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 .deep-list-text strong { color: var(--navy); font-weight: 700; }
 
 /* ══════════════════════════════════════
@@ -119,7 +119,7 @@
 }
 .other-eq-body { flex: 1; }
 .other-eq-tag {
-  font-size: .63rem; font-weight: 700; letter-spacing: .12em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--g400); text-transform: uppercase; margin-bottom: 8px;
 }
 .other-eq-title {
@@ -127,7 +127,8 @@
   margin-bottom: 10px; word-break: keep-all; letter-spacing: -.02em;
 }
 .other-eq-desc {
-  font-size: .88rem; color: var(--sub); line-height: 1.8; word-break: keep-all;
+  max-inline-size: var(--reading-measure);
+  font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all;
   margin-bottom: 14px;
 }
 .other-eq-specs {
@@ -165,7 +166,7 @@
 .flow-step:nth-child(odd) .flow-step-num { color: rgb(var(--accent-rgb) / .35); }
 .flow-step:nth-child(odd) .flow-step-badge { color: var(--gold-l); }
 .flow-step:nth-child(odd) .flow-step-title { color: #fff; }
-.flow-step:nth-child(odd) .flow-step-desc { color: rgba(255,255,255,.55); }
+.flow-step:nth-child(odd) .flow-step-desc { color: var(--text-on-dark); }
 .flow-step:nth-child(odd):hover { background: var(--navy-2); }
 
 .flow-step-num {
@@ -174,7 +175,7 @@
   margin-bottom: 12px; letter-spacing: -.06em;
 }
 .flow-step-badge {
-  font-size: .62rem; font-weight: 700; letter-spacing: .18em;
+  font-size: var(--text-caption-size); font-weight: 700; letter-spacing: .06em;
   color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
 }
 .flow-step-title {
@@ -182,7 +183,7 @@
   margin-bottom: 10px; word-break: keep-all; letter-spacing: -.02em;
 }
 .flow-step-desc {
-  font-size: .85rem; color: var(--sub); line-height: 1.75; word-break: keep-all;
+  font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all;
 }
 .flow-step-eq {
   margin-top: 16px;
@@ -217,7 +218,7 @@
 .diff-card:hover .diff-icon svg { stroke: var(--gold-l); }
 .diff-icon svg { transition: stroke .3s; }
 .diff-title { font-size: 1.0rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; word-break: keep-all; }
-.diff-desc { font-size: .88rem; color: var(--sub); line-height: 1.8; word-break: keep-all; }
+.diff-desc { font-size: var(--text-body-size); color: var(--sub); line-height: var(--text-leading); word-break: keep-all; }
 
 /* ══════════════════════════════════════
    RESPONSIVE
@@ -248,8 +249,8 @@
     <div class="page-hero-tag">Equipment</div>
     <h1 class="page-hero-title">첨단 장비</h1>
     <p class="page-hero-sub">
-      정확한 처방은 정밀한 장비에서 시작됩니다.<br>
-      조성인안경원은 전문 임상기관 수준의 검사 장비를 도입하여<br>
+      정확한 처방은 정밀한 장비에서 시작됩니다.<br class="prose-break">
+      조성인안경원은 전문 임상기관 수준의 검사 장비를 도입하여<br class="prose-break">
       오차 없는 데이터를 바탕으로 안경을 처방하고 제작합니다.
     </p>
   </div>
@@ -530,7 +531,7 @@
       <p class="s-sub">WHY IT MATTERS</p>
       <h2 class="s-title">장비가 만드는 실질적 차이</h2>
       <p class="s-desc">
-        장비는 단순한 도구가 아닙니다. 측정 데이터의 정밀도가<br>
+        장비는 단순한 도구가 아닙니다. 측정 데이터의 정밀도가<br class="prose-break">
         처방의 정확성과 착용 만족도를 결정합니다.
       </p>
     </div>
@@ -594,7 +595,7 @@
 ══════════════════════════════════════ -->
 <section class="page-sec page-sec--dark" style="padding:80px 0;">
   <div class="wrap" style="text-align:center;">
-    <p class="s-sub" style="color:var(--gold-l); margin-bottom:12px;">RESERVATION</p>
+    <p class="s-label s-label--c s-label--lt" style="margin-bottom:12px;">RESERVATION</p>
     <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem); font-weight:800; color:#fff; margin-bottom:16px; word-break:keep-all; letter-spacing:-.03em;">
       장비가 아닌 결과로 증명합니다
     </h2>
