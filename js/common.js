@@ -3,6 +3,7 @@ function initSectionMotion() {
   if (!('IntersectionObserver' in window) || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 
   const markers = '.rv, .sr';
+  const mobileMotion = window.matchMedia('(hover: none), (max-width: 820px)').matches;
   const pending = [...document.querySelectorAll(markers)].filter(section => (
     section.getBoundingClientRect().top >= window.innerHeight && !section.parentElement.closest(markers)
   ));
@@ -13,7 +14,7 @@ function initSectionMotion() {
       target.classList.replace('reveal-pending', 'reveal-in');
       target.addEventListener('animationend', () => target.classList.remove('reveal-in'), { once: true });
     });
-  }, { rootMargin: '0px 0px -18px' });
+  }, { rootMargin: mobileMotion ? '0px 0px 64px 0px' : '0px 0px -18px' });
 
   pending.forEach(section => {
     section.classList.add('reveal-pending');

@@ -4,6 +4,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) return;
   const root = document.documentElement;
+  const mobileMotion = window.matchMedia('(hover: none), (max-width: 820px)');
   root.classList.add('motion-ready');
   /* 페이지가 다 열려 전환 효과가 켜진 뒤에 움직임 시작 */
   const afterReady = fn => {
@@ -58,7 +59,7 @@
       photoObserver.unobserve(target);
       target.querySelectorAll(':scope > .curtain').forEach(c => c.classList.add('is-open'));
     });
-  }, { rootMargin: '0px 0px -12% 0px' });
+  }, { rootMargin: mobileMotion.matches ? '0px 0px 64px 0px' : '0px 0px -12% 0px' });
   /* 페이지를 열자마자 보이는 사진은 커튼 없이 바로 보여줌 (첫 화면에서 여러 개가 한꺼번에 움직이지 않게) */
   const firstScreen = window.innerHeight * 0.9;
   photos.filter(img => img.parentElement.getBoundingClientRect().top > firstScreen).forEach((img, i) => {
@@ -66,31 +67,45 @@
     img.style.setProperty('--curtain-delay', `${(i % 3) * 120}ms`);
     img.parentElement.classList.add('curtain-frame');
     /* 가려진 사진 자체는 화면에 안 잡히므로, 사진을 감싼 칸을 지켜봄 */
-    afterReady(() => photoObserver.observe(img.parentElement));
+    photoObserver.observe(img.parentElement);
   });
 
   /* 5. 설계도 → 실제 장비: 스크롤 위치에 맞춰 선이 그려지고, 스캔선이 지나가며 사진으로 바뀜 */
   const morphs = [...document.querySelectorAll('.bp-stage')];
   if (morphs.length) {
     const clamp01 = v => Math.min(1, Math.max(0, v));
+    const visible = new Set();
     let ticking = false;
+    let viewportWidth = 0;
+    let viewportHeight = 0;
     const update = () => {
       ticking = false;
-      const vh = window.innerHeight;
-      morphs.forEach(el => {
+      if (!mobileMotion.matches || viewportWidth !== window.innerWidth) {
+        viewportWidth = window.innerWidth;
+        viewportHeight = window.innerHeight;
+      }
+      const vh = viewportHeight;
+      visible.forEach(el => {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
         const start = vh * 0.92;                  /* 아래에서 들어오기 시작할 때 */
         const end = vh * 0.42 - r.height * 0.5;   /* 화면 가운데보다 조금 위에 왔을 때 */
         const p = clamp01((start - r.top) / (start - end));
-        el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
-        el.style.setProperty('--swap', clamp01((p - 0.5) / 0.45).toFixed(4));
+        if (!mobileMotion.matches) el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
+        const swap = mobileMotion.matches ? clamp01((p - 0.2) / 0.7) : clamp01((p - 0.5) / 0.45);
+        el.style.setProperty('--swap', (mobileMotion.matches ? swap * swap * (3 - 2 * swap) : swap).toFixed(4));
       });
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    const onScroll = () => { if (visible.size && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      });
+      onScroll();
+    }, { rootMargin: '65% 0px' });
+    morphs.forEach(el => observer.observe(el));
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    update();
   }
 
   /* 6. 임상 전문성 칸: 수료증이 실제 종이처럼 휘어지며 넘어감 (page-flip, MIT) */
@@ -99,10 +114,73 @@
     const ticks = [...box.querySelectorAll('.cert-ticks i')];
     if (!book) return;
     const real = book.querySelectorAll('.cert-page').length - 1;  // 마지막 장은 첫 장 복사본(이음매 없는 반복용)
+    if (real < 2) return;
+    const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
+    const setControl = advance => {
+      box.setAttribute('role', 'button');
+      box.setAttribute('aria-label', '다음 수료증 보기');
+      box.tabIndex = 0;
+      box.addEventListener('click', advance);
+      box.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          advance();
+        }
+      });
+    };
+    if (mobileMotion.matches) {
+      const pages = [...book.querySelectorAll('.cert-page')].slice(0, real);
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0, timer, visible = false, preparing = false;
+      let lastScroll = 0;
+      const schedule = delay => {
+        clearTimeout(timer);
+        if (visible && !document.hidden && !motionPreference.matches) {
+          timer = setTimeout(() => advance(false), delay);
+        }
+      };
+      async function advance(manual) {
+        if (preparing) return;
+        clearTimeout(timer);
+        const next = (current + 1) % real;
+        const photo = pages[next].querySelector('img');
+        preparing = true;
+        try {
+          if (photo?.decode) await photo.decode();
+        } catch {
+          schedule(4000);
+          return;
+        } finally {
+          preparing = false;
+        }
+        const idle = performance.now() - lastScroll;
+        if (!manual && (!visible || document.hidden || motionPreference.matches || idle < 320)) {
+          schedule(Math.max(120, 360 - idle));
+          return;
+        }
+        pages[current].classList.remove('is-current');
+        pages[current].setAttribute('aria-hidden', 'true');
+        current = next;
+        pages[current].classList.add('is-current');
+        pages[current].removeAttribute('aria-hidden');
+        mark(current);
+        schedule(4000);
+      }
+      pages[0].classList.add('is-current');
+      pages.slice(1).forEach(page => page.setAttribute('aria-hidden', 'true'));
+      book.classList.add('is-mobile');
+      window.addEventListener('scroll', () => { if (visible) lastScroll = performance.now(); }, { passive: true });
+      document.addEventListener('visibilitychange', () => schedule(750));
+      motionPreference.addEventListener('change', () => schedule(750));
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.55;
+        schedule(750);
+      }, { threshold: 0.55 }).observe(box);
+      setControl(() => advance(true));
+      return;
+    }
     let pf = null, timer = null, visible = false;
     const AUTO = 2000, SLOW = 900, FAST = 480;
-    const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
-    const touch = window.matchMedia('(hover: none), (max-width: 820px)').matches;
     let lastScroll = 0;
     window.addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
     const turn = fast => {
@@ -116,7 +194,7 @@
       const st = book.getBoundingClientRect();
       pf = new St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
-        usePortrait: true, showCover: false, drawShadow: !touch, maxShadowOpacity: .38,
+        usePortrait: true, showCover: false, drawShadow: true, maxShadowOpacity: .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
         mobileScrollSupport: true
       });
@@ -157,12 +235,7 @@
       sc.onload = () => ready.then(build);
       document.head.appendChild(sc);
     };
-    box.setAttribute('role', 'button');
-    box.setAttribute('aria-label', '다음 수료증 보기');
-    box.tabIndex = 0;
-    const tap = () => { turn(true); restart(); };
-    box.addEventListener('click', tap);
-    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+    setControl(() => { turn(true); restart(); });
     let loaded = false;
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -214,54 +287,118 @@
   /* 7. ZEISS i.Profiler 장면: 스크롤에 맞춰 영상 프레임 넘기기 */
   const ipf = document.querySelector('.ipf');
   const ipfCanvas = ipf && ipf.querySelector('.ipf-canvas');
-  if (ipf && ipfCanvas && ipfCanvas.getContext) {
+  const ctx = ipfCanvas?.getContext('2d');
+  if (ctx) {
     ipf.classList.add('is-js');
     const mq = window.matchMedia('(max-width: 820px)');
-    const N = 97, ctx = ipfCanvas.getContext('2d');
+    const pin = ipf.querySelector('.ipf-pin');
+    const lastFrame = 96;
+    const anchorFrames = [0, 16, 32, 48, 64, 80, lastFrame];
+    const desktopFrames = Array.from({ length: lastFrame + 1 }, (_, index) => index);
     const parts = [ipf.querySelector('.ipf-eyebrow'), ipf.querySelector('.ipf-title'), ...ipf.querySelectorAll('.ipf-stats li')];
     const marks = [0.0, 0.03, 0.56, 0.64, 0.72];
-    let frames = [], set = '', cur = -1, ticking = false;
-    const load = () => {
-      const want = mq.matches ? 'm' : 'd';
-      if (want === set) return;
-      set = want; cur = -1;
-      frames = Array.from({ length: N }, (_, i) => {
-        const im = new Image();
-        im.decoding = 'async';
-        im.onload = () => { if (i === 0) ipf.classList.add('is-scrub'); queue(); };
-        im.src = `img/ipf/${want}/${String(i + 1).padStart(3, '0')}.webp`;
-        return im;
-      });
-    };
+    let sequence, current = -1, near = false, ticking = false;
+    let pinHeight = 0;
+
     const size = () => {
-      const r = ipfCanvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      ipfCanvas.width = Math.round(r.width * dpr); ipfCanvas.height = Math.round(r.height * dpr);
-      cur = -1;
+      if (!near) return;
+      pinHeight = pin.offsetHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, mq.matches ? 1.25 : 2);
+      const width = Math.round(ipfCanvas.clientWidth * dpr);
+      const height = Math.round(ipfCanvas.clientHeight * dpr);
+      if (width !== ipfCanvas.width || height !== ipfCanvas.height) {
+        ipf.classList.remove('is-scrub');
+        ipfCanvas.width = width;
+        ipfCanvas.height = height;
+        current = -1;
+      }
+      queue();
     };
-    const draw = idx => {
-      let k = idx;
-      while (k > 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
-      const im = frames[k];
-      if (!im || !im.naturalWidth || k === cur) return;
-      cur = k;
+
+    const requestFrames = (set, target) => {
+      const step = set.mobile ? 2 : 1;
+      const nearby = [target];
+      for (let offset = step; offset <= 10; offset += step) {
+        nearby.push(target + offset, target - offset);
+      }
+      const priority = [...nearby.slice(0, 3), ...anchorFrames, ...nearby.slice(3)];
+      if (!set.mobile) priority.push(...desktopFrames);
+      for (const index of priority) {
+        if (set.pending >= (set.mobile ? 3 : 6)) break;
+        if (index < 0 || index > lastFrame || set.requested.has(index)) continue;
+        set.requested.add(index);
+        set.pending++;
+        const image = new Image();
+        image.decoding = 'async';
+        const finish = loaded => {
+          set.pending--;
+          if (sequence !== set) return;
+          if (loaded) set.ready.set(index, image);
+          queue();
+        };
+        image.onload = async () => {
+          if (image.decode) await image.decode().catch(() => {});
+          finish(image.naturalWidth > 0);
+        };
+        image.onerror = () => finish(false);
+        image.src = `img/ipf/${set.mobile ? 'm' : 'd'}/${String(index + 1).padStart(3, '0')}.webp`;
+      }
+    };
+
+    const draw = (set, target) => {
+      let nearest = current;
+      let distance = set.ready.has(current) ? Math.abs(current - target) : Infinity;
+      for (const index of set.ready.keys()) {
+        if (Math.abs(index - target) >= distance) continue;
+        distance = Math.abs(index - target);
+        nearest = index;
+      }
+      const im = set.ready.get(nearest);
+      if (!im || nearest === current) return;
       const cw = ipfCanvas.width, ch = ipfCanvas.height, iw = im.naturalWidth, ih = im.naturalHeight;
+      if (!cw || !ch) return;
       const sc = Math.max(cw / iw, ch / ih), w = iw * sc, h = ih * sc;
-      const fx = mq.matches ? 0.5 : 0.7;
+      const fx = set.mobile ? 0.5 : 0.7;
       ctx.drawImage(im, (cw - w) * fx, (ch - h) / 2, w, h);
+      current = nearest;
+      ipf.classList.add('is-scrub');
     };
+
     const update = () => {
       ticking = false;
+      if (!near || !pinHeight || document.hidden) return;
+      if (!sequence || sequence.mobile !== mq.matches) {
+        sequence = { mobile: mq.matches, pending: 0, requested: new Set(), ready: new Map() };
+        current = -1;
+      }
       const r = ipf.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / (span || 1)));
-      draw(Math.round(Math.min(1, p / 0.82) * (N - 1)));
-      const seen = r.top < window.innerHeight * 0.35;
-      parts.forEach((el, i) => el && el.classList.toggle('on', seen && p >= marks[i]));
+      const span = Math.max(1, r.height - pinHeight);
+      const p = Math.min(1, Math.max(0, -r.top / span));
+      const step = sequence.mobile ? 2 : 1;
+      const target = Math.round(Math.min(1, p / 0.86) * lastFrame / step) * step;
+      requestFrames(sequence, target);
+      if (r.bottom > 0 && r.top < pinHeight) draw(sequence, target);
+      const seen = r.top < pinHeight * 0.35;
+      parts.forEach((el, i) => {
+        if (!el) return;
+        const show = seen && p >= marks[i];
+        if (!sequence.mobile || show) el.classList.toggle('on', show);
+      });
     };
-    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); size(); queue(); } },
-      { rootMargin: '150% 0px' }).observe(ipf);
+    const queue = () => {
+      if (near && !ticking && !document.hidden) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    new IntersectionObserver(([entry]) => {
+      near = entry.isIntersecting;
+      if (near) size();
+    }, { rootMargin: '85% 0px' }).observe(ipf);
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(pin);
+    else window.addEventListener('resize', size);
+    mq.addEventListener('change', size);
+    document.addEventListener('visibilitychange', queue);
     window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', () => { if (set) { load(); size(); queue(); } });
   }
 })();
