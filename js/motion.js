@@ -48,7 +48,7 @@
   });
 
   /* 3. 사진 커튼 열기 */
-  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, [class*="logo"]';
+  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, .ipf, [class*="logo"]';
   const photos = [...document.querySelectorAll('body img')].filter(img =>
     !img.closest(skip) && !img.closest('.hero-bg') && img.parentElement && img.parentElement.tagName !== 'A'
   );
@@ -146,4 +146,57 @@
     });
   }, { threshold: 0.4 });
   afterReady(() => counted.forEach(el => statObserver.observe(el)));
+  /* 7. ZEISS i.Profiler 장면: 스크롤에 맞춰 영상 프레임 넘기기 */
+  const ipf = document.querySelector('.ipf');
+  const ipfCanvas = ipf && ipf.querySelector('.ipf-canvas');
+  if (ipf && ipfCanvas && ipfCanvas.getContext) {
+    ipf.classList.add('is-js');
+    const mq = window.matchMedia('(max-width: 820px)');
+    const N = 97, ctx = ipfCanvas.getContext('2d');
+    const parts = [ipf.querySelector('.ipf-eyebrow'), ipf.querySelector('.ipf-title'), ...ipf.querySelectorAll('.ipf-stats li')];
+    const marks = [0.0, 0.03, 0.56, 0.64, 0.72];
+    let frames = [], set = '', cur = -1, ticking = false;
+    const load = () => {
+      const want = mq.matches ? 'm' : 'd';
+      if (want === set) return;
+      set = want; cur = -1;
+      frames = Array.from({ length: N }, (_, i) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { if (i === 0) ipf.classList.add('is-scrub'); queue(); };
+        im.src = `img/ipf/${want}/${String(i + 1).padStart(3, '0')}.webp`;
+        return im;
+      });
+    };
+    const size = () => {
+      const r = ipfCanvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ipfCanvas.width = Math.round(r.width * dpr); ipfCanvas.height = Math.round(r.height * dpr);
+      cur = -1;
+    };
+    const draw = idx => {
+      let k = idx;
+      while (k > 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
+      const im = frames[k];
+      if (!im || !im.naturalWidth || k === cur) return;
+      cur = k;
+      const cw = ipfCanvas.width, ch = ipfCanvas.height, iw = im.naturalWidth, ih = im.naturalHeight;
+      const sc = Math.max(cw / iw, ch / ih), w = iw * sc, h = ih * sc;
+      const fx = mq.matches ? 0.5 : 0.7;
+      ctx.drawImage(im, (cw - w) * fx, (ch - h) / 2, w, h);
+    };
+    const update = () => {
+      ticking = false;
+      const r = ipf.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      draw(Math.round(Math.min(1, p / 0.82) * (N - 1)));
+      const seen = r.top < window.innerHeight * 0.35;
+      parts.forEach((el, i) => el && el.classList.toggle('on', seen && p >= marks[i]));
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); size(); queue(); } },
+      { rootMargin: '150% 0px' }).observe(ipf);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', () => { if (set) { load(); size(); queue(); } });
+  }
 })();

@@ -169,6 +169,62 @@
 .marquee-track .m-dot:last-child { display: none; }
 
 /* ══════════════════════════════════════
+   ZEISS i.Profiler plus — 스크롤 장면 (js/motion.js 7번)
+══════════════════════════════════════ */
+.ipf { position: relative; background: #1b1414; color: #f3ece4; }
+.ipf-pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.ipf.is-js { height: 280vh; }
+.ipf.is-js .ipf-pin { position: sticky; top: 0; }
+.ipf-poster img, .ipf-canvas {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 70% 50%;
+}
+.ipf-canvas { opacity: 0; transition: opacity .6s ease; }
+.ipf.is-scrub .ipf-canvas { opacity: 1; }
+.ipf-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(27 20 20 / .9) 0%, rgb(27 20 20 / .55) 30%, rgb(27 20 20 / 0) 56%),
+    linear-gradient(0deg, rgb(27 20 20 / .55), rgb(27 20 20 / 0) 22%);
+}
+.ipf-copy {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  left: calc(max(0px, (100vw - var(--max-w)) / 2) + var(--px));
+  width: min(30rem, 42vw);
+}
+.ipf-eyebrow { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #b9a68c; margin-bottom: 18px; }
+.ipf-title {
+  font-size: clamp(1.9rem, 3.3vw, 2.9rem); font-weight: 700; line-height: 1.28;
+  letter-spacing: -.02em; color: #fbf7f1; word-break: keep-all; margin-bottom: 40px;
+}
+.ipf-stats { list-style: none; display: grid; gap: 0; }
+.ipf-stats li {
+  display: grid; grid-template-columns: 6.2rem 1fr; align-items: baseline; gap: 16px;
+  padding: 16px 0; border-top: 1px solid rgb(243 236 228 / .16);
+}
+.ipf-stats li:last-child { border-bottom: 1px solid rgb(243 236 228 / .16); }
+.ipf-stats b { font-size: 1.55rem; font-weight: 650; letter-spacing: -.01em; color: #fbf7f1; font-variant-numeric: tabular-nums; }
+.ipf-stats span { font-size: .86rem; color: rgb(243 236 228 / .68); line-height: 1.6; word-break: keep-all; }
+.ipf.is-js .ipf-eyebrow, .ipf.is-js .ipf-title, .ipf.is-js .ipf-stats li {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.ipf.is-js .ipf-title { transition-delay: .08s; }
+.ipf.is-js .on { opacity: 1 !important; transform: none !important; }
+@media (max-width: 820px) {
+  .ipf.is-js { height: 240vh; }
+  .ipf-poster img, .ipf-canvas { top: var(--nav-h); height: min(100vw, 52svh); object-position: 50% 50%; }
+  .ipf-shade { background: linear-gradient(0deg, #1b1414 calc(100% - var(--nav-h) - min(100vw, 52svh) + 2px), rgb(27 20 20 / 0) calc(100% - var(--nav-h) - min(100vw, 52svh) + 70px)); }
+  .ipf-copy { top: calc(var(--nav-h) + min(100vw, 52svh) + 8px); bottom: auto; transform: none; left: var(--px); right: var(--px); width: auto; }
+  .ipf-eyebrow { margin-bottom: 10px; }
+  .ipf-title { font-size: clamp(1.55rem, 6.6vw, 2rem); margin-bottom: 22px; }
+  .ipf-stats { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 12px; }
+  .ipf-stats li, .ipf-stats li:last-child { display: block; padding: 12px 0 0; border-bottom: 0; border-top: 1px solid rgb(243 236 228 / .2); }
+  .ipf-stats b { display: block; font-size: 1.2rem; margin-bottom: 4px; }
+  .ipf-stats span { font-size: .74rem; line-height: 1.5; }
+}
+
+/* ══════════════════════════════════════
    INTRO — 임상 전문성 스플릿
 ══════════════════════════════════════ */
 .intro-split {
@@ -698,6 +754,29 @@
 </div>
 
 <!-- ══════════════════════════════════════
+     ZEISS i.Profiler plus — 스크롤 장면
+══════════════════════════════════════ -->
+<section class="ipf" aria-label="ZEISS i.Profiler plus 정밀 검안">
+  <div class="ipf-pin">
+    <picture class="ipf-poster">
+      <source media="(max-width: 820px)" srcset="img/ipf/m/097.webp"/>
+      <img src="img/ipf/d/097.webp" width="1600" height="900" loading="lazy" decoding="async" alt="ZEISS i.Profiler plus 검안 장비"/>
+    </picture>
+    <canvas class="ipf-canvas" aria-hidden="true"></canvas>
+    <div class="ipf-shade" aria-hidden="true"></div>
+    <div class="ipf-copy">
+      <p class="ipf-eyebrow">ZEISS i.Profiler plus</p>
+      <h2 class="ipf-title">일반 검사가 놓치는<br>미세한 광학 오차까지</h2>
+      <ul class="ipf-stats">
+        <li><b>1,500</b><span>동공 7mm 안에서 측정하는 지점</span></li>
+        <li><b>7차</b><span>고위수차까지 분석</span></li>
+        <li><b>4 in 1</b><span>수차·굴절·각막지형·곡률을 한 번에</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
      임상 전문성 — 스플릿 레이아웃
 ══════════════════════════════════════ -->
 <section class="intro-split" id="clinical-expertise" aria-labelledby="clinical-expertise-title">
@@ -961,7 +1040,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-guard"></script>
-<script src="js/motion.js?v=6"></script>
+<script src="js/motion.js?v=7"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');
