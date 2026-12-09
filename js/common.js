@@ -4,6 +4,7 @@ function initSectionMotion() {
 
   const markers = '.rv, .sr';
   const mobileMotion = window.matchMedia('(hover: none), (max-width: 820px)').matches;
+  if (mobileMotion) return;
   const pending = [...document.querySelectorAll(markers)].filter(section => (
     section.getBoundingClientRect().top >= window.innerHeight && !section.parentElement.closest(markers)
   ));
@@ -14,7 +15,7 @@ function initSectionMotion() {
       target.classList.replace('reveal-pending', 'reveal-in');
       target.addEventListener('animationend', () => target.classList.remove('reveal-in'), { once: true });
     });
-  }, { rootMargin: mobileMotion ? '0px 0px 64px 0px' : '0px 0px -18px' });
+  }, { rootMargin: '0px 0px -18px' });
 
   pending.forEach(section => {
     section.classList.add('reveal-pending');
@@ -46,7 +47,17 @@ document.addEventListener('DOMContentLoaded', () => {
   if (stickyBar) {
     const updateBookingBar = () => stickyBar.classList.toggle('on', window.scrollY > 300);
     updateBookingBar();
-    window.addEventListener('scroll', updateBookingBar, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const threshold = document.createElement('span');
+      threshold.className = 'sticky-bar-threshold';
+      threshold.setAttribute('aria-hidden', 'true');
+      document.body.append(threshold);
+      new IntersectionObserver(([entry]) => {
+        stickyBar.classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+      }, { rootMargin: '0px 0px 350px' }).observe(threshold);
+    } else {
+      window.addEventListener('scroll', updateBookingBar, { passive: true });
+    }
   }
 
   const hamburger = document.getElementById('hbg');

@@ -442,6 +442,10 @@ strong { font-weight: 700; }
   transition: transform .24s ease, visibility .24s;
 }
 .sticky-bar.on { transform: translateY(0); visibility: visible; }
+.sticky-bar-threshold {
+  position: absolute; top: 300px; left: 0; width: 1px; height: 1px;
+  pointer-events: none;
+}
 .sticky-bar-in {
   max-width: var(--max-w); margin: 0 auto; padding: 13px var(--px);
   display: flex; align-items: center; justify-content: space-between; gap: 14px;

@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-smooth"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-native"/>
 <style>
 
 /* 홈 첫 화면 */
@@ -691,18 +691,15 @@
 
 /* 폰: 스크롤이 물 흐르듯 이어지도록 무거운 상시 효과를 덜어냄 */
 @media (hover: none), (max-width: 820px) {
+  html { scroll-behavior: auto; }
   .hero-video { animation: none !important; }
   .hero-bg { animation: none; }
   .ipf.is-js { height: auto; }
   .ipf.is-js .ipf-pin { position: relative; }
-  .motion-ready .bp-plate { clip-path: none; opacity: calc(1 - var(--swap, 0)); }
-  .motion-ready .bp-lines { clip-path: none; filter: none; }
-  .motion-ready .bp-scan { display: none; }
-}
-@media (max-width: 820px) {
+  .ipf-canvas, .motion-ready .bp-plate, .motion-ready .bp-scan { display: none; }
+  .motion-ready .bp-photo { transform: none; }
   .ipf.is-js .ipf-eyebrow, .ipf.is-js .ipf-title, .ipf.is-js .ipf-stats li {
-    transform: translateY(6px);
-    transition: opacity .42s var(--arrive), transform .42s var(--arrive);
+    opacity: 1; transform: none; transition: none;
   }
 }
 </style>
@@ -1081,22 +1078,59 @@
 </div>
 
 <script src="js/components.js?v=20261125"></script>
-<script src="js/common.js?v=20261209-smooth"></script>
+<script src="js/common.js?v=20261209-native"></script>
 <script src="js/vendor/page-flip.browser.js?v=2"></script>
-<script src="js/motion.js?v=18"></script>
+<script src="js/motion.js?v=19"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(hover: none), (max-width: 820px)');
   let inView = !('IntersectionObserver' in window);
+  let touching = false;
+  let scrolling = false;
+  let lastScroll = 0;
+  let resumeTimer;
 
   function syncPlayback() {
-    if (!inView || reducedMotion.matches || document.hidden || !video.dataset.src) {
+    if (!inView || reducedMotion.matches || document.hidden || !video.dataset.src ||
+        (mobile.matches && (touching || scrolling))) {
       video.pause();
       return;
     }
     if (!video.hasAttribute('src')) video.src = video.dataset.src;
     video.play().catch(() => {});
+  }
+
+  function resumeWhenIdle() {
+    clearTimeout(resumeTimer);
+    if (touching) return;
+    const remaining = 220 - (performance.now() - lastScroll);
+    if (inView && remaining > 0) {
+      resumeTimer = setTimeout(resumeWhenIdle, remaining);
+      return;
+    }
+    scrolling = false;
+    syncPlayback();
+  }
+
+  if (mobile.matches) {
+    window.addEventListener('scroll', () => {
+      if (!inView) return;
+      lastScroll = performance.now();
+      if (scrolling) return;
+      scrolling = true;
+      syncPlayback();
+      resumeWhenIdle();
+    }, { passive: true });
+    for (const event of ['touchstart', 'touchend', 'touchcancel']) {
+      window.addEventListener(event, input => {
+        touching = input.touches.length > 0;
+        if (!inView) return;
+        if (touching) syncPlayback();
+        else resumeWhenIdle();
+      }, { passive: true });
+    }
   }
 
   video.addEventListener('error', () => {
@@ -1111,6 +1145,10 @@
     const visibleRatio = 0.2;
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= visibleRatio;
+      if (!inView) {
+        clearTimeout(resumeTimer);
+        scrolling = false;
+      }
       syncPlayback();
     }, { threshold: visibleRatio });
     observer.observe(video);

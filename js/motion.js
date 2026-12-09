@@ -50,7 +50,7 @@
 
   /* 3. 사진 커튼 열기 */
   const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, .ipf, .intro-certs, [class*="logo"]';
-  const photos = [...document.querySelectorAll('body img')].filter(img =>
+  const photos = mobileMotion.matches ? [] : [...document.querySelectorAll('body img')].filter(img =>
     !img.closest(skip) && !img.closest('.hero-bg') && img.parentElement && img.parentElement.tagName !== 'A'
   );
   const photoObserver = new IntersectionObserver(entries => {
@@ -59,7 +59,7 @@
       photoObserver.unobserve(target);
       target.querySelectorAll(':scope > .curtain').forEach(c => c.classList.add('is-open'));
     });
-  }, { rootMargin: mobileMotion.matches ? '0px 0px 64px 0px' : '0px 0px -12% 0px' });
+  }, { rootMargin: '0px 0px -12% 0px' });
   /* 페이지를 열자마자 보이는 사진은 커튼 없이 바로 보여줌 (첫 화면에서 여러 개가 한꺼번에 움직이지 않게) */
   const firstScreen = window.innerHeight * 0.9;
   photos.filter(img => img.parentElement.getBoundingClientRect().top > firstScreen).forEach((img, i) => {
@@ -72,30 +72,24 @@
 
   /* 5. 설계도 → 실제 장비: 스크롤 위치에 맞춰 선이 그려지고, 스캔선이 지나가며 사진으로 바뀜 */
   const morphs = [...document.querySelectorAll('.bp-stage')];
-  if (morphs.length) {
+  if (morphs.length && !mobileMotion.matches) {
     const clamp01 = v => Math.min(1, Math.max(0, v));
     const visible = new Set();
     let ticking = false;
-    let viewportWidth = 0;
-    let viewportHeight = 0;
     const update = () => {
       ticking = false;
-      if (!mobileMotion.matches || viewportWidth !== window.innerWidth) {
-        viewportWidth = window.innerWidth;
-        viewportHeight = window.innerHeight;
-      }
-      const vh = viewportHeight;
+      if (mobileMotion.matches) return;
+      const vh = window.innerHeight;
       visible.forEach(el => {
         const r = el.getBoundingClientRect();
         const start = vh * 0.92;                  /* 아래에서 들어오기 시작할 때 */
         const end = vh * 0.42 - r.height * 0.5;   /* 화면 가운데보다 조금 위에 왔을 때 */
         const p = clamp01((start - r.top) / (start - end));
-        if (!mobileMotion.matches) el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
-        const swap = mobileMotion.matches ? clamp01((p - 0.2) / 0.7) : clamp01((p - 0.5) / 0.45);
-        el.style.setProperty('--swap', (mobileMotion.matches ? swap * swap * (3 - 2 * swap) : swap).toFixed(4));
+        el.style.setProperty('--draw', clamp01(p / 0.42).toFixed(4));
+        el.style.setProperty('--swap', clamp01((p - 0.5) / 0.45).toFixed(4));
       });
     };
-    const onScroll = () => { if (visible.size && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    const onScroll = () => { if (!mobileMotion.matches && visible.size && !ticking) { ticking = true; requestAnimationFrame(update); } };
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
@@ -131,7 +125,11 @@
         window.addEventListener(event, updateTouch, { passive: true });
       }
     }
-    window.addEventListener('scroll', () => { if (visible) lastScroll = performance.now(); }, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!visible) return;
+      lastScroll = performance.now();
+      if (mobileMotion.matches && pf?.getState() === 'flipping') pf.getRender().finishAnimation();
+    }, { passive: true });
     const turn = fast => {
       if (!pf || document.hidden || pf.getState() !== 'read') return;
       if (!fast && (!visible || touching || performance.now() - lastScroll < idleDelay)) return;
@@ -220,7 +218,7 @@
     return col;
   };
   const counted = [];
-  document.querySelectorAll(numSel).forEach(el => {
+  (mobileMotion.matches ? [] : document.querySelectorAll(numSel)).forEach(el => {
     const first = el.firstChild;
     if (!first || first.nodeType !== 3 || !/\d/.test(first.nodeValue)) return;
     const text = first.nodeValue.trim();
@@ -249,23 +247,23 @@
   /* 7. ZEISS i.Profiler 장면: 스크롤에 맞춰 영상 프레임 넘기기 */
   const ipf = document.querySelector('.ipf');
   const ipfCanvas = ipf && ipf.querySelector('.ipf-canvas');
-  const ctx = ipfCanvas?.getContext('2d');
+  const ctx = mobileMotion.matches ? null : ipfCanvas?.getContext('2d');
   if (ctx) {
     ipf.classList.add('is-js');
-    const mq = window.matchMedia('(max-width: 820px)');
     const pin = ipf.querySelector('.ipf-pin');
     const lastFrame = 96;
     const anchorFrames = [0, 16, 32, 48, 64, 80, lastFrame];
     const desktopFrames = Array.from({ length: lastFrame + 1 }, (_, index) => index);
     const parts = [ipf.querySelector('.ipf-eyebrow'), ipf.querySelector('.ipf-title'), ...ipf.querySelectorAll('.ipf-stats li')];
     const marks = [0.0, 0.03, 0.56, 0.64, 0.72];
-    let sequence, current = -1, near = false, ticking = false;
+    const sequence = { pending: 0, requested: new Set(), ready: new Map() };
+    let current = -1, near = false, ticking = false;
     let pinHeight = 0;
 
     const size = () => {
-      if (!near) return;
+      if (!near || mobileMotion.matches) return;
       pinHeight = pin.offsetHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, mq.matches ? 1.25 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.round(ipfCanvas.clientWidth * dpr);
       const height = Math.round(ipfCanvas.clientHeight * dpr);
       if (width !== ipfCanvas.width || height !== ipfCanvas.height) {
@@ -278,17 +276,14 @@
     };
 
     const requestFrames = (set, target) => {
-      const limit = set.mobile ? 3 : 6;
-      if (set.pending >= limit) return;
-      const step = set.mobile ? 2 : 1;
+      if (set.pending >= 6) return;
       const nearby = [target];
-      for (let offset = step; offset <= 10; offset += step) {
+      for (let offset = 1; offset <= 10; offset++) {
         nearby.push(target + offset, target - offset);
       }
-      const priority = [...nearby.slice(0, 3), ...anchorFrames, ...nearby.slice(3)];
-      if (!set.mobile) priority.push(...desktopFrames);
+      const priority = [...nearby.slice(0, 3), ...anchorFrames, ...nearby.slice(3), ...desktopFrames];
       for (const index of priority) {
-        if (set.pending >= limit) break;
+        if (set.pending >= 6) break;
         if (index < 0 || index > lastFrame || set.requested.has(index)) continue;
         set.requested.add(index);
         set.pending++;
@@ -296,7 +291,6 @@
         image.decoding = 'async';
         const finish = loaded => {
           set.pending--;
-          if (sequence !== set) return;
           if (loaded) set.ready.set(index, image);
           queue();
         };
@@ -305,7 +299,7 @@
           finish(image.naturalWidth > 0);
         };
         image.onerror = () => finish(false);
-        image.src = `img/ipf/${set.mobile ? 'm' : 'd'}/${String(index + 1).padStart(3, '0')}.webp`;
+        image.src = `img/ipf/d/${String(index + 1).padStart(3, '0')}.webp`;
       }
     };
 
@@ -322,37 +316,25 @@
       const cw = ipfCanvas.width, ch = ipfCanvas.height, iw = im.naturalWidth, ih = im.naturalHeight;
       if (!cw || !ch) return;
       const sc = Math.max(cw / iw, ch / ih), w = iw * sc, h = ih * sc;
-      const fx = set.mobile ? 0.5 : 0.7;
-      ctx.drawImage(im, (cw - w) * fx, (ch - h) / 2, w, h);
+      ctx.drawImage(im, (cw - w) * 0.7, (ch - h) / 2, w, h);
       current = nearest;
       ipf.classList.add('is-scrub');
     };
 
     const update = () => {
       ticking = false;
-      if (!near || !pinHeight || document.hidden) return;
-      if (!sequence || sequence.mobile !== mq.matches) {
-        sequence = { mobile: mq.matches, pending: 0, requested: new Set(), ready: new Map() };
-        current = -1;
-      }
+      if (!near || !pinHeight || document.hidden || mobileMotion.matches) return;
       const r = ipf.getBoundingClientRect();
-      const inFlow = mobileMotion.matches;
-      const distance = inFlow ? pinHeight * 0.88 : Math.max(1, r.height - pinHeight);
-      const start = inFlow ? pinHeight * 0.64 : 0;
-      const p = Math.min(1, Math.max(0, (start - r.top) / distance));
-      const step = sequence.mobile ? 2 : 1;
-      const target = Math.round(Math.min(1, p / 0.86) * lastFrame / step) * step;
+      const distance = Math.max(1, r.height - pinHeight);
+      const p = Math.min(1, Math.max(0, -r.top / distance));
+      const target = Math.round(Math.min(1, p / 0.86) * lastFrame);
       requestFrames(sequence, target);
       if (r.bottom > 0 && r.top < pinHeight) draw(sequence, target);
       const seen = r.top < pinHeight * 0.35;
-      parts.forEach((el, i) => {
-        if (!el) return;
-        const show = seen && p >= marks[i];
-        if (!inFlow || show) el.classList.toggle('on', show);
-      });
+      parts.forEach((el, i) => el?.classList.toggle('on', seen && p >= marks[i]));
     };
     const queue = () => {
-      if (near && !ticking && !document.hidden) {
+      if (near && !ticking && !document.hidden && !mobileMotion.matches) {
         ticking = true;
         requestAnimationFrame(update);
       }
@@ -363,7 +345,7 @@
     }, { rootMargin: '85% 0px' }).observe(ipf);
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(pin);
     else window.addEventListener('resize', size);
-    mq.addEventListener('change', size);
+    mobileMotion.addEventListener('change', size);
     document.addEventListener('visibilitychange', queue);
     window.addEventListener('scroll', queue, { passive: true });
   }
