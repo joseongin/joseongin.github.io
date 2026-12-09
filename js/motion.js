@@ -20,17 +20,52 @@
       }
     }, { rootMargin: '96px 0px' });
     homeArrivals.forEach(section => {
-      if (section.classList.contains('bp-stage')) {
-        const images = [...section.querySelectorAll('img')];
-        const markReady = () => {
-          if (images.every(img => img.complete && img.naturalWidth)) section.classList.add('bp-ready');
-        };
-        images.forEach(img => img.addEventListener('load', markReady, { once: true }));
-        markReady();
-      }
       enter.observe(section);
       leave.observe(section);
     });
+  }
+
+  const wavefrontCenter = mobileMotion.matches && document.querySelector('.bp-center');
+  if (wavefrontCenter) {
+    const stage = wavefrontCenter.parentElement;
+    const images = [...stage.querySelectorAll('img')];
+    let centered = false;
+    let centerObserver, previousHeight, resizeTimer;
+
+    const startWavefront = () => {
+      if (centered && !document.hidden && images.every(img => img.complete && img.naturalWidth)) {
+        stage.classList.add('bp-running');
+      }
+    };
+    images.forEach(img => img.addEventListener('load', startWavefront, { once: true }));
+
+    const watchCenter = () => {
+      const height = window.innerHeight;
+      if (height === previousHeight) return;
+      previousHeight = height;
+      centered = false;
+      centerObserver?.disconnect();
+      // Use viewport height for the focus band, including short in-app browser windows.
+      const top = Math.round(height * .44);
+      const bottom = Math.round(height * .42);
+      centerObserver = new IntersectionObserver(([entry]) => {
+        centered = entry.isIntersecting;
+        startWavefront();
+      }, { rootMargin: '-' + top + 'px 0px -' + bottom + 'px 0px' });
+      centerObserver.observe(wavefrontCenter);
+    };
+    watchCenter();
+
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) return;
+      centered = false;
+      stage.classList.remove('bp-running');
+    }, { rootMargin: '-72px 0px 0px' }).observe(stage);
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(watchCenter, 90);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', startWavefront);
   }
 
   /* 페이지가 다 열려 전환 효과가 켜진 뒤에 움직임 시작 */

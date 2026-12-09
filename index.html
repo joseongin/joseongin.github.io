@@ -189,20 +189,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .ipf-video { transition: opacity .22s ease-out; }
 }
-.ipf-video-play {
-  display: none; position: absolute; z-index: 1; inset: auto var(--px) 12px auto;
-  width: 44px; height: 44px; place-items: center; padding: 0;
-  border: 1px solid rgb(243 236 228 / .55); border-radius: 50%;
-  background: rgb(27 20 20 / .8); color: #f3ece4; cursor: pointer;
-}
-.ipf-video-play::before {
-  content: ''; margin-inline-start: 2px;
-  border-block: 6px solid transparent; border-inline-start: 9px solid currentColor;
-}
-.ipf-video-play.is-playing::before {
-  margin: 0; width: 9px; height: 12px; border: 0; border-inline: 2px solid currentColor;
-}
-.ipf-video-play:focus-visible { outline: 2px solid #f3ece4; outline-offset: 3px; }
 .ipf-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -464,6 +450,7 @@
 }
 /* ZEISS 장비: 설계도 → 실제 장비 (스크롤에 맞춰 바뀜, js/motion.js) */
 .bp-stage { position: relative; overflow: hidden; background: #fff; }
+.bp-center { position: absolute; top: 50%; left: 50%; width: 1px; height: 1px; pointer-events: none; }
 .bp-stage .bp-photo { display: block; width: 100%; height: auto; }
 .bp-plate, .bp-scan { display: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -714,14 +701,14 @@
 }
 
 @keyframes wavefront-overlay {
-  0%, 100% { opacity: 0; }
-  20%, 38% { opacity: .96; }
+  0%, 59%, 100% { opacity: 0; }
+  11%, 26% { opacity: .96; }
 }
 
 @keyframes wavefront-sweep {
-  from { transform: translateX(0); opacity: 0; }
-  20%, 72% { opacity: .8; }
-  to { transform: translateX(100%); opacity: 0; }
+  0%, 10% { transform: translateX(0); opacity: 0; }
+  16%, 42% { opacity: .8; }
+  50%, 100% { transform: translateX(100%); opacity: 0; }
 }
 
 @keyframes home-measure-line {
@@ -745,7 +732,6 @@
   .ipf.is-js .ipf-pin { position: relative; }
   .ipf-canvas { display: none; }
   .ipf-video { display: block; }
-  .ipf-video-play:not([hidden]) { display: grid; }
   .motion-ready .bp-photo { transform: none; }
   .ipf.is-js .ipf-eyebrow, .ipf.is-js .ipf-title, .ipf.is-js .ipf-stats li {
     opacity: 1; transform: none; transition: none;
@@ -781,8 +767,9 @@
       content: ''; position: absolute; inset: 7% auto 7% 0; width: 2px;
       background: linear-gradient(transparent, #e9d5ba 24%, #faf3e8 54%, transparent);
     }
-    .bp-ready.home-arrived .bp-plate { animation: wavefront-overlay 1.48s ease-in-out both; }
-    .bp-ready.home-arrived .bp-scan { animation: wavefront-sweep .94s ease-in-out .42s both; }
+    .bp-running { --wavefront-cycle: 4.6s; }
+    .bp-running .bp-plate { animation: wavefront-overlay var(--wavefront-cycle) ease-in-out infinite; }
+    .bp-running .bp-scan { animation: wavefront-sweep var(--wavefront-cycle) ease-in-out infinite; }
   }
 }
 </style>
@@ -886,7 +873,6 @@
       <video id="ipf-video" class="ipf-video" width="540" height="540" data-src="img/ipf/iprofiler-mobile-loop.mp4"
              preload="none" loop muted playsinline aria-hidden="true"></video>
       <div class="ipf-shade" aria-hidden="true"></div>
-      <button type="button" class="ipf-video-play" aria-label="ZEISS 영상 재생" hidden></button>
     </div>
     <div class="ipf-copy" data-home-arrival>
       <p class="ipf-eyebrow" data-home-copy>ZEISS i.Profiler plus</p>
@@ -1070,7 +1056,8 @@
 <section class="zeiss-band">
   <div class="zeiss-band-inner">
     <figure class="zeiss-band-img">
-      <div class="bp-stage" data-home-arrival>
+      <div class="bp-stage">
+        <span class="bp-center" aria-hidden="true"></span>
         <img class="bp-photo" src="img/zeiss-iprofiler.webp?v=tone1" width="1024" height="819" alt="ZEISS i.Profiler® plus" loading="lazy" decoding="async"/>
         <div class="bp-plate" aria-hidden="true">
           <img class="bp-lines" src="img/zeiss-iprofiler-blueprint.webp?v=2" width="1024" height="819" alt="" loading="lazy" decoding="async"/>
@@ -1167,7 +1154,7 @@
 
 <script src="js/components.js?v=20261209-mobile-nav"></script>
 <script src="js/common.js?v=20261209-native"></script>
-<script src="js/motion.js?v=23"></script>
-<script src="js/home-video.js?v=2"></script>
+<script src="js/motion.js?v=24"></script>
+<script src="js/home-video.js?v=3"></script>
 </body>
 </html>

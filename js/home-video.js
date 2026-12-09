@@ -5,17 +5,6 @@
   const hero = { video: document.getElementById('hero-video'), visible: !observeVisibility };
   const zeiss = { video: document.getElementById('ipf-video'), visible: false };
   const zeissSection = zeiss.video.closest('.ipf');
-  const playButton = zeissSection.querySelector('.ipf-video-play');
-  let zeissManual = false;
-  let zeissPausedByUser = false;
-
-  function updatePlayButton() {
-    const playing = !zeiss.video.paused && !zeiss.video.ended;
-    playButton.hidden = !mobile.matches || zeiss.failed ||
-      (!reduced.matches && !zeiss.video.hasAttribute('src'));
-    playButton.classList.toggle('is-playing', playing);
-    playButton.setAttribute('aria-label', playing ? 'ZEISS 영상 일시 정지' : 'ZEISS 영상 재생');
-  }
 
   function play(scene) {
     const { video } = scene;
@@ -33,18 +22,15 @@
     }, error => {
       if (scene.playRequest !== request) return;
       scene.playRequest = null;
-      if (error.name === 'NotAllowedError') {
-        scene.blocked = true;
-        updatePlayButton();
-      }
+      if (error.name === 'NotAllowedError') scene.blocked = true;
     });
   }
 
   function syncPlayback() {
     let active = null;
-    if (!document.hidden) {
-      if (mobile.matches && zeiss.visible && !zeissPausedByUser && (!reduced.matches || zeissManual)) active = zeiss;
-      else if (hero.visible && !reduced.matches) active = hero;
+    if (!document.hidden && !reduced.matches) {
+      if (mobile.matches && zeiss.visible) active = zeiss;
+      else if (hero.visible) active = hero;
     }
 
     for (const scene of [hero, zeiss]) {
@@ -53,7 +39,6 @@
       if (!scene.video.paused) scene.video.pause();
     }
     if (active) play(active);
-    updatePlayButton();
   }
 
   hero.video.addEventListener('error', () => {
@@ -64,26 +49,8 @@
   zeiss.video.addEventListener('error', () => {
     zeiss.failed = true;
     zeissSection.classList.remove('is-video-ready');
-    updatePlayButton();
   }, { once: true });
-  zeiss.video.addEventListener('playing', () => {
-    zeissSection.classList.add('is-video-ready');
-    updatePlayButton();
-  });
-  zeiss.video.addEventListener('pause', updatePlayButton);
-  zeiss.video.addEventListener('ended', () => {
-    zeissManual = false;
-    updatePlayButton();
-  });
-  playButton.addEventListener('click', () => {
-    zeissPausedByUser = !zeiss.video.paused;
-    if (!zeissPausedByUser) {
-      zeiss.blocked = false;
-      zeissManual = true;
-      zeiss.visible = true;
-    }
-    syncPlayback();
-  });
+  zeiss.video.addEventListener('playing', () => zeissSection.classList.add('is-video-ready'));
 
   if (observeVisibility) {
     // Give each scene room at the viewport edge before changing playback.
@@ -91,10 +58,12 @@
       for (const { target, intersectionRatio: ratio } of entries) {
         const scene = target === hero.video ? hero : zeiss;
         if (scene === zeiss && ratio <= .01) {
-          zeissManual = false;
           zeissSection.classList.remove('is-video-ready');
         }
-        if (scene.visible && ratio <= .12) scene.visible = false;
+        if (scene.visible && ratio <= .12) {
+          scene.visible = false;
+          scene.blocked = false;
+        }
         const enter = scene === zeiss ? .5 : (mobile.matches ? .32 : .2);
         if (ratio >= enter) scene.visible = true;
       }
@@ -104,12 +73,7 @@
     observer.observe(zeiss.video);
   }
   mobile.addEventListener('change', syncPlayback);
-  function syncMotionPreference() {
-    zeiss.video.loop = !reduced.matches;
-    zeissManual = false;
-    syncPlayback();
-  }
-  reduced.addEventListener('change', syncMotionPreference);
+  reduced.addEventListener('change', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
-  syncMotionPreference();
+  syncPlayback();
 })();
