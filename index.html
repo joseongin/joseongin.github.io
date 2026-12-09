@@ -197,6 +197,19 @@
   mix-blend-mode: multiply;
   filter: saturate(.76);
 }
+@media (min-width: 821px) {
+  .intro-split-visual { position: sticky; top: calc(var(--nav-h) + 28px); }
+}
+.quote-src {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--navy-2);
+  font-size: .8rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.quote-src:hover { color: var(--gold-d); }
 .intro-split-visual-tag {
   display: block;
   padding: 11px 16px;
@@ -241,7 +254,6 @@
 .why-card-img--lecture img { filter: saturate(.49) contrast(.93) brightness(1.04); }
 .why-card-img--trial img { filter: saturate(.76) contrast(.95); }
 .why-card-body { padding: 20px 0 24px; }
-.why-card-en { font-size: .7rem; font-weight: 600; color: var(--gold-d); text-transform: uppercase; margin-bottom: 7px; letter-spacing: .07em; }
 .why-card-title { font-size: 1.12rem; font-weight: 650; color: var(--navy); line-height: 1.42; margin-bottom: 8px; word-break: keep-all; }
 .why-card-desc { font-size: .9rem; color: var(--sub); line-height: 1.85; word-break: keep-all; }
 
@@ -263,13 +275,9 @@
 }
 .case-card:hover, .case-card:focus-visible { background: var(--navy-2); }
 .case-card-top { display: flex; align-items: center; justify-content: space-between; }
-.case-card-num {
-  font-size: .7rem; font-weight: 650; letter-spacing: .09em;
-  color: var(--gold-l); text-transform: uppercase;
-}
 .case-card-cat {
-  font-size: .67rem; font-weight: 550; letter-spacing: .05em;
-  color: rgba(255,255,255,.75); text-transform: uppercase;
+  font-size: .8rem; font-weight: 600;
+  color: var(--gold-l);
 }
 .case-card-title {
   font-size: 1.04rem; font-weight: 650; color: #fff;
@@ -334,18 +342,12 @@
   color: var(--sub); font-size: .75rem;
 }
 .zeiss-band-content { color: var(--navy); }
-.zeiss-band-label {
-  margin-bottom: 13px;
-  color: var(--gold-d);
-  font-size: .72rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase;
-}
 .zeiss-band-content h2 {
   font-size: clamp(1.8rem, 3vw, 2.8rem);
   font-weight: 650; line-height: 1.22;
   letter-spacing: -.036em; margin-bottom: 18px; word-break: keep-all;
   color: var(--navy);
 }
-.zeiss-band-content h2 em { font-style: normal; color: var(--navy-3); }
 .zeiss-band-content p {
   font-size: .98rem; color: var(--sub);
   line-height: 1.85; margin-bottom: 26px; word-break: keep-all;
@@ -365,32 +367,6 @@
 .zeiss-spec:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--bdr); }
 .zeiss-spec-val { font-size: 1.22rem; font-weight: 680; color: var(--navy); letter-spacing: -.03em; line-height: 1.2; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
 .zeiss-spec-lbl { margin: 0; font-size: .78rem; color: var(--sub); font-weight: 500; word-break: keep-all; line-height: 1.5; }
-
-/* ══════════════════════════════════════
-   FEATURE STRIP — 5 아이콘
-══════════════════════════════════════ */
-.feature-strip {
-  background: var(--navy);
-  border-top: 1px solid rgb(var(--accent-rgb) / .12);
-  border-bottom: 1px solid rgb(var(--accent-rgb) / .12);
-}
-.feature-inner {
-  max-width: var(--max-w); margin: 0 auto; padding: 0 var(--px);
-  display: grid; grid-template-columns: repeat(5, 1fr);
-}
-.feature-item {
-  padding: 42px 20px; text-align: center;
-  border-right: 1px solid rgba(255,255,255,.14);
-}
-.feature-item:last-child { border-right: none; }
-.feature-icon {
-  width: 60px; height: 60px; margin: 0 auto 18px;
-  border-radius: var(--r); border: 1px solid rgba(255,255,255,.2);
-  display: flex; align-items: center; justify-content: center;
-}
-.feature-icon svg { width: 30px; height: 30px; stroke: rgba(255,255,255,.7); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .35s; }
-.feature-en { font-size: .7rem; font-weight: 600; letter-spacing: .075em; color: var(--gold-l); text-transform: uppercase; margin-bottom: 6px; }
-.feature-ko { font-size: .92rem; font-weight: 700; color: rgba(255,255,255,.82); line-height: 1.5; word-break: keep-all; }
 
 /* ══════════════════════════════════════
    TESTIMONIAL / QUOTE BAND
@@ -468,10 +444,6 @@
   .hero-stat:nth-child(2) { border-right: none; }
   .hero-stat:nth-child(3), .hero-stat:nth-child(4) { border-top: 1px solid var(--bdr); }
   .hero-stat:nth-child(3) { padding-left: 0; }
-  .feature-inner { grid-template-columns: repeat(3, 1fr); }
-  .feature-item:nth-child(3) { border-right: none; }
-  .feature-item:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,.07); }
-  .feature-item:nth-child(5) { border-right: none; }
   .why-grid { grid-template-columns: 1fr; }
   .cases-grid { grid-template-columns: 1fr; }
   .quote-grid { grid-template-columns: 1fr; }
@@ -485,12 +457,6 @@
   .hero-stat { padding-block: 14px; }
   .hero-stat-num { font-size: 1.45rem; }
   .hero-stat-lbl { font-size: .69rem; }
-  .feature-inner { grid-template-columns: repeat(2, 1fr); }
-  .feature-item { padding: 32px 12px; }
-  .feature-item:nth-child(2) { border-right: none; }
-  .feature-item:nth-child(3) { border-right: 1px solid rgba(255,255,255,.07); border-top: 1px solid rgba(255,255,255,.07); }
-  .feature-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,.07); }
-  .feature-item:nth-child(5) { grid-column: span 2; border-right: none; border-top: 1px solid rgba(255,255,255,.07); }
   .case-card { padding: 28px 24px; }
 }
 
@@ -559,7 +525,6 @@
     </div>
     <div class="hero-body">
       <div class="hero-text-box">
-        <div class="hero-tag">대전 프리미엄 임상 안경원 · Daejeon</div>
         <h1 class="hero-title">
           <span class="hero-title-line">안경을 맞춰도</span>
           <span class="hero-title-line">불편했던 경험,</span>
@@ -586,7 +551,7 @@
       <strong>20년 임상 경험과 ZEISS 정밀 데이터</strong>를 바탕으로,
       문진부터 피팅까지 안경사 조성인이 직접 책임집니다.
     </p>
-    <p class="hero-credentials">옵토메트리스트 3기 · 피팅 마스터 수료</p>
+    <p class="hero-credentials">옵토메트리스트 3기, 피팅 마스터 수료</p>
   </div>
 
   <div class="hero-stats">
@@ -642,7 +607,6 @@
   </figure>
   <div class="sr">
     <div class="intro-split-head">
-      <div class="s-label">조성인안경원</div>
       <h2 class="s-title" id="clinical-expertise-title">임상 전문성이<br>만드는 차이</h2>
       <p class="s-sub">
         안경원은 많습니다. 하지만 20년 임상 경험과 첨단 장비,
@@ -651,22 +615,19 @@
     </div>
     <div class="intro-cards-stack">
       <a href="about.html" class="intro-card-h">
-        <div class="intro-card-h-num">01 · About</div>
-        <h3>임상 전문 안경사 — 20년의 축적</h3>
+        <h3>20년을 쌓아 온 임상 전문 안경사</h3>
         <p>보건대학교 특강 교수, 옵토메트리스트 3기, 피팅 마스터 수료. 오직 정확하고 편안한 안경만을 연구해온 임상 전문가입니다.</p>
-        <span class="intro-card-h-arrow">자세히 보기 &#8594;</span>
+        <span class="intro-card-h-arrow">원장 소개 보기</span>
       </a>
       <a href="equipment.html" class="intro-card-h">
-        <div class="intro-card-h-num">02 · Equipment</div>
-        <h3>정밀 검안 — ZEISS 웨이브프론트 분석</h3>
+        <h3>ZEISS 웨이브프론트로 하는 정밀 검안</h3>
         <p>웨이브프론트 수차분석, 각막지형도, 동공 측정을 한 번에. 일반 검사가 놓치는 미세한 광학 오차까지 잡아냅니다.</p>
-        <span class="intro-card-h-arrow">자세히 보기 &#8594;</span>
+        <span class="intro-card-h-arrow">검안 장비 보기</span>
       </a>
       <a href="services.html" class="intro-card-h">
-        <div class="intro-card-h-num">03 · Services</div>
         <h3>6가지 특화 임상 케어</h3>
         <p>누진다초점, 고도수, 성장기 근시 억제, 안질환 케어, 정밀 피팅. 맞춤형 임상 케어를 제공합니다.</p>
-        <span class="intro-card-h-arrow">자세히 보기 &#8594;</span>
+        <span class="intro-card-h-arrow">케어 종류 보기</span>
       </a>
     </div>
   </div>
@@ -679,7 +640,6 @@
   <div class="wrap">
     <div class="s-head sr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px;">
       <div>
-        <div class="s-label" style="color:rgb(var(--accent-rgb) / .7);">Case Studies</div>
         <h2 class="s-title" style="margin-bottom:0; color:#fff;">실제 제작 사례</h2>
       </div>
       <a href="cases.html" class="btn btn-outline-lt">전체 사례 보기</a>
@@ -689,108 +649,60 @@
       <!-- Case 01 -->
       <a href="https://blog.naver.com/pildo11/224142508935" target="_blank" class="case-card sr">
         <div class="case-card-top">
-          <span class="case-card-num">Case 01</span>
-          <span class="case-card-cat">Progressive</span>
+          <span class="case-card-cat">누진다초점</span>
         </div>
-        <h4 class="case-card-title">3번의 재도전 끝에 찾은 편안함<br>— 누진다초점 교체 성공기</h4>
+        <h4 class="case-card-title">3번의 재도전 끝에 찾은 편안함<br>누진다초점 교체 성공기</h4>
         <p class="case-card-key">누진 호환성 분석 + 난시 추가 교정으로 세 번의 도전 끝에 흔들림 없는 선명함을 완성한 60대 케이스</p>
-        <span class="case-card-link">블로그에서 보기 &#8594;</span>
+        <span class="case-card-link">블로그에서 보기</span>
       </a>
 
       <!-- Case 02 -->
       <a href="https://blog.naver.com/pildo11/224162850609" target="_blank" class="case-card sr d1">
         <div class="case-card-top">
-          <span class="case-card-num">Case 02</span>
-          <span class="case-card-cat">High Power</span>
+          <span class="case-card-cat">고도근시</span>
         </div>
         <h4 class="case-card-title">양안 합도수 &#8722;9.75D<br>눈이 작아 보이는 문제를 해결했습니다</h4>
         <p class="case-card-key">PD 69mm 기준 프레임 정밀 설계 + 1.74 굴절률로 교정시력 0.8→1.0 달성한 33세 초고도근시</p>
-        <span class="case-card-link">블로그에서 보기 &#8594;</span>
+        <span class="case-card-link">블로그에서 보기</span>
       </a>
 
       <!-- Case 03 -->
       <a href="https://blog.naver.com/pildo11/224087622826" target="_blank" class="case-card sr d2">
         <div class="case-card-top">
-          <span class="case-card-num">Case 03</span>
-          <span class="case-card-cat">Eye Care</span>
+          <span class="case-card-cat">안질환 케어</span>
         </div>
         <h4 class="case-card-title">황반변성·백내장·녹내장 동반<br>눈부심 억제 특수 렌즈 처방</h4>
         <p class="case-card-key">세 가지 안질환이 동반된 복합 케이스, 편광·선택적 차광 렌즈로 잔존 시야를 최대한 활용</p>
-        <span class="case-card-link">블로그에서 보기 &#8594;</span>
+        <span class="case-card-link">블로그에서 보기</span>
       </a>
 
       <!-- Case 04 -->
       <a href="https://blog.naver.com/pildo11/224174334757" target="_blank" class="case-card sr d3">
         <div class="case-card-top">
-          <span class="case-card-num">Case 04</span>
-          <span class="case-card-cat">Myopia Control</span>
+          <span class="case-card-cat">근시 억제</span>
         </div>
         <h4 class="case-card-title">관리 시기 놓친 초등 4학년<br>자이스 마이오케어 2년간의 기록</h4>
         <p class="case-card-key">-1.75→-3.50 진행 후 꾸준한 케어로 연간 -0.25D 수준으로 안정화. 3개월 주기 피팅 관리</p>
-        <span class="case-card-link">블로그에서 보기 &#8594;</span>
+        <span class="case-card-link">블로그에서 보기</span>
       </a>
 
       <!-- Case 05 -->
       <a href="https://blog.naver.com/pildo11/224282051030" target="_blank" class="case-card sr d4">
         <div class="case-card-top">
-          <span class="case-card-num">Case 05</span>
-          <span class="case-card-cat">Eye Care</span>
+          <span class="case-card-cat">안질환 케어</span>
         </div>
         <h4 class="case-card-title">낮엔 눈부시고 밤엔 번지는<br>원인은 도수가 아니었습니다</h4>
         <p class="case-card-key">ZEISS 아이프로파일러로 HOA + 난시 축 틀어짐 규명, 교정시력 0.3→0.8 향상한 70대 케이스</p>
-        <span class="case-card-link">블로그에서 보기 &#8594;</span>
+        <span class="case-card-link">블로그에서 보기</span>
       </a>
 
       <!-- CTA Card -->
       <div class="case-cta-card sr d5">
         <h3>모든 케이스를<br>상세히 기록합니다</h3>
-        <p>검사·처방·제작의 전 과정을 투명하게 공개합니다.</p>
-        <a href="cases.html" class="btn btn-gold">전체 사례 보기 &#8594;</a>
+        <p>검사부터 처방, 제작까지 전 과정을 투명하게 공개합니다.</p>
+        <a href="cases.html" class="btn btn-gold">전체 사례 보기</a>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════
-     FEATURE STRIP — 5 아이콘 (다크)
-══════════════════════════════════════ -->
-<section class="feature-strip">
-  <div class="feature-inner">
-    <div class="feature-item sr">
-      <div class="feature-icon">
-        <svg viewBox="0 0 52 52"><circle cx="26" cy="22" r="10"/><path d="M26 32 C18 32 12 37 11 44 M26 32 C34 32 40 37 41 44"/><path d="M22 16 Q26 12 30 16"/></svg>
-      </div>
-      <p class="feature-en">Optometrist</p>
-      <p class="feature-ko">임상 전문<br>안경사</p>
-    </div>
-    <div class="feature-item sr d1">
-      <div class="feature-icon">
-        <svg viewBox="0 0 52 52"><rect x="10" y="14" width="32" height="24" rx="3"/><circle cx="26" cy="26" r="7"/><circle cx="26" cy="26" r="3"/><line x1="26" y1="10" x2="26" y2="14"/><line x1="26" y1="38" x2="26" y2="42"/><line x1="10" y1="26" x2="6" y2="26"/><line x1="46" y1="26" x2="42" y2="26"/></svg>
-      </div>
-      <p class="feature-en">Precision</p>
-      <p class="feature-ko">정밀<br>검안</p>
-    </div>
-    <div class="feature-item sr d2">
-      <div class="feature-icon">
-        <svg viewBox="0 0 52 52"><path d="M10 26 Q16 14 26 14 Q36 14 42 26 Q36 38 26 38 Q16 38 10 26Z"/><circle cx="26" cy="26" r="6"/><path d="M14 20 L8 16 M38 20 L44 16"/><path d="M14 32 L8 36 M38 32 L44 36"/></svg>
-      </div>
-      <p class="feature-en">ZEISS</p>
-      <p class="feature-ko">자이스<br>정밀 장비</p>
-    </div>
-    <div class="feature-item sr d3">
-      <div class="feature-icon">
-        <svg viewBox="0 0 52 52"><path d="M12 34 C12 22 18 14 26 14 C34 14 40 22 40 34"/><path d="M20 34 C20 26 22 20 26 20 C30 20 32 26 32 34"/><line x1="12" y1="34" x2="40" y2="34"/><line x1="26" y1="8" x2="26" y2="12"/></svg>
-      </div>
-      <p class="feature-en">Progressive</p>
-      <p class="feature-ko">누진다초점<br>전문</p>
-    </div>
-    <div class="feature-item sr d4">
-      <div class="feature-icon">
-        <svg viewBox="0 0 52 52"><circle cx="18" cy="22" r="8"/><circle cx="34" cy="22" r="8"/><path d="M18 30 C14 38 10 42 10 42 M34 30 C38 38 42 42 42 42"/><line x1="26" y1="22" x2="26" y2="44"/><path d="M22 38 L26 44 L30 38"/></svg>
-      </div>
-      <p class="feature-en">Fitting</p>
-      <p class="feature-ko">정밀<br>피팅</p>
     </div>
   </div>
 </section>
@@ -802,7 +714,6 @@
   <div class="wrap">
     <div class="why-header">
       <div class="sr">
-        <div class="s-label">조성인안경원</div>
         <h2 class="s-title" style="margin-bottom:0">왜 조성인안경원인가</h2>
       </div>
       <a href="about.html" class="btn btn-outline sr">자세히 보기</a>
@@ -813,7 +724,6 @@
           <img src="img/why-eye-exam.jpg?v=2" width="800" height="600" alt="보건대학교 특강 강의 현장"/>
         </div>
         <div class="why-card-body">
-          <p class="why-card-en">Expertise</p>
           <h3 class="why-card-title">보건대학교 특강 교수의 검안 수준</h3>
           <p class="why-card-desc">안경광학과 특강 교수로서 정밀검안과 누진다초점 처방을 직접 가르치는 수준의 전문성을 안경원 고객 모두에게 적용합니다.</p>
         </div>
@@ -823,7 +733,6 @@
           <img src="img/why-binocular-new.jpg?v=1" width="1024" height="768" alt="ZEISS i.Profiler plus 검안실 — 도수가 아닌 적응 설계"/>
         </div>
         <div class="why-card-body">
-          <p class="why-card-en">Binocular Vision</p>
           <h3 class="why-card-title">도수가 아닌 '적응'을 설계하는 검안</h3>
           <p class="why-card-desc">양안개방검사로 두 눈이 함께 사용하는 실제 환경을 재현하여, 감각계가 편안하게 받아들일 수 있는 최적 도수를 설계합니다.</p>
         </div>
@@ -833,7 +742,6 @@
           <img src="img/why-display.jpg?v=2" width="800" height="600" alt="CHARMANT 시험 테 체험형 처방"/>
         </div>
         <div class="why-card-body">
-          <p class="why-card-en">Try Before You Buy</p>
           <h3 class="why-card-title">써보고 결정하는 체험형 처방</h3>
           <p class="why-card-desc">누진다초점, 기능성 렌즈를 설명이 아닌 실제 샘플로 직접 착용해보고 결정합니다. 부적응 없는 최적의 렌즈를 고객이 직접 체감 후 선택합니다.</p>
         </div>
@@ -849,31 +757,30 @@
   <div class="zeiss-band-inner">
     <figure class="zeiss-band-img">
       <img src="img/zeiss-device-upload.jpg?v=2" width="1024" height="819" alt="ZEISS i.Profiler® plus"/>
-      <figcaption class="zeiss-band-badge">ZEISS · Flagship</figcaption>
+      <figcaption class="zeiss-band-badge">ZEISS i.Profiler plus</figcaption>
     </figure>
     <div class="zeiss-band-content">
-      <div class="zeiss-band-label">Core Technology</div>
-      <h2>ZEISS i.Profiler&#174; plus<br><em>웨이브프론트 정밀 분석</em></h2>
+      <h2>ZEISS i.Profiler&#174; plus<br>웨이브프론트 정밀 분석</h2>
       <p>일반 검사가 구면·원주 도수에 그친다면, ZEISS i.Profiler® plus는 눈 전체의 광학적 지도를 그립니다. 야간 빛번짐·눈부심의 실제 원인을 데이터로 특정하고, 처방의 근거를 만듭니다.</p>
       <dl class="zeiss-specs sr">
         <div class="zeiss-spec">
-          <dt class="zeiss-spec-val">3-in-1</dt>
-          <dd class="zeiss-spec-lbl">웨이브프론트 · 지형도 · 동공 통합</dd>
+          <dt class="zeiss-spec-val">검사 3가지를 한 번에</dt>
+          <dd class="zeiss-spec-lbl">수차, 각막 모양, 동공 크기를 한 자리에서 측정</dd>
         </div>
         <div class="zeiss-spec">
-          <dt class="zeiss-spec-val">0.01D</dt>
-          <dd class="zeiss-spec-lbl">굴절력 정밀도</dd>
+          <dt class="zeiss-spec-val">0.01D 단위로 측정</dt>
+          <dd class="zeiss-spec-lbl">더 세밀하게 잡아내는 도수</dd>
         </div>
         <div class="zeiss-spec">
-          <dt class="zeiss-spec-val">HOA</dt>
-          <dd class="zeiss-spec-lbl">고위수차 정량 분석</dd>
+          <dt class="zeiss-spec-val">밤 빛번짐의 원인까지</dt>
+          <dd class="zeiss-spec-lbl">일반 검사로 보이지 않는 고위수차 분석</dd>
         </div>
         <div class="zeiss-spec">
-          <dt class="zeiss-spec-val">Direct</dt>
-          <dd class="zeiss-spec-lbl">ZEISS 렌즈 설계 직접 연동</dd>
+          <dt class="zeiss-spec-val">측정값 그대로 렌즈 설계</dt>
+          <dd class="zeiss-spec-lbl">ZEISS 렌즈 설계에 바로 연결</dd>
         </div>
       </dl>
-      <a href="eq-zeiss.html" class="btn btn-navy">장비 상세 보기 &#8594;</a>
+      <a href="eq-zeiss.html" class="btn btn-navy">장비 상세 보기</a>
     </div>
   </div>
 </section>
@@ -885,7 +792,6 @@
   <div class="quote-band-inner">
     <div class="quote-band-header sr">
       <div>
-        <div class="s-label">Customer Voices</div>
         <h2 class="s-title" style="margin-bottom:0">고객의 목소리</h2>
       </div>
       <a href="cases.html" class="btn btn-outline">실제 사례 보기</a>
@@ -896,21 +802,23 @@
         <blockquote>
           "어지러울까 봐 걱정했는데 전혀 없고, 훨씬 깨끗해요. 이전 안경원에서는 이런 설명을 들어본 적이 없었어요."
         </blockquote>
-        <cite>70대 여성 고객 · 초고도근시 + 백내장 케이스</cite>
+        <cite>70대 여성 고객, 초고도근시와 백내장</cite>
       </div>
       <div class="quote-item sr d1">
         <div class="quote-gold-line"></div>
         <blockquote>
           "세 번이나 다시 맞춰봤는데, 여기서 처음으로 흔들림 없이 선명하게 보이는 누진안경을 찾았습니다."
         </blockquote>
-        <cite>60대 남성 고객 · 누진다초점 교체 성공기</cite>
+        <cite>60대 남성 고객, 누진다초점 교체</cite>
+        <a class="quote-src" href="https://blog.naver.com/pildo11/224142508935" target="_blank" rel="noopener">이 고객의 사례 기록 보기</a>
       </div>
       <div class="quote-item sr d2">
         <div class="quote-gold-line"></div>
         <blockquote>
           "지금까지 쓴 것 중 눈이 가장 덜 작아 보이는 안경이에요. PD 계산부터 달랐습니다."
         </blockquote>
-        <cite>33세 여성 고객 · 양안 합도수 &#8722;9.75D</cite>
+        <cite>33세 여성 고객, 양안 합도수 &#8722;9.75D</cite>
+        <a class="quote-src" href="https://blog.naver.com/pildo11/224162850609" target="_blank" rel="noopener">이 고객의 사례 기록 보기</a>
       </div>
     </div>
   </div>
