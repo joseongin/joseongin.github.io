@@ -145,6 +145,18 @@
   .prec-grid { grid-template-columns: 1fr; }
   .index-table { font-size: .82rem; }
   .index-table th, .index-table td { padding: 10px 12px; }
+  /* 모바일: 표를 행마다 카드로 풀어 가로 스크롤 없이 4개 칸을 모두 보여줌 */
+  table.index-table, table.index-table tbody, table.index-table tr, table.index-table td { display: block; width: 100%; }
+  table.index-table { border-radius: 0; overflow: visible; }
+  table.index-table thead { display: none; }
+  table.index-table tr { margin-bottom: 12px; border: 1px solid var(--bdr); border-radius: var(--r); overflow: hidden; background: #fff; }
+  table.index-table td, table.index-table td.center, table.index-table td.highlight { display: flex; justify-content: space-between; gap: 16px; text-align: right; padding: 11px 16px; font-size: .88rem; border-bottom: 1px solid var(--g100); }
+  table.index-table td::before { content: attr(data-label); flex-shrink: 0; text-align: left; font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: var(--sub); }
+  table.index-table td:first-child { background: var(--navy); color: #fff; font-weight: 700; }
+  table.index-table td:first-child::before { color: rgb(255 255 255 / .6); }
+  table.index-table td.highlight::before { color: var(--gold); }
+  table.index-table tr:last-child td { border-bottom: 1px solid var(--g100); }
+  table.index-table td:last-child, table.index-table tr:last-child td:last-child { border-bottom: none; }
 }
 
 /* ── Readability Enhancements ── */
@@ -332,34 +344,34 @@
         </thead>
         <tbody>
           <tr>
-            <td>1.56 (Standard)</td>
-            <td class="center">±2.00D 이하</td>
-            <td class="center highlight">표준 두께, 경제적</td>
-            <td class="center">저도수 일반용</td>
+            <td data-label="굴절률">1.56 (Standard)</td>
+            <td data-label="적합 도수 범위" class="center">±2.00D 이하</td>
+            <td data-label="특징" class="center highlight">표준 두께, 경제적</td>
+            <td data-label="비고" class="center">저도수 일반용</td>
           </tr>
           <tr>
-            <td>1.60 (Mid-index)</td>
-            <td class="center">±3.00D 이하</td>
-            <td class="center highlight">1.56 대비 두께 20% 감소</td>
-            <td class="center">중도수 권장</td>
+            <td data-label="굴절률">1.60 (Mid-index)</td>
+            <td data-label="적합 도수 범위" class="center">±3.00D 이하</td>
+            <td data-label="특징" class="center highlight">1.56 대비 두께 20% 감소</td>
+            <td data-label="비고" class="center">중도수 권장</td>
           </tr>
           <tr>
-            <td>1.67 (High-index)</td>
-            <td class="center">±5.00D 이하</td>
-            <td class="center highlight">경량·슬림, 가성비 우수</td>
-            <td class="center">고도수 기본 선택</td>
+            <td data-label="굴절률">1.67 (High-index)</td>
+            <td data-label="적합 도수 범위" class="center">±5.00D 이하</td>
+            <td data-label="특징" class="center highlight">경량·슬림, 가성비 우수</td>
+            <td data-label="비고" class="center">고도수 기본 선택</td>
           </tr>
           <tr>
-            <td><strong>1.74 (Ultra-high)</strong></td>
-            <td class="center"><strong>±6.00D 이상</strong></td>
-            <td class="center highlight"><strong>최고 슬림, 고도수 최적</strong></td>
-            <td class="center"><strong>고도수 권장</strong></td>
+            <td data-label="굴절률"><strong>1.74 (Ultra-high)</strong></td>
+            <td data-label="적합 도수 범위" class="center"><strong>±6.00D 이상</strong></td>
+            <td data-label="특징" class="center highlight"><strong>최고 슬림, 고도수 최적</strong></td>
+            <td data-label="비고" class="center"><strong>고도수 권장</strong></td>
           </tr>
           <tr>
-            <td>1.76 (Ultra-high +)</td>
-            <td class="center">-8.00D 이상 근시</td>
-            <td class="center highlight">최소 두께 달성</td>
-            <td class="center">초고도 근시용</td>
+            <td data-label="굴절률">1.76 (Ultra-high +)</td>
+            <td data-label="적합 도수 범위" class="center">-8.00D 이상 근시</td>
+            <td data-label="특징" class="center highlight">최소 두께 달성</td>
+            <td data-label="비고" class="center">초고도 근시용</td>
           </tr>
         </tbody>
       </table>
