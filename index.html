@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
-<link rel="stylesheet" href="css/common.css?v=20261209-mob"/>
+<link rel="stylesheet" href="css/common.css?v=20261209-flow"/>
 <style>
 
 /* 홈 첫 화면 */
@@ -690,6 +690,12 @@
   .marquee-track .m-dot { display: none; }
 }
 
+/* 폰: 스크롤이 물 흐르듯 이어지도록 무거운 상시 효과를 덜어냄 */
+@media (hover: none), (max-width: 820px) {
+  .hero-video { animation: none !important; }
+  .motion-ready .bp-lines { filter: none; }
+  .ipf.is-js { height: 200vh; }
+}
 </style>
 </head>
 <body>
@@ -934,7 +940,7 @@
     <div class="why-grid">
       <div class="why-card sr">
         <div class="why-card-img why-card-img--lecture">
-          <img src="img/why-eye-exam.jpg?v=tone1" width="800" height="600" alt="보건대학교 특강 강의 현장"/>
+          <img loading="lazy" decoding="async" src="img/why-eye-exam.jpg?v=tone1" width="800" height="600" alt="보건대학교 특강 강의 현장"/>
         </div>
         <div class="why-card-body">
           <h3 class="why-card-title">보건대학교 특강 교수의 검안 수준</h3>
@@ -943,7 +949,7 @@
       </div>
       <div class="why-card sr d1">
         <div class="why-card-img">
-          <img src="img/why-binocular-new.jpg?v=tone1" width="1024" height="768" alt="ZEISS i.Profiler plus 검안실 — 도수가 아닌 적응 설계"/>
+          <img loading="lazy" decoding="async" src="img/why-binocular-new.jpg?v=tone1" width="1024" height="768" alt="ZEISS i.Profiler plus 검안실 — 도수가 아닌 적응 설계"/>
         </div>
         <div class="why-card-body">
           <h3 class="why-card-title">도수가 아닌 '적응'을 설계하는 검안</h3>
@@ -952,7 +958,7 @@
       </div>
       <div class="why-card sr d2">
         <div class="why-card-img why-card-img--trial">
-          <img src="img/why-display.jpg?v=tone1" width="800" height="600" alt="CHARMANT 시험 테 체험형 처방"/>
+          <img loading="lazy" decoding="async" src="img/why-display.jpg?v=tone1" width="800" height="600" alt="CHARMANT 시험 테 체험형 처방"/>
         </div>
         <div class="why-card-body">
           <h3 class="why-card-title">써보고 결정하는 체험형 처방</h3>
