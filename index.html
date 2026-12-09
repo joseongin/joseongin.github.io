@@ -261,48 +261,26 @@
     radial-gradient(ellipse 70% 60% at 38% 30%, rgb(255 252 246 / .9), transparent 70%),
     linear-gradient(160deg, #eee8df 0%, #e2d9cc 100%);
 }
-.cert-deck {
-  position: absolute; inset: 0;
-  perspective: 1700px; perspective-origin: 50% -10%;
-  animation: cert-float 10s ease-in-out infinite;
+.cert-stage {
+  position: absolute; left: 50%; top: 52%; width: min(80%, 680px); aspect-ratio: 1.46;
+  transform: translate(-50%, -50%);
 }
-@keyframes cert-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(5px); } }
-.cert-card {
-  position: absolute; left: 50%; top: 52%; width: min(80%, 680px); margin: 0;
-  background: #f6f2eb;
-  transform-origin: 50% 0%;
-  backface-visibility: hidden;
-  box-shadow: 0 1px 1px rgb(50 38 26 / .10), 0 3px 8px -2px rgb(50 38 26 / .12), 0 34px 60px -22px rgb(50 38 26 / .42);
-  transform: translate(-50%, -50%) rotate(-1deg);
-  transition: transform 1.2s cubic-bezier(.22,.61,.36,1) .18s, filter 1.2s ease .18s, opacity .6s ease;
-  will-change: transform;
+/* 뒤에 깔린 종이 두 장: 두께감 */
+.cert-under i {
+  position: absolute; inset: 0; background: #f3eee6;
+  box-shadow: 0 1px 1px rgb(50 38 26 / .08), 0 10px 24px -12px rgb(50 38 26 / .25);
 }
-.cert-card img { display: block; width: 100%; height: auto; padding: 0; mix-blend-mode: normal; object-fit: initial; }
-/* 종이에 비치는 빛: 넘어갈 때 밝아졌다 사라짐 */
-.cert-card::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 45%, rgb(60 44 28 / .18));
+.cert-under i:first-child { transform: translate(7px, 7px) rotate(.7deg); background: #ece6dc; }
+.cert-under i:last-child { transform: translate(3px, 3px) rotate(.3deg); }
+.cert-book {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  box-shadow: 0 1px 1px rgb(50 38 26 / .10), 0 3px 8px -2px rgb(50 38 26 / .12), 0 38px 64px -24px rgb(50 38 26 / .45);
 }
-.cert-card[data-pos="0"] { z-index: 3; transform: translate(-50%, -50%) rotate(-1deg); }
-.cert-card[data-pos="1"] { z-index: 2; transform: translate(-53%, -56%) rotate(-3deg) scale(.95); filter: brightness(.93) saturate(.9); }
-.cert-card[data-pos="2"] { z-index: 1; transform: translate(-46%, -61%) rotate(2.5deg) scale(.9); filter: brightness(.88) saturate(.85); }
-.cert-card.is-turning {
-  z-index: 4; transition: none;
-  animation: cert-turn 1.15s cubic-bezier(.6,.02,.3,1) forwards;
-}
-.cert-card.is-turning::after { animation: cert-sheen 1.15s ease forwards; }
-@keyframes cert-turn {
-  0%   { transform: translate(-50%, -50%) rotate(-1deg); opacity: 1;
-         box-shadow: 0 1px 1px rgb(50 38 26 / .10), 0 34px 60px -22px rgb(50 38 26 / .42); }
-  22%  { transform: translate(-50%, -51.5%) rotate(-1deg) rotateX(9deg); opacity: 1; }
-  70%  { opacity: 1; }
-  100% { transform: translate(-50%, -54%) rotate(-1deg) rotateX(96deg); opacity: 0;
-         box-shadow: 0 1px 1px rgb(50 38 26 / 0), 0 60px 80px -20px rgb(50 38 26 / .25); }
-}
-@keyframes cert-sheen { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .6; } }
-.cert-card.is-parking { transition: none !important; opacity: 0; }
-.cert-card.is-turning.is-fast { animation-duration: .7s; }
-.cert-card.is-turning.is-fast::after { animation-duration: .7s; }
+.cert-page { background: #f6f2eb; overflow: hidden; }
+.cert-page picture, .cert-page img { display: block; width: 100%; height: 100%; }
+.cert-page img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+.cert-book:not(.is-ready) .cert-page:not(:first-child) { display: none; }
+.cert-book:not(.is-ready) .cert-page:first-child { position: absolute; inset: 0; }
 .intro-certs { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .cert-ticks { position: absolute; left: 28px; bottom: 24px; z-index: 6; display: flex; gap: 6px; }
 .cert-ticks i { display: block; width: 22px; height: 2px; background: rgb(40 32 24 / .18); transition: background .6s ease; }
@@ -825,19 +803,14 @@
 <section class="intro-split" id="clinical-expertise" aria-labelledby="clinical-expertise-title">
   <figure class="intro-split-visual">
     <div class="intro-photo intro-certs">
-      <div class="cert-deck">
-        <figure class="cert-card" data-pos="0">
-          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/>
-          <img src="img/certs/cert-fitting.webp" width="1200" height="823" loading="lazy" decoding="async" alt="Fitting Master Course 수료증"/></picture>
-        </figure>
-        <figure class="cert-card" data-pos="1">
-          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-stellest-m.webp"/>
-          <img src="img/certs/cert-stellest.webp" width="1200" height="817" loading="lazy" decoding="async" alt="Essilor Stellest 렌즈 인증서"/></picture>
-        </figure>
-        <figure class="cert-card" data-pos="2">
-          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-ovdra-m.webp"/>
-          <img src="img/certs/cert-ovdra.webp" width="1200" height="811" loading="lazy" decoding="async" alt="OVDRA 양안시 검사 과정 수료증"/></picture>
-        </figure>
+      <div class="cert-stage">
+        <div class="cert-under" aria-hidden="true"><i></i><i></i></div>
+        <div class="cert-book">
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/><img src="img/certs/cert-fitting.webp" width="1200" height="823" decoding="async" alt="Fitting Master Course 수료증"/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-stellest-m.webp"/><img src="img/certs/cert-stellest.webp" width="1200" height="817" decoding="async" alt="Essilor Stellest 렌즈 인증서"/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-ovdra-m.webp"/><img src="img/certs/cert-ovdra.webp" width="1200" height="811" decoding="async" alt="OVDRA 양안시 검사 과정 수료증"/></picture></div>
+          <div class="cert-page" aria-hidden="true"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/><img src="img/certs/cert-fitting.webp" width="1200" height="823" decoding="async" alt=""/></picture></div>
+        </div>
       </div>
       <div class="cert-ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
@@ -1091,7 +1064,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-guard"></script>
-<script src="js/motion.js?v=11"></script>
+<script src="js/motion.js?v=12"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');

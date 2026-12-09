@@ -93,47 +93,62 @@
     update();
   }
 
-  /* 6. 임상 전문성 칸: 수료증이 한 장씩 앞으로 넘어옴 (화면에 보일 때만) */
+  /* 6. 임상 전문성 칸: 수료증이 실제 종이처럼 휘어지며 넘어감 (page-flip, MIT) */
   document.querySelectorAll('.intro-certs').forEach(box => {
-    const cards = [...box.querySelectorAll('.cert-card')];
+    const book = box.querySelector('.cert-book');
     const ticks = [...box.querySelectorAll('.cert-ticks i')];
-    if (cards.length < 2) return;
-    let order = cards.slice(), timer = null, front = 0;
-    let busy = false;
-    const step = fast => {
-      if (busy) return;
-      busy = true;
-      const top = order[0];
-      top.classList.toggle('is-fast', !!fast);
-      top.classList.add('is-turning');
-      order = order.slice(1).concat(top);
-      order.forEach((c, i) => { if (c !== top) c.dataset.pos = i; });
-      front = (front + 1) % cards.length;
-      ticks.forEach((t, i) => t.classList.toggle('on', i === front));
-      top.addEventListener('animationend', function done(ev) {
-        if (ev.target !== top) return;
-        top.removeEventListener('animationend', done);
-        top.classList.add('is-parking');
-        top.classList.remove('is-turning', 'is-fast');
-        top.dataset.pos = order.length - 1;
-        void top.offsetWidth;
-        top.classList.remove('is-parking');
-        busy = false;
+    if (!book) return;
+    const real = book.querySelectorAll('.cert-page').length - 1;  // 마지막 장은 첫 장 복사본(이음매 없는 반복용)
+    let pf = null, timer = null, visible = false;
+    const AUTO = 3200, SLOW = 1250, FAST = 650;
+    const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
+    const turn = fast => {
+      if (!pf || pf.getState() !== 'read') return;
+      pf.getSettings().flippingTime = fast ? FAST : SLOW;
+      pf.flipNext('bottom');
+    };
+    const restart = () => { clearInterval(timer); timer = visible ? setInterval(() => turn(false), AUTO) : null; };
+    const build = () => {
+      const st = book.getBoundingClientRect();
+      pf = new St.PageFlip(book, {
+        width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
+        usePortrait: true, showCover: false, drawShadow: true, maxShadowOpacity: .38,
+        flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
+        mobileScrollSupport: true
       });
+      pf.loadFromHTML(book.querySelectorAll('.cert-page'));
+      book.classList.add('is-ready');
+      // 처음 만든 크기를 기준으로, 화면 크기가 바뀌면 통째로 확대/축소
+      const W0 = st.width;
+      book.style.width = W0 + 'px'; book.style.height = st.height + 'px';
+      book.style.transformOrigin = '0 0';
+      const fit = () => { const w = book.parentElement.getBoundingClientRect().width; book.style.transform = `scale(${w / W0})`; };
+      window.addEventListener('resize', fit);
+      pf.on('flip', e => {
+        mark(e.data);
+        if (e.data >= real) setTimeout(() => pf.turnToPage(0), 30);
+      });
+      restart();
+    };
+    const load = () => {
+      if (window.St) return build();
+      const sc = document.createElement('script');
+      sc.src = 'js/vendor/page-flip.browser.js';
+      sc.onload = build;
+      document.head.appendChild(sc);
     };
     box.setAttribute('role', 'button');
     box.setAttribute('aria-label', '다음 수료증 보기');
     box.tabIndex = 0;
-    const tap = () => {
-      step(true);
-      if (timer) { clearInterval(timer); timer = setInterval(() => step(false), 2900); }
-    };
+    const tap = () => { turn(true); restart(); };
     box.addEventListener('click', tap);
     box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+    let loaded = false;
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = setInterval(() => step(false), 2900);
-      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
-    }, { threshold: 0.35 }).observe(box);
+      visible = e.isIntersecting;
+      if (visible && !loaded) { loaded = true; load(); }
+      restart();
+    }, { threshold: 0.3 }).observe(box);
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
