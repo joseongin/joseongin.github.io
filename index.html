@@ -11,11 +11,11 @@
 <meta name="description" content="20년 임상 경력의 안경사 조성인이 직접 문진부터 피팅까지 책임지는 대전 프리미엄 임상 안경원. ZEISS 정밀 장비, 누진다초점 전문."/>
 <link rel="icon" href="favicon.ico"/>
 <link rel="preload" as="image" href="img/intro-lecture-motion-poster.webp?v=3"/>
-<style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
 <link rel="stylesheet" href="css/common.css?v=20261209-native"/>
 <style>
 
 /* 홈 첫 화면 */
+#ticker-slot { height: var(--ticker-h, 40px); background: var(--g50, #eeebe6); }
 .hero {
   --hero-side: clamp(22px, 4.2vw, 64px);
   padding-top: calc(var(--nav-h) - var(--ticker-h));
@@ -176,12 +176,24 @@
 .ipf-pin { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
 .ipf.is-js { height: 280vh; }
 .ipf.is-js .ipf-pin { position: sticky; top: 0; }
-.ipf-poster img, .ipf-canvas {
+.ipf-poster img, .ipf-canvas, .ipf-video {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: 70% 50%;
 }
 .ipf-canvas { opacity: 0; transition: opacity .6s ease; }
 .ipf.is-scrub .ipf-canvas { opacity: 1; }
+.ipf-video { display: none; opacity: 0; pointer-events: none; }
+.ipf.is-video-ready .ipf-video { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .ipf-video { transition: opacity .22s ease-out; }
+}
+.ipf-video-play {
+  display: none; position: absolute; z-index: 1; top: 50%; left: 68%;
+  transform: translate(-50%, -50%); min-height: 44px; padding-inline: 18px;
+  border: 1px solid rgb(243 236 228 / .5); background: #1b1414; color: #f3ece4;
+  font: inherit; white-space: nowrap; cursor: pointer;
+}
+.ipf-video-play:focus-visible { outline: 2px solid #f3ece4; outline-offset: 3px; }
 .ipf-shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -213,9 +225,19 @@
 .ipf.is-js .ipf-title { transition-delay: .08s; }
 .ipf.is-js .on { opacity: 1 !important; transform: none !important; }
 @media (max-width: 820px) {
-  .ipf-poster img, .ipf-canvas { top: var(--nav-h); height: min(100vw, 52svh); object-position: 50% 50%; }
-  .ipf-shade { background: linear-gradient(0deg, #1b1414 calc(100% - var(--nav-h) - min(100vw, 52svh) + 2px), rgb(27 20 20 / 0) calc(100% - var(--nav-h) - min(100vw, 52svh) + 70px)); }
-  .ipf-copy { top: calc(var(--nav-h) + min(100vw, 52svh) + 8px); bottom: auto; transform: none; left: var(--px); right: var(--px); width: auto; }
+  .ipf-pin {
+    --ipf-media-height: min(100vw, 52vh);
+    --ipf-media-bottom: calc(var(--nav-h) + var(--ipf-media-height));
+    height: auto;
+    min-height: max(560px, 100vh);
+    min-height: max(560px, 100svh);
+    padding-block: calc(var(--ipf-media-bottom) + 8px) 24px;
+  }
+  @supports (height: 100svh) { .ipf-pin { --ipf-media-height: min(100vw, 52svh); } }
+  .ipf-poster img, .ipf-canvas, .ipf-video { top: var(--nav-h); height: var(--ipf-media-height); object-position: 50% 50%; }
+  .ipf-video-play { top: calc(var(--nav-h) + var(--ipf-media-height) / 2); left: 50%; }
+  .ipf-shade { background: linear-gradient(0deg, #1b1414 calc(100% - var(--ipf-media-bottom) + 2px), rgb(27 20 20 / 0) calc(100% - var(--ipf-media-bottom) + 70px)); }
+  .ipf-copy { position: relative; inset: auto; transform: none; width: auto; margin-inline: var(--px); }
   .ipf-eyebrow { margin-bottom: 10px; }
   .ipf-title { font-size: clamp(1.55rem, 6.6vw, 2rem); margin-bottom: 22px; }
   .ipf-stats { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: 12px; }
@@ -697,6 +719,7 @@
   .ipf.is-js { height: auto; }
   .ipf.is-js .ipf-pin { position: relative; }
   .ipf-canvas, .motion-ready .bp-plate, .motion-ready .bp-scan { display: none; }
+  .ipf-video, .ipf-video-play:not([hidden]) { display: block; }
   .motion-ready .bp-photo { transform: none; }
   .ipf.is-js .ipf-eyebrow, .ipf.is-js .ipf-title, .ipf.is-js .ipf-stats li {
     opacity: 1; transform: none; transition: none;
@@ -715,6 +738,7 @@
     <div class="hero-bg">
       <video id="hero-video" class="hero-video" width="1440" height="1080"
              poster="img/intro-lecture-motion-poster.webp?v=3" data-src="img/intro-lecture-motion.mp4?v=3"
+             data-mobile-src="img/intro-lecture-motion-mobile.mp4"
              preload="none" loop muted playsinline aria-hidden="true"></video>
     </div>
     <div class="hero-body">
@@ -794,11 +818,14 @@
 <section class="ipf" aria-label="ZEISS i.Profiler plus 정밀 검안">
   <div class="ipf-pin">
     <picture class="ipf-poster">
-      <source media="(max-width: 820px)" srcset="img/ipf/m/097.webp"/>
+      <source media="(hover: none), (max-width: 820px)" srcset="img/ipf/m/097.webp"/>
       <img src="img/ipf/d/097.webp" width="1600" height="900" loading="lazy" decoding="async" alt="ZEISS i.Profiler plus 검안 장비"/>
     </picture>
     <canvas class="ipf-canvas" aria-hidden="true"></canvas>
+    <video id="ipf-video" class="ipf-video" width="540" height="540" data-src="img/ipf/iprofiler-mobile.mp4"
+           preload="none" muted playsinline aria-hidden="true"></video>
     <div class="ipf-shade" aria-hidden="true"></div>
+    <button type="button" class="ipf-video-play" hidden>ZEISS 영상 재생</button>
     <div class="ipf-copy">
       <p class="ipf-eyebrow">ZEISS i.Profiler plus</p>
       <h2 class="ipf-title">일반 검사가 놓치는<br>미세한 광학 오차까지</h2>
@@ -820,11 +847,11 @@
       <div class="cert-stage">
         <div class="cert-under" aria-hidden="true"><i></i><i></i></div>
         <div class="cert-book">
-          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-koa-m.webp"/><img src="img/certs/cert-koa.webp" width="1200" height="822" decoding="async" alt="대한안경사협회 임상 옵토메트리스트 자격증서"/></picture></div>
-          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/><img src="img/certs/cert-fitting.webp" width="1200" height="823" decoding="async" alt="Fitting Master Course 수료증"/></picture></div>
-          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-stellest-m.webp"/><img src="img/certs/cert-stellest.webp" width="1200" height="817" decoding="async" alt="Essilor Stellest 렌즈 인증서"/></picture></div>
-          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-ovdra-m.webp"/><img src="img/certs/cert-ovdra.webp" width="1200" height="811" decoding="async" alt="OVDRA 양안시 검사 과정 수료증"/></picture></div>
-          <div class="cert-page" aria-hidden="true"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-koa-m.webp"/><img src="img/certs/cert-koa.webp" width="1200" height="822" decoding="async" alt=""/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-koa-m.webp"/><img src="img/certs/cert-koa.webp" width="1200" height="822" loading="lazy" decoding="async" alt="대한안경사협회 임상 옵토메트리스트 자격증서"/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/><img src="img/certs/cert-fitting.webp" width="1200" height="823" loading="lazy" decoding="async" alt="Fitting Master Course 수료증"/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-stellest-m.webp"/><img src="img/certs/cert-stellest.webp" width="1200" height="817" loading="lazy" decoding="async" alt="Essilor Stellest 렌즈 인증서"/></picture></div>
+          <div class="cert-page"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-ovdra-m.webp"/><img src="img/certs/cert-ovdra.webp" width="1200" height="811" loading="lazy" decoding="async" alt="OVDRA 양안시 검사 과정 수료증"/></picture></div>
+          <div class="cert-page" aria-hidden="true"><picture><source media="(max-width: 820px)" srcset="img/certs/cert-koa-m.webp"/><img src="img/certs/cert-koa.webp" width="1200" height="822" loading="lazy" decoding="async" alt=""/></picture></div>
         </div>
       </div>
       <div class="cert-ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -1079,82 +1106,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-native"></script>
-<script src="js/vendor/page-flip.browser.js?v=2"></script>
-<script src="js/motion.js?v=19"></script>
-<script>
-(() => {
-  const video = document.getElementById('hero-video');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = window.matchMedia('(hover: none), (max-width: 820px)');
-  let inView = !('IntersectionObserver' in window);
-  let touching = false;
-  let scrolling = false;
-  let lastScroll = 0;
-  let resumeTimer;
-
-  function syncPlayback() {
-    if (!inView || reducedMotion.matches || document.hidden || !video.dataset.src ||
-        (mobile.matches && (touching || scrolling))) {
-      video.pause();
-      return;
-    }
-    if (!video.hasAttribute('src')) video.src = video.dataset.src;
-    video.play().catch(() => {});
-  }
-
-  function resumeWhenIdle() {
-    clearTimeout(resumeTimer);
-    if (touching) return;
-    const remaining = 220 - (performance.now() - lastScroll);
-    if (inView && remaining > 0) {
-      resumeTimer = setTimeout(resumeWhenIdle, remaining);
-      return;
-    }
-    scrolling = false;
-    syncPlayback();
-  }
-
-  if (mobile.matches) {
-    window.addEventListener('scroll', () => {
-      if (!inView) return;
-      lastScroll = performance.now();
-      if (scrolling) return;
-      scrolling = true;
-      syncPlayback();
-      resumeWhenIdle();
-    }, { passive: true });
-    for (const event of ['touchstart', 'touchend', 'touchcancel']) {
-      window.addEventListener(event, input => {
-        touching = input.touches.length > 0;
-        if (!inView) return;
-        if (touching) syncPlayback();
-        else resumeWhenIdle();
-      }, { passive: true });
-    }
-  }
-
-  video.addEventListener('error', () => {
-    video.removeAttribute('src');
-    delete video.dataset.src;
-    video.load();
-  }, { once: true });
-  reducedMotion.addEventListener('change', syncPlayback);
-  document.addEventListener('visibilitychange', syncPlayback);
-
-  if ('IntersectionObserver' in window) {
-    const visibleRatio = 0.2;
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= visibleRatio;
-      if (!inView) {
-        clearTimeout(resumeTimer);
-        scrolling = false;
-      }
-      syncPlayback();
-    }, { threshold: visibleRatio });
-    observer.observe(video);
-  }
-  syncPlayback();
-})();
-</script>
+<script src="js/motion.js?v=20"></script>
+<script src="js/home-video.js?v=1"></script>
 </body>
 </html>

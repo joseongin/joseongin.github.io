@@ -116,6 +116,7 @@
     const idleDelay = mobileMotion.matches ? 350 : 260;
     let touching = false;
     let lastScroll = 0;
+    const isIdle = () => !touching && performance.now() - lastScroll >= idleDelay;
     const updateTouch = event => {
       touching = event.touches.length > 0;
       if (visible) lastScroll = performance.now();
@@ -132,14 +133,17 @@
     }, { passive: true });
     const turn = fast => {
       if (!pf || document.hidden || pf.getState() !== 'read') return;
-      if (!fast && (!visible || touching || performance.now() - lastScroll < idleDelay)) return;
+      if (!fast && (!visible || !isIdle())) return;
       pf.getSettings().flippingTime = fast ? FAST : SLOW;
       pf.flipNext('bottom');
     };
-    const restart = () => { clearInterval(timer); timer = visible ? setInterval(() => turn(false), AUTO) : null; };
+    const restart = () => {
+      clearInterval(timer);
+      timer = visible && pf && !document.hidden ? setInterval(() => turn(false), AUTO) : null;
+    };
     const build = () => {
       const st = book.getBoundingClientRect();
-      pf = new St.PageFlip(book, {
+      pf = new window.St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
         usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches, maxShadowOpacity: .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
@@ -157,35 +161,70 @@
         mark(e.data);
         if (e.data >= real) setTimeout(() => pf.turnToPage(0), 30);
       });
-      kick();
     };
-    // 화면에 들어오자마자 첫 장을 바로 한 번 넘겨서 '넘어가는 카드'라는 걸 알려줌
+
     let kickT = null;
+    let preparing = false, prepared = false, failed = false, manualTurn = false;
     const kick = () => {
       clearTimeout(kickT); clearInterval(timer);
-      if (!visible) return;
-      // 스크롤이 멈춘 뒤에 첫 장을 넘김 (스크롤과 동시에 움직이면 폰에서 끊겨 보임)
+      if (!visible || document.hidden) return;
       const wait = () => {
-        const idle = performance.now() - lastScroll;
-        if (touching || idle < idleDelay) {
-          kickT = setTimeout(wait, touching ? idleDelay : idleDelay + 20 - idle);
+        if (!isIdle()) {
+          const remaining = idleDelay - (performance.now() - lastScroll);
+          kickT = setTimeout(wait, touching ? idleDelay : remaining + 20);
           return;
         }
+        if (!pf) { load(); return; }
         turn(false); restart();
       };
-      kickT = setTimeout(wait, 350);
+      kickT = setTimeout(wait, idleDelay);
     };
-    const load = () => {
-      // 이미지를 미리 풀어둔 뒤 시작 → 넘기는 도중 사진 디코딩으로 멈칫하는 것 방지
-      const imgs = [...book.querySelectorAll('img')];
-      const ready = Promise.all(imgs.map(im => (im.decode ? im.decode().catch(() => {}) : null)));
-      if (window.St) { ready.then(build); return; }
-      const sc = document.createElement('script');
-      sc.src = 'js/vendor/page-flip.browser.js?v=2';
-      sc.onload = () => ready.then(build);
-      document.head.appendChild(sc);
+
+    async function load() {
+      if (preparing || failed) return;
+      if (!prepared) {
+        preparing = true;
+        const library = window.St?.PageFlip ? Promise.resolve() : new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'js/vendor/page-flip.browser.js?v=2';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+        const images = [...book.querySelectorAll('img')].map(img => {
+          img.loading = 'eager';
+          return img.decode?.().catch(() => {});
+        });
+        try {
+          await Promise.all([library, ...images]);
+          prepared = true;
+        } catch {
+          failed = true;
+          box.removeAttribute('role');
+          box.removeAttribute('aria-label');
+          box.removeAttribute('tabindex');
+          return;
+        } finally {
+          preparing = false;
+        }
+      }
+
+      // 이미지 준비가 끝난 사이 스크롤을 다시 시작했다면 DOM 생성도 기다림.
+      if (document.hidden || (!manualTurn && (!visible || !isIdle()))) {
+        kick();
+        return;
+      }
+      build();
+      turn(manualTurn);
+      manualTurn = false;
+      restart();
+    }
+
+    const advance = () => {
+      clearTimeout(kickT);
+      if (!pf) { manualTurn = true; load(); return; }
+      turn(true); restart();
     };
-    const advance = () => { clearTimeout(kickT); turn(true); restart(); };
     box.setAttribute('role', 'button');
     box.setAttribute('aria-label', '다음 수료증 보기');
     box.tabIndex = 0;
@@ -196,12 +235,11 @@
         advance();
       }
     });
-    let loaded = false;
     new IntersectionObserver(([e]) => {
       visible = e.intersectionRatio >= threshold;
-      if (visible && !loaded) { loaded = true; load(); }
-      if (visible && pf) kick(); else if (!visible) { clearTimeout(kickT); restart(); }
+      kick();
     }, { threshold }).observe(box);
+    document.addEventListener('visibilitychange', kick);
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
