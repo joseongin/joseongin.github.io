@@ -5,6 +5,11 @@
   if (reduced || !('IntersectionObserver' in window)) return;
   const root = document.documentElement;
   root.classList.add('motion-ready');
+  /* 페이지가 다 열려 전환 효과가 켜진 뒤에 움직임 시작 */
+  const afterReady = fn => {
+    const run = () => setTimeout(fn, 180);
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run, { once: true });
+  };
 
   /* 1. 부드러운 스크롤 (마우스를 쓰는 PC에서만) */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -61,7 +66,7 @@
     img.style.setProperty('--curtain-delay', `${(i % 3) * 120}ms`);
     img.parentElement.classList.add('curtain-frame');
     /* 가려진 사진 자체는 화면에 안 잡히므로, 사진을 감싼 칸을 지켜봄 */
-    photoObserver.observe(img.parentElement);
+    afterReady(() => photoObserver.observe(img.parentElement));
   });
 
   /* 5. 설계도 → 실제 장비: 스크롤 위치에 맞춰 선이 그려지고, 스캔선이 지나가며 사진으로 바뀜 */
@@ -127,5 +132,5 @@
       target.classList.add('is-counted');
     });
   }, { threshold: 0.4 });
-  counted.forEach(el => statObserver.observe(el));
+  afterReady(() => counted.forEach(el => statObserver.observe(el)));
 })();

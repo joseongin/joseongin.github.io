@@ -125,3 +125,8 @@ if (location.hostname === 'htmlpreview.github.io') {
     location.href = 'https://htmlpreview.github.io/?' + url.origin + url.pathname + url.hash;
   }, true);
 }
+
+/* 페이지가 다 열린 뒤 전환 효과를 다시 켬 (열리는 순간 예약 창 등이 깜빡이지 않게) */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('fouc-guard')?.remove(), 120);
+});
