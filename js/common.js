@@ -108,3 +108,20 @@ document.addEventListener('DOMContentLoaded', () => {
   window.closeModal = () => setModal(false);
   window.closeDrawer = () => { if (drawer && !drawer.inert) setDrawer(false); };
 });
+
+/* 미리보기(htmlpreview) 화면에서만: 메뉴를 눌러도 미리보기 안에서 다음 페이지가 열리게 함. 실제 사이트에서는 동작하지 않음 */
+if (location.hostname === 'htmlpreview.github.io') {
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    if (url.hostname !== 'raw.githubusercontent.com' || !/\.html$/.test(url.pathname)) return;
+    e.preventDefault();
+    const here = new URL(document.baseURI);
+    if (url.pathname === here.pathname && url.hash) {
+      document.querySelector(decodeURIComponent(url.hash))?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    location.href = 'https://htmlpreview.github.io/?' + url.origin + url.pathname + url.hash;
+  }, true);
+}
