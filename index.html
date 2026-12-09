@@ -254,14 +254,33 @@
   object-fit: contain;
   mix-blend-mode: multiply;
 }
-/* 임상 전문성 칸: 정물 사진 (꽉 차게) */
-.intro-still { background: var(--g50); }
-.intro-still picture { display: block; width: 100%; height: 100%; }
-.intro-still img, .intro-still video { display: block; width: 100%; height: 100%; padding: 0; object-fit: cover; mix-blend-mode: normal; }
-.intro-still video { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
-.intro-still video.is-playing { opacity: 1; }
-.intro-still { position: relative; }
-.intro-split-visual-tag[hidden] { display: none; }
+/* 임상 전문성 칸: 수료증 넘김 (js/motion.js 6번) */
+.intro-certs {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 38% 30%, rgb(255 252 246 / .9), transparent 70%),
+    linear-gradient(160deg, #eee8df 0%, #e2d9cc 100%);
+}
+.cert-deck { position: absolute; inset: 0; animation: cert-float 10s ease-in-out infinite; }
+@keyframes cert-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(5px); } }
+.cert-card {
+  position: absolute; left: 50%; top: 52%; width: min(80%, 680px); margin: 0;
+  background: #f6f2eb;
+  box-shadow: 0 1px 1px rgb(50 38 26 / .10), 0 3px 8px -2px rgb(50 38 26 / .12), 0 34px 60px -22px rgb(50 38 26 / .42);
+  transform: translate(-50%, -50%) rotate(-1deg);
+  transition: transform 1.5s cubic-bezier(.2,.7,.15,1), opacity 1s ease, filter 1.5s ease;
+  will-change: transform;
+}
+.cert-card img { display: block; width: 100%; height: auto; padding: 0; mix-blend-mode: normal; object-fit: initial; }
+.cert-card[data-pos="0"] { z-index: 3; transform: translate(-50%, -50%) rotate(-1deg); }
+.cert-card[data-pos="1"] { z-index: 2; transform: translate(-56%, -60%) rotate(-4.5deg) scale(.93); filter: brightness(.95) saturate(.9); }
+.cert-card[data-pos="2"] { z-index: 1; transform: translate(-43%, -67%) rotate(3.5deg) scale(.86); filter: brightness(.9) saturate(.85); }
+.cert-card.is-leaving { z-index: 4; opacity: 0; transform: translate(-50%, -38%) rotate(1.5deg) scale(1.02); transition: transform .9s cubic-bezier(.4,0,.2,1), opacity .8s ease; }
+.cert-ticks { position: absolute; left: 28px; bottom: 24px; z-index: 6; display: flex; gap: 6px; }
+.cert-ticks i { display: block; width: 22px; height: 2px; background: rgb(40 32 24 / .18); transition: background .6s ease; }
+.cert-ticks i.on { background: rgb(40 32 24 / .62); }
+@media (min-width: 821px) { .cert-ticks { left: calc(max(0px, (100vw - var(--max-w)) / 2) + var(--px)); bottom: 32px; } }
+@media (max-width: 820px) { .cert-card { width: 76%; } .intro-split-visual .intro-photo.intro-certs { aspect-ratio: 5 / 4; } }
 /* 임상 전문성 칸: 사진을 화면 왼쪽 절반에 꽉 차게 */
 .intro-split-visual { border: 0; background: none; }
 @media (min-width: 821px) {
@@ -272,7 +291,6 @@
     min-height: min(78vh, 760px);
   }
   .intro-split-visual .intro-photo { position: absolute; inset: 0; aspect-ratio: auto; }
-  .intro-still img, .intro-still video { object-position: 0% 50%; }
   .intro-split > .sr { align-self: center; padding-block: clamp(8px, 3vw, 40px); }
 }
 @media (max-width: 820px) {
@@ -778,14 +796,22 @@
 ══════════════════════════════════════ -->
 <section class="intro-split" id="clinical-expertise" aria-labelledby="clinical-expertise-title">
   <figure class="intro-split-visual">
-    <div class="intro-photo intro-still">
-      <picture>
-        <source media="(max-width: 820px)" srcset="img/intro-stilllife-m.webp?v=2"/>
-        <img src="img/intro-stilllife.webp?v=2" width="1600" height="1194" loading="lazy" decoding="async"
-             alt="창가 빛이 드는 리넨 위에 놓인 티타늄 안경테"/>
-      </picture>
-      <video class="intro-still-video" muted loop playsinline preload="none" aria-hidden="true"
-             data-src="img/intro-stilllife.mp4?v=1" data-src-m="img/intro-stilllife-m.mp4?v=1"></video>
+    <div class="intro-photo intro-certs">
+      <div class="cert-deck">
+        <figure class="cert-card" data-pos="0">
+          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-fitting-m.webp"/>
+          <img src="img/certs/cert-fitting.webp" width="1200" height="823" loading="lazy" decoding="async" alt="Fitting Master Course 수료증"/></picture>
+        </figure>
+        <figure class="cert-card" data-pos="1">
+          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-stellest-m.webp"/>
+          <img src="img/certs/cert-stellest.webp" width="1200" height="817" loading="lazy" decoding="async" alt="Essilor Stellest 렌즈 인증서"/></picture>
+        </figure>
+        <figure class="cert-card" data-pos="2">
+          <picture><source media="(max-width: 820px)" srcset="img/certs/cert-ovdra-m.webp"/>
+          <img src="img/certs/cert-ovdra.webp" width="1200" height="811" loading="lazy" decoding="async" alt="OVDRA 양안시 검사 과정 수료증"/></picture>
+        </figure>
+      </div>
+      <div class="cert-ticks" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
   </figure>
   <div class="sr">
@@ -1037,7 +1063,7 @@
 
 <script src="js/components.js?v=20261125"></script>
 <script src="js/common.js?v=20261209-guard"></script>
-<script src="js/motion.js?v=7"></script>
+<script src="js/motion.js?v=8"></script>
 <script>
 (() => {
   const video = document.getElementById('hero-video');

@@ -48,7 +48,7 @@
   });
 
   /* 3. 사진 커튼 열기 */
-  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, .ipf, [class*="logo"]';
+  const skip = 'nav, header, footer, .modal, .drawer, .lecture-frames, .map-wrap, .bp-stage, .ipf, .intro-certs, [class*="logo"]';
   const photos = [...document.querySelectorAll('body img')].filter(img =>
     !img.closest(skip) && !img.closest('.hero-bg') && img.parentElement && img.parentElement.tagName !== 'A'
   );
@@ -93,17 +93,27 @@
     update();
   }
 
-  /* 6. 정물 영상: 화면에 보일 때만 재생 (빛만 천천히 움직이는 반복 영상) */
-  const saveData = navigator.connection && navigator.connection.saveData;
-  document.querySelectorAll('video.intro-still-video').forEach(v => {
-    if (saveData) return;
-    v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+  /* 6. 임상 전문성 칸: 수료증이 한 장씩 앞으로 넘어옴 (화면에 보일 때만) */
+  document.querySelectorAll('.intro-certs').forEach(box => {
+    const cards = [...box.querySelectorAll('.cert-card')];
+    const ticks = [...box.querySelectorAll('.cert-ticks i')];
+    if (cards.length < 2) return;
+    let order = cards.slice(), timer = null, front = 0;
+    const step = () => {
+      const top = order[0];
+      top.classList.add('is-leaving');
+      setTimeout(() => {
+        order = order.slice(1).concat(top);
+        order.forEach((c, i) => c.dataset.pos = i);
+        top.classList.remove('is-leaving');
+        front = (front + 1) % cards.length;
+        ticks.forEach((t, i) => t.classList.toggle('on', i === front));
+      }, 700);
+    };
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (!v.src) { v.src = window.innerWidth <= 820 ? v.dataset.srcM : v.dataset.src; }
-        v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    }, { rootMargin: '200px 0px' }).observe(v.parentElement);
+      if (e.isIntersecting && !timer) timer = setInterval(step, 3800);
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }, { threshold: 0.35 }).observe(box);
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
