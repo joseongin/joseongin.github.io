@@ -669,3 +669,6 @@ html.lenis, html.lenis body { height: auto; }
   to { transform: translateY(0); }
 }
 
+
+/* 디자인이 다 입혀진 뒤에 화면을 보여줌 (페이지 머리의 fouc-guard와 짝) */
+body { opacity: 1 !important; }
