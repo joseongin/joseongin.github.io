@@ -374,6 +374,10 @@
    CASES — 텍스트 중심 그리드 (홈 프리뷰)
 ══════════════════════════════════════ */
 .cases-section { background: var(--navy); position: relative; overflow: hidden; }
+.cases-heading {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 16px; margin-bottom: 48px;
+}
 .cases-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
   background: rgba(255,255,255,.18);
@@ -631,12 +635,81 @@
 @media (max-width: 540px) {
   .home-page .nav-inner { padding-inline: clamp(14px, 5vw, 22px); }
   .hero-title { font-size: clamp(2.05rem, 8.25vw, 2.8rem); }
-  .hero-proof { gap: 5px; }
-  .hero-proof span { padding: 5px 9px; font-size: var(--text-caption-size); }
-  .hero-stat { padding-block: 14px; }
   .hero-stat-num { font-size: 1.45rem; }
   .hero-stat-lbl { font-size: var(--text-caption-size); }
-  .case-card { padding: 28px 24px; }
+}
+
+/* 모바일 메인페이지의 제목, 본문, 보조 정보 사이 간격 */
+@media (max-width: 640px) {
+  .hero-main { grid-template-rows: 1fr auto; }
+  .hero-body { padding-block-end: 16px; }
+  .hero-film-caption {
+    position: relative; inset-block: auto; inset-inline: auto;
+    padding: 0 var(--hero-side) 19px;
+  }
+  .hero-title { margin-block-end: 14px; line-height: 1.16; }
+  .hero-proof {
+    gap: 5px 16px;
+    margin-block-end: 22px;
+  }
+  .hero-proof span {
+    padding: 0; border: 0; background: none;
+    color: rgb(253 253 250 / .93); font-size: var(--text-caption-size);
+    font-weight: 500; line-height: 1.6; letter-spacing: normal;
+    text-shadow: 0 1px 4px rgb(0 0 0 / .65); white-space: normal;
+  }
+  .hero-btns { gap: 10px 20px; }
+  .hero-btns .btn-white { padding-inline: 16px; }
+  .hero-btns .btn-outline-lt { padding-inline: 0; }
+
+  .hero-summary { gap: 16px; padding-block: 32px 24px; }
+  .hero-credentials { padding: 0; border: 0; color: var(--gold-d); font-weight: 550; }
+  .hero-stats { border-block-start: 0; }
+  .hero-stats-inner {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px; padding-block: 4px 30px;
+  }
+  .hero-stats-inner .hero-stat { min-width: 0; padding: 0; border: 0; }
+  .hero-stat-num { margin-block-end: 4px; }
+  .marquee-strip { padding-block: 15px; }
+  .marquee-track { justify-content: flex-start; gap: 7px 14px; }
+  .marquee-track span:not(.m-dot) { white-space: normal; }
+
+  .intro-split-head { margin-block-end: 32px; }
+  .intro-cards-stack { display: grid; gap: 24px; border: 0; }
+  .intro-card-h {
+    padding: 0; padding-inline-start: 14px; border: 0; border-inline-start: 1px solid var(--bdr);
+  }
+  .intro-card-h h3 { font-size: 1.08rem; margin-block-end: 7px; }
+  .intro-card-h-arrow { margin-block-start: 8px; font-size: var(--text-caption-size); }
+
+  :is(.cases-heading, .why-header, .quote-band-header) { gap: 8px 16px; margin-block-end: 24px; }
+  :is(.hero-btns .btn-outline-lt, .cases-heading .btn, .why-header .btn, .quote-band-header .btn) {
+    min-height: 44px; padding-inline: 0; border-color: transparent; background: transparent;
+    font-size: var(--text-ui-size); font-weight: 600;
+    text-decoration: underline; text-underline-offset: .28em;
+  }
+  :is(.why-header, .quote-band-header) .btn { color: var(--navy); }
+  .cases-grid { gap: 0; border: 0; background: transparent; }
+  .case-card { padding: 24px 0; gap: 0; border-block-start: 1px solid rgb(255 255 255 / .2); }
+  .case-card-top { margin-block-end: 6px; }
+  .case-card-title { flex: none; margin-block-end: 8px; font-size: 1.125rem; line-height: 1.45; }
+  .case-card-key { display: block; padding: 0; border: 0; overflow: visible; -webkit-line-clamp: unset; }
+  .case-card-link { margin-block-start: 12px; }
+  .case-cta-card { margin-block-start: 12px; padding: 24px; gap: 12px; }
+
+  .why-grid { gap: 30px; }
+  .why-card { border: 0; }
+  .why-card-body { padding-block: 16px 2px; }
+  .quote-grid { gap: 24px; }
+  .quote-item {
+    padding: 0; padding-inline-start: 14px; border: 0; border-inline-start: 1px solid var(--gold);
+    border-radius: 0; background: transparent;
+  }
+  .quote-gold-line { display: none; }
+  .quote-item blockquote { margin-block-end: 10px; }
+  .quote-item cite, .quote-item .quote-src { display: block; }
+  .quote-item .quote-src { width: fit-content; margin-block-start: 8px; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -920,7 +993,7 @@
 ══════════════════════════════════════ -->
 <section class="page-sec cases-section">
   <div class="wrap">
-    <div class="s-head sr" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px;" data-home-arrival>
+    <div class="s-head sr cases-heading" data-home-arrival>
       <div data-home-copy>
         <h2 class="s-title" style="margin-bottom:0; color:#fff;">실제 제작 사례</h2>
       </div>
