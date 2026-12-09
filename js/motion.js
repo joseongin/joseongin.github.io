@@ -93,6 +93,19 @@
     update();
   }
 
+  /* 6. 정물 영상: 화면에 보일 때만 재생 (빛만 천천히 움직이는 반복 영상) */
+  const saveData = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll('video.intro-still-video').forEach(v => {
+    if (saveData) return;
+    v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = window.innerWidth <= 820 ? v.dataset.srcM : v.dataset.src; }
+        v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    }, { rootMargin: '200px 0px' }).observe(v.parentElement);
+  });
+
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
   const numSel = '.hero-stat-num, .cs-stat-n, .spec-num, .ev-stat-num, .stat-num';
   const makeCol = (d, i) => {
