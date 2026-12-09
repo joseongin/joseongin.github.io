@@ -206,8 +206,23 @@
 .intro-still video.is-playing { opacity: 1; }
 .intro-still { position: relative; }
 .intro-split-visual-tag[hidden] { display: none; }
+/* 임상 전문성 칸: 사진을 화면 왼쪽 절반에 꽉 차게 */
+.intro-split-visual { border: 0; background: none; }
 @media (min-width: 821px) {
-  .intro-split-visual { position: sticky; top: calc(var(--nav-h) + 28px); }
+  .intro-split { align-items: stretch; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .intro-split-visual {
+    position: relative;
+    margin: calc(-1 * var(--sec-py)) 0 calc(-1 * var(--sec-py)) calc(-1 * (max(0px, (100vw - var(--max-w)) / 2) + var(--px)));
+    min-height: min(78vh, 760px);
+  }
+  .intro-split-visual .intro-photo { position: absolute; inset: 0; aspect-ratio: auto; }
+  .intro-still img, .intro-still video { object-position: 0% 50%; }
+  .intro-split > .sr { align-self: center; padding-block: clamp(8px, 3vw, 40px); }
+}
+@media (max-width: 820px) {
+  .intro-split-visual { width: auto; margin: calc(-1 * var(--sec-py)) calc(-1 * var(--px)) 0; }
+  .intro-split { gap: 34px; }
+  .intro-split-visual .intro-photo { aspect-ratio: 5 / 4; }
 }
 .quote-src {
   display: inline-block;
@@ -507,7 +522,7 @@
     border-top: 1px solid var(--bdr);
   }
   .intro-split, .zeiss-band-inner { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .intro-split-visual, .zeiss-band-img { width: min(100%, 600px); }
+  .zeiss-band-img { width: min(100%, 600px); }
 }
 
 @media (max-width: 760px) {
@@ -696,7 +711,6 @@
       <video class="intro-still-video" muted loop playsinline preload="none" aria-hidden="true"
              data-src="img/intro-stilllife.mp4?v=1" data-src-m="img/intro-stilllife-m.mp4?v=1"></video>
     </div>
-    <figcaption class="intro-split-visual-tag">ZEISS i.Profiler · 웨이브프론트 분석</figcaption>
   </figure>
   <div class="sr">
     <div class="intro-split-head">
