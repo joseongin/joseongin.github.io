@@ -130,11 +130,13 @@
     if (real < 2) return;
     const mark = i => ticks.forEach((t, k) => t.classList.toggle('on', k === i % real));
     let pf = null, timer = null, visible = false;
-    const AUTO = 2000, SLOW = 900, FAST = 480;
-    const threshold = mobileMotion.matches ? 0.55 : 0.3;
+    const AUTO = 2000, SLOW = 900, FAST = 480, ARRIVAL = 760;
+    const enterRatio = 0.32, leaveRatio = 0.08;
     const idleDelay = mobileMotion.matches ? 350 : 260;
     let touching = false;
     let lastScroll = 0;
+    let arrivalCorner = null, turningOnArrival = false, manualTurn = false;
+    let preparation;
     const isIdle = () => !touching && performance.now() - lastScroll >= idleDelay;
     const updateTouch = event => {
       touching = event.touches.length > 0;
@@ -148,25 +150,37 @@
     window.addEventListener('scroll', () => {
       if (!visible) return;
       lastScroll = performance.now();
-      if (mobileMotion.matches && pf?.getState() === 'flipping') pf.getRender().finishAnimation();
+      if (mobileMotion.matches && !turningOnArrival && pf?.getState() === 'flipping') {
+        pf.getRender().finishAnimation();
+      }
     }, { passive: true });
-    const turn = fast => {
-      if (!pf || document.hidden || pf.getState() !== 'read') return;
-      if (!fast && (!visible || !isIdle())) return;
-      pf.getSettings().flippingTime = fast ? FAST : SLOW;
-      pf.flipNext('bottom');
+    const turn = (duration, corner = 'bottom') => {
+      if (!pf || document.hidden || pf.getState() !== 'read') return false;
+      const settings = pf.getSettings();
+      settings.flippingTime = duration;
+      settings.drawShadow = !mobileMotion.matches || duration === ARRIVAL;
+      pf.flipNext(corner);
+      return pf.getState() === 'flipping';
     };
     const restart = () => {
       clearInterval(timer);
-      timer = visible && pf && !document.hidden ? setInterval(() => turn(false), AUTO) : null;
+      timer = visible && pf && !document.hidden ? setInterval(() => {
+        if (!arrivalCorner && isIdle()) turn(SLOW);
+      }, AUTO) : null;
+    };
+    const turnOnArrival = () => {
+      if (!visible || !arrivalCorner || !turn(ARRIVAL, arrivalCorner)) return;
+      arrivalCorner = null;
+      turningOnArrival = true;
     };
     const build = () => {
       const st = book.getBoundingClientRect();
       pf = new window.St.PageFlip(book, {
         width: Math.round(st.width), height: Math.round(st.height), size: 'fixed',
-        usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches, maxShadowOpacity: .38,
+        usePortrait: true, showCover: false, drawShadow: !mobileMotion.matches,
+        maxShadowOpacity: mobileMotion.matches ? .2 : .38,
         flippingTime: SLOW, useMouseEvents: false, showPageCorners: false, autoSize: true,
-        mobileScrollSupport: true, renderOnDemand: mobileMotion.matches
+        mobileScrollSupport: true, renderOnDemand: true
       });
       pf.loadFromHTML(book.querySelectorAll('.cert-page'));
       book.classList.add('is-ready');
@@ -178,72 +192,53 @@
       window.addEventListener('resize', fit);
       pf.on('flip', e => {
         mark(e.data);
-        if (e.data >= real) setTimeout(() => pf.turnToPage(0), 30);
+        if (e.data >= real) setTimeout(() => {
+          pf.turnToPage(0);
+          turnOnArrival();
+        }, 30);
+      });
+      pf.on('changeState', event => {
+        if (event.data !== 'read') return;
+        turningOnArrival = false;
+        if (arrivalCorner) requestAnimationFrame(turnOnArrival);
       });
     };
 
-    let kickT = null;
-    let preparing = false, prepared = false, failed = false, manualTurn = false;
-    const kick = () => {
-      clearTimeout(kickT); clearInterval(timer);
-      if (!visible || document.hidden) return;
-      const wait = () => {
-        if (!isIdle()) {
-          const remaining = idleDelay - (performance.now() - lastScroll);
-          kickT = setTimeout(wait, touching ? idleDelay : remaining + 20);
-          return;
+    function prepare() {
+      if (preparation) return;
+      const library = window.St?.PageFlip ? Promise.resolve() : new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'js/vendor/page-flip.browser.js?v=2';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      const images = [...book.querySelectorAll('img')].map(img => {
+        img.loading = 'eager';
+        return img.decode?.().catch(() => {});
+      });
+      preparation = Promise.all([library, ...images]).then(() => {
+        build();
+        if (manualTurn) {
+          manualTurn = false;
+          advance();
+        } else {
+          turnOnArrival();
+          restart();
         }
-        if (!pf) { load(); return; }
-        turn(false); restart();
-      };
-      kickT = setTimeout(wait, idleDelay);
-    };
-
-    async function load() {
-      if (preparing || failed) return;
-      if (!prepared) {
-        preparing = true;
-        const library = window.St?.PageFlip ? Promise.resolve() : new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'js/vendor/page-flip.browser.js?v=2';
-          script.onload = resolve;
-          script.onerror = reject;
-          document.head.appendChild(script);
-        });
-        const images = [...book.querySelectorAll('img')].map(img => {
-          img.loading = 'eager';
-          return img.decode?.().catch(() => {});
-        });
-        try {
-          await Promise.all([library, ...images]);
-          prepared = true;
-        } catch {
-          failed = true;
-          box.removeAttribute('role');
-          box.removeAttribute('aria-label');
-          box.removeAttribute('tabindex');
-          return;
-        } finally {
-          preparing = false;
-        }
-      }
-
-      // 이미지 준비가 끝난 사이 스크롤을 다시 시작했다면 DOM 생성도 기다림.
-      if (document.hidden || (!manualTurn && (!visible || !isIdle()))) {
-        kick();
-        return;
-      }
-      build();
-      turn(manualTurn);
-      manualTurn = false;
-      restart();
+      }).catch(() => {
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+        box.removeAttribute('tabindex');
+      });
     }
 
-    const advance = () => {
-      clearTimeout(kickT);
-      if (!pf) { manualTurn = true; load(); return; }
-      turn(true); restart();
-    };
+    function advance() {
+      arrivalCorner = null;
+      if (!pf) { manualTurn = true; prepare(); return; }
+      turn(FAST);
+      restart();
+    }
     box.setAttribute('role', 'button');
     box.setAttribute('aria-label', '다음 수료증 보기');
     box.tabIndex = 0;
@@ -254,11 +249,29 @@
         advance();
       }
     });
-    new IntersectionObserver(([e]) => {
-      visible = e.intersectionRatio >= threshold;
-      kick();
-    }, { threshold }).observe(box);
-    document.addEventListener('visibilitychange', kick);
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      nearby.disconnect();
+      prepare();
+    }, { rootMargin: '420px 0px' });
+    nearby.observe(box);
+
+    new IntersectionObserver(([entry]) => {
+      const inView = visible ? entry.intersectionRatio > leaveRatio : entry.intersectionRatio >= enterRatio;
+      if (visible === inView) return;
+      visible = inView;
+      arrivalCorner = null;
+      if (visible) {
+        arrivalCorner = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0) ? 'bottom' : 'top';
+        prepare();
+        turnOnArrival();
+      }
+      restart();
+    }, { rootMargin: '-72px 0px -24px', threshold: [leaveRatio, enterRatio] }).observe(box);
+    document.addEventListener('visibilitychange', () => {
+      turnOnArrival();
+      restart();
+    });
   });
 
   /* 4. 숫자 굴리기 (주행거리계처럼 자리마다 위로 굴러감) */
