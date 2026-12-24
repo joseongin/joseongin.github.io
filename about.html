@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="조성인안경원"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta property="og:title" content="안경사 소개 — 조성인안경원"/>
-<meta property="og:description" content="24년 임상 경력, 보건대학교 특강 강사, 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
+<meta property="og:description" content="24년 임상 경력, 보건대학교 특강 강사, 양눈 협응·어지러움 정밀 검안 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
 <meta property="og:url" content="https://josungin-optical.com/about.html"/>
 <meta property="og:image" content="https://josungin-optical.com/img/og-storefront.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -19,10 +19,10 @@
 <meta property="og:image:alt" content="조성인안경원 매장 외관"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="안경사 소개 — 조성인안경원"/>
-<meta name="twitter:description" content="24년 임상 경력, 보건대학교 특강 강사, 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
+<meta name="twitter:description" content="24년 임상 경력, 보건대학교 특강 강사, 양눈 협응·어지러움 정밀 검안 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
 <meta name="twitter:image" content="https://josungin-optical.com/img/og-storefront.jpg"/>
 <meta name="twitter:image:alt" content="조성인안경원 매장 외관"/>
-<meta name="description" content="24년 임상 경력, 보건대학교 특강 강사, 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
+<meta name="description" content="24년 임상 경력, 보건대학교 특강 강사, 양눈 협응·어지러움 정밀 검안 옵토메트리스트 3기, 피팅 마스터 수료. 안경사 조성인을 소개합니다."/>
 <link rel="icon" href="favicon.ico"/>
 <style id="fouc-guard">body{opacity:0;animation:fouc-show 0s 2.5s forwards}@keyframes fouc-show{to{opacity:1}}body *,body *::before,body *::after{transition:none!important}</style>
 <link rel="stylesheet" href="css/common.css?v=20261209-type"/>
@@ -169,6 +169,14 @@
   font-size: .83rem; font-weight: 700;
   color: var(--navy); letter-spacing: .01em;
 }
+.about-cred-chip-body {
+  display: flex; flex-direction: column; gap: 3px;
+  align-items: flex-start; min-width: 0;
+}
+.about-cred-chip-note {
+  font-size: var(--text-caption-size); color: var(--sub);
+  line-height: 1.5; font-weight: 500; word-break: keep-all;
+}
 .about-cred-chip-sub {
   font-size: var(--text-caption-size); color: var(--sub);
   margin-left: auto; white-space: nowrap; font-weight: 500;
@@ -228,6 +236,10 @@
 .cred-card h3 {
   font-size: .97rem; font-weight: 700; color: var(--navy);
   line-height: 1.45; margin-bottom: 10px; word-break: keep-all;
+}
+.cred-card p.cred-card-easy {
+  font-size: var(--text-body-size); color: var(--navy); font-weight: 600;
+  line-height: var(--text-leading); margin-bottom: 8px; word-break: keep-all;
 }
 .cred-card p {
   font-size: var(--text-body-size); color: var(--sub);
@@ -647,7 +659,10 @@
         </div>
         <div class="about-cred-chip">
           <span class="about-cred-chip-dot"></span>
-          <span class="about-cred-chip-text">옵토메트리스트 3기 교육 이수</span>
+          <span class="about-cred-chip-body">
+            <span class="about-cred-chip-text">옵토메트리스트 3기 교육 이수</span>
+            <span class="about-cred-chip-note">(도수뿐 아니라 양눈 협응·어지러움까지 보는 정밀 검안)</span>
+          </span>
           <span class="about-cred-chip-sub">국제 시기능 전문 과정</span>
         </div>
         <div class="about-cred-chip">
@@ -700,6 +715,7 @@
           </svg>
         </span>
         <h3>옵토메트리스트 3기<br>교육 이수</h3>
+        <p class="cred-card-easy">도수뿐 아니라 양눈 협응·어지러움까지 보는 정밀 검안</p>
         <p>국제 기준의 시기능 검사 전문 과정. 단순 굴절 검사를 넘어 양안시 기능·조절력·폭주력까지 통합적으로 평가하는 고급 검안 능력을 갖추었습니다.</p>
       </div>
       <div class="cred-card">
@@ -954,7 +970,7 @@
           <div class="tl-dot"></div>
           <span class="tl-year">이수 완료</span>
           <div class="tl-title">옵토메트리스트 3기 교육 이수</div>
-          <div class="tl-desc">국제 수준의 시기능 검사 전문 교육. 양안시 기능 분석, 조절·폭주 평가, 저시력 케어 등 고급 검안 역량 체계적 습득.</div>
+          <div class="tl-desc">도수뿐 아니라 양눈 협응·어지러움까지 보는 정밀 검안. 국제 수준의 시기능 검사 전문 교육으로 양안시 기능 분석, 조절·폭주 평가, 저시력 케어 등 고급 검안 역량을 체계적으로 습득.</div>
         </div>
 
         <div class="tl-item rv d4">
