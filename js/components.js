@@ -190,7 +190,7 @@
     <span>누진다초점 전문</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
     <span>Optometrist 3rd Gen.</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
     <span>고도수 안경</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
-    <span>대전보건대 특강 강사</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
+    <span>대전보건대 누진다초점 특강 강사</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
     <span>Fitting Master</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
     <span>성장기 근시 억제</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
     <span>임상 전문성</span><span class="ticker-dot" aria-hidden="true">&#9670;</span>
