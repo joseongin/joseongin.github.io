@@ -3,7 +3,7 @@
 ============================================================ */
 (function () {
   const isHome = document.body?.classList.contains('home-page');
-  const bookingUrl = 'https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&startDate=2026-05-18&theme=place';
+  const bookingUrl = 'https://m.booking.naver.com/booking/13/bizes/819206/items/4948017?area=bmp&lang=ko&service-target=map-pc&theme=place';
 
   /* ── NAV HTML (영문 + 드롭다운) ── */
   const NAV_HTML = `
